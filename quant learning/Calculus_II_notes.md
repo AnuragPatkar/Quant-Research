@@ -1373,3 +1373,1172 @@ $$
 3. Numerical answer ko blindly trust mat karo; independent validation aur convergence checks karo.
 calculus_ii_lesson_2_trigonometric_integrals.md
 Displaying calculus_ii_lesson_2_trigonometric_integrals.md.
+
+
+# Calculus II — Lesson 3: Sequences
+
+**Priority:** CORE  
+**Status:** Completed  
+**Level:** Beginner → Quant Researcher foundation  
+**Estimated revision time:** 45–60 minutes  
+**Prerequisites:** Basic algebra, limits, functions
+
+---
+
+## 1. Why do we study sequences?
+
+### English intuition
+
+A sequence is an ordered collection of numbers generated according to a rule.
+
+Sequences help us understand what happens when the number of iterations, observations, or calculation steps increases.
+
+In quantitative finance, sequences appear in:
+
+- Binomial option pricing as the number of time steps increases.
+- Monte Carlo simulation as the number of simulations increases.
+- Iterative optimization algorithms.
+- Numerical approximations.
+- Convergence of risk and statistical estimates.
+
+### Hinglish intuition
+
+Socho tum IPL mein kisi batsman ka average calculate kar rahe ho.
+
+Pehle match ke baad average alag hoga, 10 matches ke baad alag, aur 100 matches ke baad alag.
+
+Har additional match ke saath average update ho raha hai.
+
+Isi tarah, jab hum kisi mathematical rule mein $n = 1, 2, 3, \ldots$ put karte hain, toh jo numbers milte hain, woh ek sequence banate hain.
+
+---
+
+## 2. What is a sequence?
+
+### Definition
+
+A sequence is an ordered list of numbers, usually represented as:
+
+$$
+a_1, a_2, a_3, \ldots, a_n, \ldots
+$$
+
+It can also be represented as:
+
+$$
+\{a_n\}_{n=1}^{\infty}
+$$
+
+Here:
+
+- $a_n$: $n$th term of the sequence.
+- $n$: natural number index.
+- $a_1$: first term.
+- $a_2$: second term.
+- $a_n$: general term.
+
+### Example
+
+Consider:
+
+$$
+a_n = \frac{1}{n}
+$$
+
+Substitute different values of $n$:
+
+| $n$ | $a_n = 1/n$ |
+|---:|---:|
+| 1 | 1 |
+| 2 | 0.5 |
+| 3 | 0.3333 |
+| 4 | 0.25 |
+| 5 | 0.20 |
+| 10 | 0.10 |
+| 100 | 0.01 |
+
+The sequence is:
+
+$$
+1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \frac{1}{5}, \ldots
+$$
+
+**Important:** A sequence is ordered. Changing the order of terms changes the sequence.
+
+---
+
+## 3. What is convergence?
+
+### Intuition
+
+A sequence converges when its terms get arbitrarily close to one fixed number as $n$ becomes larger.
+
+That fixed number is called the **limit**.
+
+For example:
+
+$$
+a_n = \frac{1}{n}
+$$
+
+As $n$ increases:
+
+$$
+1,\ 0.5,\ 0.333,\ 0.25,\ 0.1,\ 0.01,\ \ldots
+$$
+
+The terms approach zero.
+
+Therefore:
+
+$$
+\boxed{\lim_{n\to\infty}\frac{1}{n} = 0}
+$$
+
+### Hinglish explanation
+
+Jab $n$ ki value badhti jaati hai, toh $1/n$ ki value zero ke paas jaati hai.
+
+Lekin dhyan do: iska matlab ye nahi ki kisi finite $n$ par term exactly zero ho jaati hai.
+
+Term zero ke arbitrarily close ho sakti hai, without actually becoming zero.
+
+### Mathematical definition
+
+A sequence $a_n$ converges to $L$ if:
+
+$$
+\boxed{\lim_{n\to\infty} a_n = L}
+$$
+
+Here $L$ is a finite real number.
+
+---
+
+## 4. Epsilon-N definition of convergence
+
+This is the formal mathematical definition of sequence convergence.
+
+$$
+\boxed{
+\forall \epsilon > 0,\ \exists N \in \mathbb{N} :
+n \geq N \Rightarrow |a_n - L| < \epsilon
+}
+$$
+
+### Meaning of every symbol
+
+| Symbol | Meaning |
+|---|---|
+| $\epsilon$ | Positive tolerance or acceptable error |
+| $N$ | A natural number threshold |
+| $n$ | Any sequence index |
+| $L$ | Proposed limit |
+| $|a_n - L|$ | Distance between the term and the limit |
+
+### Understand it step by step
+
+1. Choose any positive tolerance $\epsilon$.
+2. Find a suitable index $N$.
+3. After that index, every term must remain within $\epsilon$ distance of $L$.
+4. This must work for every positive $\epsilon$, however small.
+
+### Hinglish analogy
+
+Socho tumhara target hai ki Nifty ka estimated value kisi reference value ke $0.1$ points ke andar aa jaye.
+
+Epsilon ($\epsilon$) tolerance hai: kitni error acceptable hai.
+
+$N$ threshold hai: kis observation ke baad se har subsequent observation acceptable range mein rehni chahiye.
+
+**Important:** Sirf ek term close hona enough nahi hai. Every subsequent term must satisfy the condition.
+
+### Worked example: $a_n = 1/n$
+
+Prove that:
+
+$$
+\lim_{n\to\infty}\frac{1}{n} = 0
+$$
+
+We need:
+
+$$
+\left|\frac{1}{n} - 0\right| < \epsilon
+$$
+
+Therefore:
+
+$$
+\frac{1}{n} < \epsilon
+$$
+
+Rearranging:
+
+$$
+n > \frac{1}{\epsilon}
+$$
+
+We can choose a natural number $N$ sufficiently large so that:
+
+$$
+N > \frac{1}{\epsilon}
+$$
+
+Then every $n \geq N$ satisfies the required inequality.
+
+Hence:
+
+$$
+\boxed{\lim_{n\to\infty}\frac{1}{n} = 0}
+$$
+
+### Numerical example
+
+Let:
+
+$$
+\epsilon = 0.1
+$$
+
+We need:
+
+$$
+\frac{1}{n} < 0.1
+$$
+
+Therefore:
+
+$$
+n > 10
+$$
+
+Choose $N = 11$.
+
+For every $n \geq 11$:
+
+$$
+\left|\frac{1}{n} - 0\right| < 0.1
+$$
+
+This satisfies the definition.
+
+---
+
+## 5. Convergence does not mean reaching the limit
+
+Consider:
+
+$$
+a_n = \frac{10}{n}
+$$
+
+The terms are:
+
+$$
+10,\ 5,\ 3.333,\ 2.5,\ 2,\ \ldots
+$$
+
+The limit is:
+
+$$
+\lim_{n\to\infty}\frac{10}{n} = 0
+$$
+
+But for every finite positive $n$:
+
+$$
+\frac{10}{n} > 0
+$$
+
+So the terms approach zero without becoming zero.
+
+**Interview takeaway:** Convergence means getting arbitrarily close to the limit, not necessarily reaching it.
+
+---
+
+## 6. Limit laws for sequences
+
+If:
+
+$$
+\lim_{n\to\infty} a_n = A
+$$
+
+and:
+
+$$
+\lim_{n\to\infty} b_n = B
+$$
+
+then the following laws apply.
+
+### Sum rule
+
+$$
+\lim_{n\to\infty}(a_n + b_n) = A + B
+$$
+
+### Difference rule
+
+$$
+\lim_{n\to\infty}(a_n - b_n) = A - B
+$$
+
+### Product rule
+
+$$
+\lim_{n\to\infty}(a_n b_n) = AB
+$$
+
+### Constant multiple rule
+
+$$
+\lim_{n\to\infty}(c a_n) = cA
+$$
+
+### Quotient rule
+
+If $B \neq 0$:
+
+$$
+\lim_{n\to\infty}\frac{a_n}{b_n} = \frac{A}{B}
+$$
+
+### Hinglish explanation
+
+Agar do sequences separately converge kar rahi hain, toh unka sum, difference aur product bhi converge karega.
+
+Quotient ke case mein denominator ka limit zero nahi hona chahiye.
+
+---
+
+## 7. Limits of rational sequences
+
+Consider:
+
+$$
+a_n = \frac{5n + 3}{2n + 7}
+$$
+
+For rational expressions involving polynomials, divide numerator and denominator by the highest power of $n$.
+
+$$
+a_n = \frac{5 + \frac{3}{n}}{2 + \frac{7}{n}}
+$$
+
+As $n$ approaches infinity:
+
+$$
+\frac{3}{n} \to 0 \quad \text{and} \quad \frac{7}{n} \to 0
+$$
+
+Therefore:
+
+$$
+\lim_{n\to\infty} a_n = \frac{5 + 0}{2 + 0}
+$$
+
+$$
+\boxed{L = \frac{5}{2}}
+$$
+
+### General rule
+
+For:
+
+$$
+\frac{a_m n^m + \cdots}{b_k n^k + \cdots}
+$$
+
+- If $m = k$, the limit is the ratio of leading coefficients ($\frac{a_m}{b_k}$).
+- If $m < k$, the limit is zero ($0$).
+- If $m > k$, the expression generally becomes unbounded in magnitude.
+
+These are useful shortcuts for polynomial ratios.
+
+---
+
+## 8. Bounded sequences
+
+A sequence is bounded if all its terms lie between two finite numbers.
+
+Mathematically:
+
+$$
+\boxed{m \leq a_n \leq M}
+$$
+
+for all $n$, where $m$ and $M$ are finite constants.
+
+Here:
+
+- $m$ = lower bound.
+- $M$ = upper bound.
+
+### Example 1
+
+$$
+a_n = \frac{1}{n}
+$$
+
+For $n \geq 1$:
+
+$$
+0 < \frac{1}{n} \leq 1
+$$
+
+So the sequence is bounded.
+
+### Example 2
+
+$$
+a_n = (-1)^n
+$$
+
+The sequence is:
+
+$$
+-1, 1, -1, 1, -1, 1, \ldots
+$$
+
+It is bounded:
+
+$$
+-1 \leq a_n \leq 1
+$$
+
+But it does not converge.
+
+### Critical distinction
+
+$$
+\boxed{\text{Boundedness alone does not guarantee convergence.}}
+$$
+
+A convergent sequence is always bounded, but a bounded sequence need not converge.
+
+**Hinglish:** Bounded hone ka matlab bas itna hai ki sequence kisi fixed range se bahar nahi ja rahi. Iska matlab ye nahi ki woh ek single value ke paas settle ho rahi hai.
+
+---
+
+## 9. Monotonic sequences
+
+A sequence is monotonic if it consistently moves in one direction.
+
+### Monotonically increasing
+
+$$
+a_{n+1} \geq a_n
+$$
+
+Every next term is greater than or equal to the previous term.
+
+Example:
+
+$$
+a_n = 1 - \frac{1}{n}
+$$
+
+Terms:
+
+$$
+0,\ 0.5,\ 0.667,\ 0.75,\ 0.8,\ \ldots
+$$
+
+### Monotonically decreasing
+
+$$
+a_{n+1} \leq a_n
+$$
+
+Every next term is smaller than or equal to the previous term.
+
+Example:
+
+$$
+a_n = \frac{1}{n}
+$$
+
+Terms:
+
+$$
+1,\ 0.5,\ 0.333,\ 0.25,\ \ldots
+$$
+
+**Important:** Monotonic increasing does not mean all terms must be positive. It only describes the relationship between consecutive terms.
+
+---
+
+## 10. Monotone Convergence Theorem
+
+### Theorem
+
+Every monotonically increasing sequence that is bounded above converges.
+
+Similarly, every monotonically decreasing sequence that is bounded below converges.
+
+### Mathematical statement
+
+For an increasing sequence:
+
+$$
+a_{n+1} \geq a_n
+$$
+
+and if:
+
+$$
+a_n \leq M
+$$
+
+for some finite upper bound $M$, then the sequence converges.
+
+For a decreasing sequence:
+
+$$
+a_{n+1} \leq a_n
+$$
+
+and if:
+
+$$
+a_n \geq m
+$$
+
+for some finite lower bound $m$, then the sequence converges.
+
+### Visual intuition
+
+Increasing and bounded above:
+
+```text
+Upper bound M  -------------------------
+                         . . . . .  → L
+                    . . .
+               . . .
+          . . .
+     . . .
+```
+
+The sequence keeps increasing but cannot cross its upper bound. It approaches a finite limit.
+
+### Worked example
+
+Consider:
+
+$$
+a_n = 2 - \frac{1}{n}
+$$
+
+First few terms:
+
+$$
+1,\ 1.5,\ 1.667,\ 1.75,\ 1.8,\ \ldots
+$$
+
+#### Step 1: Check monotonicity
+
+$$
+a_{n+1} - a_n = \left(2 - \frac{1}{n+1}\right) - \left(2 - \frac{1}{n}\right)
+$$
+
+$$
+= \frac{1}{n} - \frac{1}{n+1}
+$$
+
+$$
+= \frac{1}{n(n+1)} > 0
+$$
+
+Therefore, the sequence is increasing.
+
+#### Step 2: Check boundedness
+
+For $n \geq 1$:
+
+$$
+1 \leq 2 - \frac{1}{n} < 2
+$$
+
+It is bounded above by $2$.
+
+#### Step 3: Apply the theorem
+
+Increasing + bounded above = convergent.
+
+#### Step 4: Find its limit
+
+$$
+\lim_{n\to\infty}\left(2 - \frac{1}{n}\right) = 2
+$$
+
+Therefore:
+
+$$
+\boxed{L = 2}
+$$
+
+### Counterexample
+
+Consider:
+
+$$
+a_n = n
+$$
+
+It is monotonically increasing, but it is not bounded above.
+
+It diverges to infinity.
+
+Therefore, monotonicity alone is not sufficient.
+
+---
+
+## 11. Oscillating sequences
+
+An oscillating sequence moves up and down rather than consistently moving in one direction.
+
+But oscillation does not automatically mean divergence.
+
+### Example A: Oscillation with divergence
+
+$$
+a_n = (-1)^n
+$$
+
+Terms:
+
+$$
+-1, 1, -1, 1, \ldots
+$$
+
+It keeps switching between $-1$ and $1$.
+
+It does not converge.
+
+### Example B: Oscillation with convergence
+
+$$
+a_n = 1 + \frac{(-1)^n}{n}
+$$
+
+Terms:
+
+$$
+0,\ 1.5,\ 0.667,\ 1.25,\ 0.8,\ \ldots
+$$
+
+The terms oscillate around $1$, but the size of oscillation becomes smaller.
+
+Since:
+
+$$
+\left|\frac{(-1)^n}{n}\right| = \frac{1}{n} \to 0
+$$
+
+we get:
+
+$$
+\boxed{\lim_{n\to\infty}\left(1 + \frac{(-1)^n}{n}\right) = 1}
+$$
+
+### Key lesson
+
+- Oscillation with fixed amplitude may diverge.
+- Oscillation with shrinking amplitude may converge.
+
+---
+
+## 12. Squeeze Theorem
+
+### Intuition
+
+If a sequence is trapped between two other sequences, and both outer sequences approach the same limit, then the trapped sequence must approach that limit too.
+
+### Mathematical statement
+
+If:
+
+$$
+a_n \leq b_n \leq c_n
+$$
+
+and:
+
+$$
+\lim_{n\to\infty} a_n = \lim_{n\to\infty} c_n = L
+$$
+
+then:
+
+$$
+\boxed{\lim_{n\to\infty} b_n = L}
+$$
+
+### Worked example
+
+Consider:
+
+$$
+b_n = \frac{\sin n}{n}
+$$
+
+We know:
+
+$$
+-1 \leq \sin n \leq 1
+$$
+
+For positive $n$:
+
+$$
+-\frac{1}{n} \leq \frac{\sin n}{n} \leq \frac{1}{n}
+$$
+
+Now:
+
+$$
+\lim_{n\to\infty} -\frac{1}{n} = 0
+$$
+
+and:
+
+$$
+\lim_{n\to\infty} \frac{1}{n} = 0
+$$
+
+By the Squeeze Theorem:
+
+$$
+\boxed{\lim_{n\to\infty}\frac{\sin n}{n} = 0}
+$$
+
+### Hinglish explanation
+
+Beech wali sequence ko dono sides se squeeze kar diya. Agar left aur right dono zero par ja rahi hain, toh beech wali ko bhi zero par jaana padega.
+
+---
+
+## 13. Divergence
+
+A sequence diverges when it does not converge to a finite limit.
+
+### Common patterns
+
+#### A. Diverges to positive infinity
+
+$$
+a_n = n \implies \lim_{n\to\infty} n = +\infty
+$$
+
+#### B. Diverges to negative infinity
+
+$$
+a_n = -n \implies \lim_{n\to\infty} (-n) = -\infty
+$$
+
+#### C. Oscillatory divergence
+
+$$
+a_n = (-1)^n
+$$
+
+It does not settle around a single value.
+
+### Important distinction
+
+A sequence that diverges to infinity is not convergent to a finite real number.
+
+---
+
+## 14. Mathematical convergence vs numerical stability
+
+These two concepts are related but different.
+
+### Mathematical convergence
+
+A mathematical sequence converges if its terms approach a finite limit:
+
+$$
+a_n \to L
+$$
+
+### Numerical stability
+
+A numerical method is stable when small errors, such as floating-point rounding errors or small input perturbations, do not get amplified uncontrollably.
+
+### Example
+
+Suppose a numerical algorithm produces:
+
+$$
+1.9,\ 1.99,\ 1.999,\ 1.9999,\ \ldots
+$$
+
+This sequence appears to converge to $2$.
+
+But numerical stability asks a different question:
+
+> Does the computational method control errors while producing these results?
+
+An algorithm may be mathematically convergent under exact arithmetic but numerically unstable in floating-point arithmetic.
+
+Conversely, an algorithm may produce stable numerical results that do not represent the correct mathematical solution.
+
+### Hinglish distinction
+
+- **Convergence:** Output kis value ke paas ja raha hai?
+- **Numerical stability:** Calculation ke errors output ko kitna disturb kar rahe hain?
+
+Dono ko mix mat karna.
+
+---
+
+## 15. Quant Finance Applications
+
+### A. Binomial option pricing
+
+In a binomial model, we divide the option's life into $n$ time steps.
+
+As $n$ increases, the calculated option price may approach a limiting value under suitable model assumptions.
+
+#### Example
+
+| Steps ($n$) | Option price |
+|---:|---:|
+| 10 | 13.20 |
+| 50 | 13.10 |
+| 100 | 13.15 |
+| 500 | 13.14 |
+| 1,000 | 13.141 |
+
+The prices are not monotonic, but they appear to stabilize near $13.14$.
+
+A Quant Researcher should examine:
+
+- Successive price differences.
+- Whether differences shrink as $n$ increases.
+- Whether oscillations shrink or persist.
+- Whether the result is stable at higher precision.
+- Whether it agrees with an appropriate benchmark, such as Black–Scholes under matching assumptions.
+
+**Important:** A finite table cannot prove convergence. Also, convergence to a model limit does not establish that the model is correct or that its price matches the market.
+
+### B. Monte Carlo simulation
+
+Suppose we estimate an option price using $N$ simulated paths:
+
+$$
+\hat{V}_N = \frac{1}{N}\sum_{i=1}^{N} X_i
+$$
+
+As $N$ increases, the estimator may converge to its expected value under suitable assumptions.
+
+For independent observations with finite variance, the Law of Large Numbers gives the basis for this convergence.
+
+However:
+
+- Convergence does not mean the estimate is exact at a finite $N$.
+- Sampling error remains.
+- A biased estimator can converge to the wrong value.
+- More simulations do not fix a wrong model.
+- Variance reduction can improve efficiency.
+
+### C. Iterative optimization
+
+Optimization algorithms generate a sequence of parameter estimates:
+
+$$
+\theta_1, \theta_2, \theta_3, \ldots
+$$
+
+We examine whether:
+
+$$
+\theta_n \to \theta^*
+$$
+
+But convergence of parameters alone may not guarantee a global optimum. It depends on the objective function, algorithm, and assumptions.
+
+### D. Risk estimation
+
+A simulation-based VaR estimate may change as the number of simulated scenarios increases.
+
+A stable estimate is useful, but we must also examine:
+
+- Tail sampling error.
+- Model assumptions.
+- Historical regime dependence.
+- Backtesting performance.
+
+**Theory vs reality:** Numerical convergence is not the same as economic accuracy, robustness, or tradability.
+
+---
+
+## 16. Python Implementation
+
+### A. From scratch — generate a sequence
+
+**Goal:** Generate the first 10 terms of:
+
+$$
+a_n = \frac{1}{n}
+$$
+
+```python
+# Generate first 10 terms of a sequence
+for n in range(1, 11):
+    a_n = 1 / n
+    print(n, a_n)
+```
+
+#### Explanation
+
+- `range(1, 11)` generates integers from $1$ through $10$.
+- `a_n = 1 / n` calculates the $n$th term.
+- `print()` displays the index and term.
+
+### B. From scratch — examine distance from the limit
+
+Consider:
+
+$$
+a_n = 2 - \frac{1}{n}
+$$
+
+Its theoretical limit is $2$.
+
+```python
+for n in [1, 2, 5, 10, 50, 100]:
+    a_n = 2 - (1 / n)
+    distance = abs(2 - a_n)
+
+    print("n:", n)
+    print("Term:", a_n)
+    print("Distance from limit:", distance)
+    print()
+```
+
+The distance from the limit decreases as $n$ increases.
+
+### C. NumPy implementation
+
+```python
+import numpy as np
+
+n = np.arange(1, 101)
+a_n = 2 - (1 / n)
+
+limit = 2
+distance = np.abs(limit - a_n)
+
+print("First term:", a_n[0])
+print("Last term:", a_n[-1])
+print("Last distance:", distance[-1])
+```
+
+Expected output approximately:
+
+```text
+First term: 1.0
+Last term: 1.99
+Last distance: 0.01
+```
+
+### D. Check monotonicity and boundedness
+
+```python
+import numpy as np
+
+n = np.arange(1, 101)
+a_n = 2 - (1 / n)
+
+is_increasing = np.all(np.diff(a_n) >= 0)
+is_bounded_above_by_2 = np.all(a_n <= 2)
+
+print("Increasing:", is_increasing)
+print("Bounded above by 2:", is_bounded_above_by_2)
+```
+
+Expected output:
+
+```text
+Increasing: True
+Bounded above by 2: True
+```
+
+This supports the Monotone Convergence Theorem.
+
+### Complexity
+
+- Generating $N$ terms: $O(N)$ time.
+- Storing $N$ terms: $O(N)$ space.
+- Checking monotonicity using `np.diff`: $O(N)$ time.
+- Checking boundedness: $O(N)$ time.
+
+### Hinglish explanation
+
+`np.diff(a_n)` consecutive terms ka difference nikalta hai.
+
+Agar saare differences non-negative hain, toh sequence monotonically increasing hai.
+
+`np.all()` check karta hai ki saari conditions `True` hain ya nahi.
+
+### Pitfalls
+
+- **Floating-point precision:** Decimal values may not be represented exactly in binary.
+- **Finite observations:** First 100 terms dekh kar mathematical convergence prove nahi hoti.
+- **Numerical stability:** Convergence and error amplification are different.
+- **Model risk:** A convergent model may still be misspecified.
+- **Look-ahead bias:** Financial applications must use only information available at the relevant time.
+- **Overfitting:** Do not choose model settings merely because they produce attractive convergence patterns.
+
+---
+
+## 17. Practice Questions
+
+Do not look up solutions before attempting these. Use them for active recall.
+
+### Conceptual questions
+
+1. **[Easy]** What is a sequence? Explain the role of $n$.
+2. **[Easy]** What does it mean for a sequence to converge?
+3. **[Medium]** Does convergence require a sequence to reach its limit? Explain.
+4. **[Medium]** Why does boundedness not guarantee convergence?
+5. **[Hard]** Can an oscillating sequence converge? Give a mathematical example.
+
+### Numerical questions
+
+1. Evaluate:
+
+$$
+\lim_{n\to\infty}\frac{7n + 4}{3n + 8}
+$$
+
+2. Evaluate:
+
+$$
+\lim_{n\to\infty}\frac{n^2 + 5n}{4n^2 - 2}
+$$
+
+3. Determine whether this sequence converges:
+
+$$
+a_n = 3 + \frac{(-1)^n}{n}
+$$
+
+If it converges, find its limit.
+
+### Coding questions
+
+1. Generate the first 50 terms of:
+
+$$
+a_n = \frac{5}{n}
+$$
+
+Expected I/O: First term = `5`, last term = `0.1`.
+
+2. Generate:
+
+$$
+a_n = 4 - \frac{2}{n}
+$$
+
+for $n = 1$ to $100$. Check whether the sequence is increasing and bounded above by $4$.
+
+Expected I/O: Both checks should return `True`.
+
+---
+
+## 18. Quant Researcher Interview Questions
+
+Try these one at a time. Model answers should be prepared only after your attempt.
+
+1. **[Easy | Bank]** Explain sequence convergence using the epsilon-N definition.
+2. **[Medium | Prop Trading]** Can a bounded sequence diverge? Construct an example.
+3. **[Medium | Quant Research]** State and explain the Monotone Convergence Theorem.
+4. **[Medium | Derivatives]** A binomial option price changes non-monotonically as the number of steps increases. Can it still converge? What would you investigate?
+5. **[Hard | Quant Research]** Does increasing the number of Monte Carlo simulations guarantee an accurate option price? Explain the distinction between convergence, bias and variance.
+6. **[Hard | Quant Developer]** Differentiate mathematical convergence from numerical stability.
+
+---
+
+## 19. Cheat Sheet
+
+### Formulas to remember
+
+- **Convergence:**
+
+$$
+\lim_{n\to\infty} a_n = L
+$$
+
+- **Epsilon-N definition:**
+
+$$
+\forall \epsilon > 0,\ \exists N : n \geq N \Rightarrow |a_n - L| < \epsilon
+$$
+
+- **Boundedness:**
+
+$$
+m \leq a_n \leq M
+$$
+
+- **Increasing sequence:**
+
+$$
+a_{n+1} \geq a_n
+$$
+
+- **Decreasing sequence:**
+
+$$
+a_{n+1} \leq a_n
+$$
+
+- **Monotone Convergence Theorem:**
+  - Increasing + bounded above $\to$ convergent.
+  - Decreasing + bounded below $\to$ convergent.
+
+- **Squeeze Theorem:**
+
+$$
+a_n \leq b_n \leq c_n
+$$
+
+If both outer sequences approach $L$, the middle sequence also approaches $L$.
+
+### Common mistakes
+
+- Boundedness does not imply convergence.
+- Monotonicity alone does not imply convergence.
+- Convergence does not require reaching the limit.
+- Oscillation does not automatically mean divergence.
+- Numerical stability is not the same as mathematical convergence.
+- Finite numerical observations cannot prove an infinite-limit statement.
+- A convergent model output does not automatically mean an accurate or profitable financial model.
+
+### Three-line Hinglish revision
+
+- Sequence matlab ordered numbers ki list, aur convergence matlab terms ka ek fixed finite limit ke paas jaana.
+- Boundedness alone enough nahi; monotonic + appropriate bound se Monotone Convergence Theorem apply hota hai.
+- Quant finance mein convergence useful hai, lekin accuracy, numerical stability aur economic validity alag-alag check karni padti hain.
+
+---
+
+## 20. Final Feynman Check
+
+Without looking at the notes, explain these three things in your own words:
+
+1. Why does a bounded sequence not necessarily converge?
+2. Why can an oscillating sequence still converge?
+3. In binomial option pricing, why is convergence not proof that the model gives the correct market price?
+
+---
+
+*Lesson 3 is complete. Your next topic is Calculus II — Lesson 4: Series & Convergence.*
+calculus-ii-lesson-3-sequences.md
+Displaying calculus-ii-lesson-3-sequences.md.
