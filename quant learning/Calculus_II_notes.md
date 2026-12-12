@@ -2542,3 +2542,1745 @@ Without looking at the notes, explain these three things in your own words:
 *Lesson 3 is complete. Your next topic is Calculus II — Lesson 4: Series & Convergence.*
 calculus-ii-lesson-3-sequences.md
 Displaying calculus-ii-lesson-3-sequences.md.
+
+
+
+# Calculus II — Lesson 4: Series & Convergence
+
+**Course:** Quantitative Finance Mathematics  
+**Lesson:** 4  
+**Priority:** CORE  
+**Mode:** Full Syllabus  
+**Status:** Completed  
+**Date:** 12 December 2026  
+**Estimated revision time:** 90–120 minutes
+
+---
+
+# 1. Why This Lesson Matters for a Quant Researcher
+
+Series and convergence are important in quantitative finance because many financial models use infinite sums, approximations, and numerical methods.
+
+Applications include:
+
+1. Taylor approximations for option pricing.
+2. Numerical approximation of nonlinear functions.
+3. Infinite sums in probability and expected value calculations.
+4. Power series in mathematical modelling.
+5. Convergence analysis in numerical algorithms.
+6. Error estimation in pricing models.
+7. Fourier methods and stochastic modelling.
+
+**Theory vs Reality:** A mathematical series may converge theoretically, but a finite numerical implementation can still suffer from truncation error, floating-point error, or numerical instability.
+
+---
+
+# 2. Intuition: Sequence vs Series
+
+Before learning convergence tests, understand the difference between a sequence and a series.
+
+## 2.1 Sequence
+
+A sequence is an ordered list of numbers.
+
+Example:
+
+$$
+a_n=\frac{1}{n}
+$$
+
+Its terms are:
+
+$$
+1,\frac12,\frac13,\frac14,\frac15,\ldots
+$$
+
+As $n$ increases, the terms approach zero.
+
+$$
+\lim_{n\to\infty}\frac1n=0
+$$
+
+A sequence asks:
+
+**Where do the individual terms go?**
+
+## 2.2 Series
+
+A series is the sum of the terms of a sequence.
+
+$$
+\sum_{n=1}^{\infty}\frac1n
+$$
+
+Expanding:
+
+$$
+1+\frac12+\frac13+\frac14+\cdots
+$$
+
+A series asks:
+
+**What happens to the running total as we keep adding terms?**
+
+### Important distinction
+
+A sequence can approach zero while its corresponding series diverges.
+
+For example:
+
+$$
+a_n=\frac1n\to0
+$$
+
+But:
+
+$$
+\sum_{n=1}^{\infty}\frac1n
+$$
+
+diverges.
+
+**Hinglish:**  
+Sequence mein individual player ka score dekhte hain. Series mein sab players ke scores add karte hain. Individual score chhota ho sakta hai, lekin total unlimited badh sakta hai.
+
+---
+
+# 3. Partial Sums and Series Convergence
+
+For an infinite series:
+
+$$
+\sum_{n=1}^{\infty}a_n
+$$
+
+Define the partial sum:
+
+$$
+S_N=\sum_{n=1}^{N}a_n
+$$
+
+A series converges if:
+
+$$
+\lim_{N\to\infty}S_N=S
+$$
+
+where $S$ is a finite number.
+
+Otherwise, it diverges.
+
+## Example 1: Geometric series
+
+$$
+1+\frac12+\frac14+\frac18+\cdots
+$$
+
+Partial sums:
+
+| N | Partial sum |
+|---:|---:|
+| 1 | 1 |
+| 2 | 1.5 |
+| 3 | 1.75 |
+| 4 | 1.875 |
+| 5 | 1.9375 |
+| 10 | 1.998046875 |
+
+The partial sums approach 2.
+
+Therefore:
+
+$$
+\sum_{n=0}^{\infty}\left(\frac12\right)^n=2
+$$
+
+This series converges.
+
+## 3.1 Necessary condition for convergence
+
+If:
+
+$$
+\sum_{n=1}^{\infty}a_n
+$$
+
+converges, then necessarily:
+
+$$
+\boxed{\lim_{n\to\infty}a_n=0}
+$$
+
+But the reverse is not necessarily true.
+
+Example:
+
+$$
+\sum_{n=1}^{\infty}\frac1n
+$$
+
+Its terms approach zero, but the series diverges.
+
+**Interview takeaway:** The nth-term test can prove divergence when the terms do not approach zero. It cannot prove convergence when they do approach zero.
+
+---
+
+# 4. Geometric Series
+
+General form:
+
+$$
+\sum_{n=0}^{\infty}ar^n
+$$
+
+Where:
+
+- $a$: first term
+- $r$: common ratio
+- $n$: term index
+
+The finite geometric sum is:
+
+$$
+S_N=a\frac{1-r^{N+1}}{1-r}
+$$
+
+For $|r|<1$:
+
+$$
+r^{N+1}\to0
+$$
+
+Therefore:
+
+$$
+\boxed{S=\frac{a}{1-r}}
+$$
+
+## Convergence condition
+
+| Common ratio | Result |
+|---|---|
+| $|r|<1$ | Converges |
+| $|r|\geq1$ | Diverges |
+
+## Example 2
+
+Evaluate:
+
+$$
+1+\frac13+\frac19+\frac1{27}+\cdots
+$$
+
+Here:
+
+$$
+a=1,\quad r=\frac13
+$$
+
+Since:
+
+$$
+|r|<1
+$$
+
+It converges.
+
+$$
+S=\frac{1}{1-\frac13}
+=\frac32
+$$
+
+Answer:
+
+$$
+\boxed{1.5}
+$$
+
+## Quant finance connection
+
+Geometric series can appear in repeated discounting and perpetuity calculations.
+
+For example, a constant cash flow $C$, discounted at rate $r$:
+
+$$
+PV=\frac{C}{1+r}+\frac{C}{(1+r)^2}+\cdots
+$$
+
+For $r>0$:
+
+$$
+PV=\frac{C}{r}
+$$
+
+This is the mathematical foundation of a level perpetuity under the stated assumptions.
+
+---
+
+# 5. P-Series Test
+
+General form:
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^p}
+$$
+
+The p-series test:
+
+$$
+\boxed{
+\begin{cases}
+p>1 & \text{Converges}\\
+p\leq1 & \text{Diverges}
+\end{cases}
+}
+$$
+
+## Examples
+
+### Example A
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^2}
+$$
+
+Here:
+
+$$
+p=2>1
+$$
+
+Therefore, it converges.
+
+### Example B
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^{0.5}}
+$$
+
+Here:
+
+$$
+p=0.5\leq1
+$$
+
+Therefore, it diverges.
+
+### Example C
+
+$$
+\sum_{n=1}^{\infty}\frac1n
+$$
+
+Here:
+
+$$
+p=1
+$$
+
+Therefore, it diverges.
+
+## Quick memory rule
+
+- $p>1$: Converges.
+- $p\leq1$: Diverges.
+
+**Hinglish:**  
+Power 1 se bada hai toh series converge karegi. Power 1 ya usse chhota hai toh diverge karegi.
+
+---
+
+# 6. Integral Test
+
+The Integral Test connects an infinite series to an improper integral.
+
+Suppose:
+
+$$
+\sum_{n=1}^{\infty}a_n
+$$
+
+and let:
+
+$$
+f(n)=a_n
+$$
+
+The test applies when $f(x)$ is:
+
+1. Positive.
+2. Continuous.
+3. Decreasing (at least eventually).
+
+Then:
+
+$$
+\sum_{n=1}^{\infty}a_n
+$$
+
+and:
+
+$$
+\int_1^\infty f(x)\,dx
+$$
+
+either both converge or both diverge.
+
+**Important:** Their numerical values are not necessarily equal.
+
+## Example 3: Harmonic series
+
+$$
+\sum_{n=1}^{\infty}\frac1n
+$$
+
+Corresponding integral:
+
+$$
+\int_1^\infty\frac1x\,dx
+$$
+
+Integrate:
+
+$$
+=\lim_{b\to\infty}[\ln x]_1^b
+$$
+
+$$
+=\lim_{b\to\infty}\ln b
+$$
+
+$$
+=\infty
+$$
+
+Therefore:
+
+$$
+\boxed{\sum_{n=1}^{\infty}\frac1n
+\text{ diverges}}
+$$
+
+## Example 4: p-series with p = 2
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^2}
+$$
+
+Integral:
+
+$$
+\int_1^\infty\frac1{x^2}\,dx
+$$
+
+Rewrite:
+
+$$
+=\int_1^\infty x^{-2}\,dx
+$$
+
+Integrate:
+
+$$
+=\lim_{b\to\infty}
+\left[-\frac1x\right]_1^b
+$$
+
+$$
+=\lim_{b\to\infty}
+\left(1-\frac1b\right)
+$$
+
+$$
+=1
+$$
+
+The integral is finite, so the series converges.
+
+However:
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^2}
+=\frac{\pi^2}{6}
+$$
+
+The integral value is 1, whereas the series value is approximately 1.644934.
+
+**Remember:** Integral Test establishes convergence or divergence, not equality of values.
+
+---
+
+# 7. Numerical Integration and Validation
+
+In quantitative research, analytical integration is not always possible.
+
+We often use numerical integration.
+
+## 7.1 Midpoint Rule
+
+Divide the integration interval into $N$ equal subintervals.
+
+$$
+\Delta x=\frac{b-a}{N}
+$$
+
+The midpoint of interval $i$:
+
+$$
+x_i^*=a+\left(i+\frac12\right)\Delta x
+$$
+
+Approximation:
+
+$$
+\boxed{
+\int_a^b f(x)\,dx
+\approx
+\Delta x\sum_{i=0}^{N-1}f(x_i^*)
+}
+$$
+
+## Python implementation from scratch
+
+```python
+a = 1
+b = 100
+N = 10000
+
+dx = (b - a) / N
+
+total_area = 0
+
+for i in range(N):
+
+    midpoint = a + (i + 0.5) * dx
+
+    height = 1 / (midpoint ** 2)
+
+    rectangle_area = height * dx
+
+    total_area += rectangle_area
+
+print(total_area)
+```
+
+Output approximately:
+
+```text
+0.9899918328
+```
+
+The exact integral over the finite interval is:
+
+$$
+\int_1^{100}\frac1{x^2}\,dx=0.99
+$$
+
+The difference is the numerical quadrature error.
+
+But remember:
+
+$$
+\int_1^\infty\frac1{x^2}\,dx=1
+$$
+
+The difference between 0.99 and 1 is the omitted tail from 100 to infinity.
+
+## 7.2 SciPy validation
+
+```python
+from scipy.integrate import quad
+
+result, error = quad(
+    lambda x: 1 / x**2,
+    1,
+    float("inf")
+)
+
+print("Result:", result)
+print("Estimated numerical error:", error)
+```
+
+Expected output approximately:
+
+```text
+Result: 1.0
+Estimated numerical error: 1.11e-14
+```
+
+The error returned by `quad` is an estimated numerical integration error, not a universal guarantee.
+
+## Three different concepts
+
+| Concept | Meaning |
+|---|---|
+| Mathematical convergence | Does the infinite integral or series have a finite value? |
+| Numerical integration error | How far is the numerical quadrature from the finite integral? |
+| Truncation error | What is lost by stopping an infinite range at a finite endpoint? |
+
+These distinctions are important in financial modelling.
+
+---
+
+# 8. Absolute and Conditional Convergence
+
+Consider:
+
+$$
+\sum_{n=1}^{\infty}a_n
+$$
+
+## 8.1 Absolute convergence
+
+If:
+
+$$
+\sum_{n=1}^{\infty}|a_n|
+$$
+
+converges, then the original series converges absolutely.
+
+## 8.2 Conditional convergence
+
+If:
+
+$$
+\sum_{n=1}^{\infty}a_n
+$$
+
+converges, but:
+
+$$
+\sum_{n=1}^{\infty}|a_n|
+$$
+
+diverges, then it converges conditionally.
+
+## Example 5: Alternating Harmonic Series
+
+$$
+1-\frac12+\frac13-\frac14+\cdots
+$$
+
+Mathematically:
+
+$$
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n
+$$
+
+This converges by the Alternating Series Test.
+
+But taking absolute values:
+
+$$
+\sum_{n=1}^{\infty}\frac1n
+$$
+
+This is the harmonic series, which diverges.
+
+Therefore:
+
+$$
+\boxed{\text{Conditionally convergent}}
+$$
+
+## Example 6: Alternating p-series
+
+$$
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2}
+$$
+
+Absolute series:
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^2}
+$$
+
+Since $p=2>1$, it converges.
+
+Therefore, the original series is absolutely convergent.
+
+## Comparison
+
+| Type | Original series | Absolute series |
+|---|---|---|
+| Absolute convergence | Converges | Converges |
+| Conditional convergence | Converges | Diverges |
+| Divergence | Diverges | Not applicable as a classification rule |
+
+Important theorem:
+
+$$
+\boxed{\text{Absolute convergence implies convergence}}
+$$
+
+But conditional convergence does not imply absolute convergence.
+
+---
+
+# 9. Alternating Series Test
+
+An alternating series has signs that switch between positive and negative terms.
+
+General form:
+
+$$
+\sum_{n=1}^{\infty}(-1)^{n+1}b_n
+$$
+
+It converges if:
+
+1. $b_n\geq0$.
+2. $b_n$ is eventually decreasing.
+3. $\lim_{n\to\infty}b_n=0$.
+
+## Example 7
+
+$$
+1-\frac12+\frac13-\frac14+\cdots
+$$
+
+Here:
+
+$$
+b_n=\frac1n
+$$
+
+Check:
+
+- **Positive:** Yes.
+- **Decreasing:** Yes.
+- **Limit:** Zero.
+
+Therefore, the series converges.
+
+Its sum is:
+
+$$
+\ln 2
+$$
+
+approximately 0.693147.
+
+## Error bound
+
+For an alternating series satisfying the test conditions, the absolute error after $N$ terms is at most the magnitude of the next omitted term:
+
+$$
+|R_N|\leq b_{N+1}
+$$
+
+This gives a useful numerical error bound.
+
+---
+
+# 10. Comparison Tests
+
+Comparison tests help determine convergence when a series resembles a known series.
+
+## 10.1 Direct Comparison Test
+
+For nonnegative terms:
+
+If:
+
+$$
+0\leq a_n\leq b_n
+$$
+
+and:
+
+$$
+\sum b_n
+$$
+
+converges, then:
+
+$$
+\sum a_n
+$$
+
+also converges.
+
+If:
+
+$$
+0\leq b_n\leq a_n
+$$
+
+and:
+
+$$
+\sum b_n
+$$
+
+diverges, then:
+
+$$
+\sum a_n
+$$
+
+also diverges.
+
+## Example 8
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^2+1}
+$$
+
+For positive $n$:
+
+$$
+n^2+1>n^2
+$$
+
+Therefore:
+
+$$
+\frac1{n^2+1}<\frac1{n^2}
+$$
+
+Since:
+
+$$
+\sum\frac1{n^2}
+$$
+
+converges, the original series also converges.
+
+## 10.2 Limit Comparison Test
+
+For positive terms $a_n,b_n$, calculate:
+
+$$
+L=\lim_{n\to\infty}\frac{a_n}{b_n}
+$$
+
+If:
+
+$$
+0<L<\infty
+$$
+
+then both series have the same convergence behaviour.
+
+## Example 9
+
+$$
+\sum_{n=1}^{\infty}\frac{3n+2}{n^3+1}
+$$
+
+Compare with:
+
+$$
+b_n=\frac1{n^2}
+$$
+
+Calculate:
+
+$$
+L=\lim_{n\to\infty}
+\frac{(3n+2)/(n^3+1)}{1/n^2}
+$$
+
+$$
+=\lim_{n\to\infty}
+\frac{3n^3+2n^2}{n^3+1}
+$$
+
+$$
+=3
+$$
+
+Since:
+
+$$
+0<3<\infty
+$$
+
+Both series behave alike.
+
+The comparison series converges because $p=2>1$.
+
+Therefore, the original series converges.
+
+---
+
+# 11. Ratio Test
+
+The Ratio Test is especially useful for factorials and exponential terms.
+
+Given:
+
+$$
+\sum_{n=1}^{\infty}a_n
+$$
+
+Calculate:
+
+$$
+L=\lim_{n\to\infty}
+\left|\frac{a_{n+1}}{a_n}\right|
+$$
+
+## Interpretation
+
+| $L$ | Result |
+|---|---|
+| $L < 1$ | Absolutely convergent |
+| $L > 1$ | Divergent |
+| $L = 1$ | Inconclusive |
+
+## Example 10
+
+$$
+\sum_{n=0}^{\infty}\frac{2^n}{n!}
+$$
+
+Here:
+
+$$
+a_n=\frac{2^n}{n!}
+$$
+
+Next term:
+
+$$
+a_{n+1}=\frac{2^{n+1}}{(n+1)!}
+$$
+
+Ratio:
+
+$$
+\frac{2^{n+1}}{(n+1)!}
+\times
+\frac{n!}{2^n}
+$$
+
+Simplify:
+
+$$
+=\frac2{n+1}
+$$
+
+Taking the limit:
+
+$$
+L=\lim_{n\to\infty}\frac2{n+1}=0
+$$
+
+Since:
+
+$$
+0<1
+$$
+
+The series converges absolutely.
+
+In fact, its sum is $e^2$.
+
+## Important warning
+
+When $L=1$, do not conclude convergence or divergence.
+
+For example:
+
+- Harmonic series: divergent.
+- p-series with $p=2$: convergent.
+
+The Ratio Test cannot distinguish these cases.
+
+---
+
+# 12. Power Series
+
+A power series is an infinite series involving powers of a variable.
+
+General form:
+
+$$
+\boxed{
+\sum_{n=0}^{\infty}a_n(x-c)^n
+}
+$$
+
+Where:
+
+- $a_n$: coefficient.
+- $x$: variable.
+- $c$: centre.
+- $n$: index.
+
+## 12.1 Radius of convergence
+
+A power series converges inside a certain distance from its centre.
+
+That distance is called the radius of convergence $R$.
+
+Typically:
+
+$$
+|x-c|<R
+$$
+
+Inside this region, the power series converges absolutely.
+
+Outside:
+
+$$
+|x-c|>R
+$$
+
+It diverges.
+
+At the endpoints:
+
+$$
+|x-c|=R
+$$
+
+We must test each endpoint separately.
+
+## 12.2 Finding radius using Ratio Test
+
+Consider:
+
+$$
+\sum_{n=0}^{\infty}\frac{x^n}{n!}
+$$
+
+Let:
+
+$$
+a_n=\frac{x^n}{n!}
+$$
+
+Ratio:
+
+$$
+\left|\frac{x}{n+1}\right|
+$$
+
+Taking the limit:
+
+$$
+L=0
+$$
+
+For every finite $x$, $L<1$.
+
+Therefore, the series converges for every real number.
+
+$$
+\boxed{R=\infty}
+$$
+
+## 12.3 Endpoint testing examples
+
+| Power series | Radius | Interval of convergence |
+|---|---|---|
+| $\sum x^n$ | 1 | $(-1,1)$ |
+| $\sum x^n/n$ | 1 | $[-1,1)$ |
+| $\sum x^n/n^2$ | 1 | $[-1,1]$ |
+| $\sum x^n/3^n$ | 3 | $(-3,3)$ |
+| $\sum x^n/(2^n n)$ | 2 | $[-2,2)$ |
+
+## Example: Why endpoints matter
+
+Consider:
+
+$$
+\sum_{n=1}^{\infty}\frac{x^n}{n}
+$$
+
+The Ratio Test gives:
+
+$$
+R=1
+$$
+
+At $x=1$:
+
+$$
+\sum\frac1n
+$$
+
+Diverges.
+
+At $x=-1$:
+
+$$
+\sum\frac{(-1)^n}{n}
+$$
+
+Converges conditionally.
+
+Therefore:
+
+$$
+\boxed{[-1,1)}
+$$
+
+Never assume that both endpoints behave identically.
+
+---
+
+# 13. Taylor Series
+
+Taylor Series represents a function using an infinite polynomial expansion around a chosen point.
+
+General form:
+
+$$
+\boxed{
+f(x)=
+f(a)+f'(a)(x-a)
++\frac{f''(a)}{2!}(x-a)^2
++\cdots
+}
+$$
+
+In summation notation:
+
+$$
+f(x)=
+\sum_{n=0}^{\infty}
+\frac{f^{(n)}(a)}{n!}(x-a)^n
+$$
+
+This equality is valid where the Taylor Series actually converges to the function.
+
+## Meaning of each term
+
+| Term | Meaning |
+|---|---|
+| $f(a)$ | Function value at centre |
+| $f'(a)$ | Local slope |
+| $f''(a)$ | Local curvature |
+| $f'''(a)$ | Change in curvature |
+| Higher derivatives | Higher-order local behaviour |
+
+## Why higher-order derivatives?
+
+The first derivative captures slope, but a linear approximation cannot fully represent curvature.
+
+The second derivative captures how the slope changes.
+
+Higher-order derivatives provide additional information about local behaviour and can improve approximation accuracy.
+
+**Hinglish:**  
+First derivative batata hai function kitni speed se change ho raha hai. Second derivative batata hai slope khud kitni speed se change ho raha hai.
+
+## 13.1 Taylor polynomial vs Taylor series
+
+Taylor polynomial is a finite approximation:
+
+$$
+T_n(x)=
+\sum_{k=0}^{n}
+\frac{f^{(k)}(a)}{k!}(x-a)^k
+$$
+
+Taylor series is the infinite expansion:
+
+$$
+\sum_{k=0}^{\infty}
+\frac{f^{(k)}(a)}{k!}(x-a)^k
+$$
+
+Do not confuse them.
+
+---
+
+# 14. Maclaurin Series
+
+Maclaurin Series is a special case of Taylor Series where:
+
+$$
+a=0
+$$
+
+Therefore:
+
+$$
+\boxed{
+f(x)=
+f(0)+f'(0)x+
+\frac{f''(0)}{2!}x^2+\cdots
+}
+$$
+
+## Example 11: Exponential function
+
+For:
+
+$$
+f(x)=e^x
+$$
+
+Every derivative is:
+
+$$
+f^{(n)}(x)=e^x
+$$
+
+At zero:
+
+$$
+f^{(n)}(0)=1
+$$
+
+Therefore:
+
+$$
+\boxed{
+e^x=1+x+\frac{x^2}{2!}
++\frac{x^3}{3!}+\cdots
+}
+$$
+
+This converges for all finite real $x$.
+
+## Example 12: Sine function
+
+$$
+f(x)=\sin x
+$$
+
+Derivatives:
+
+$$
+f'(x)=\cos x
+$$
+
+$$
+f''(x)=-\sin x
+$$
+
+$$
+f'''(x)=-\cos x
+$$
+
+At zero:
+
+$$
+f(0)=0,\quad f'(0)=1
+$$
+
+$$
+f''(0)=0,\quad f'''(0)=-1
+$$
+
+Therefore:
+
+$$
+\sin x=x-\frac{x^3}{3!}
++\frac{x^5}{5!}-\cdots
+$$
+
+## Example 13: Cosine function
+
+$$
+\cos x=1-\frac{x^2}{2!}
++\frac{x^4}{4!}-\cdots
+$$
+
+## Example 14: Natural logarithm
+
+For $a=1$:
+
+$$
+\boxed{
+\ln x=(x-1)-\frac{(x-1)^2}{2}
++\frac{(x-1)^3}{3}-\cdots
+}
+$$
+
+This series converges for:
+
+$$
+0<x\leq2
+$$
+
+The endpoint $x=2$ converges conditionally; $x=0$ diverges.
+
+---
+
+# 15. Taylor Approximation and Error
+
+Taylor approximations use a finite number of terms.
+
+The remainder is:
+
+$$
+\boxed{
+R_n(x)=f(x)-T_n(x)
+}
+$$
+
+Absolute error:
+
+$$
+\boxed{
+|R_n(x)|=|f(x)-T_n(x)|
+}
+$$
+
+The remainder measures the part of the function not captured by the finite polynomial.
+
+## Lagrange remainder
+
+Under suitable differentiability conditions:
+
+$$
+R_n(x)=
+\frac{f^{(n+1)}(\xi)}{(n+1)!}
+(x-a)^{n+1}
+$$
+
+where $\xi$ lies between $a$ and $x$.
+
+This formula helps us establish an error bound.
+
+## Example 15: Approximate $e^{0.1}$
+
+Actual value:
+
+$$
+e^{0.1}=1.105170918
+$$
+
+Maclaurin expansion:
+
+$$
+e^x=1+x+\frac{x^2}{2!}
++\frac{x^3}{3!}+\cdots
+$$
+
+**First-degree approximation:**
+
+$$
+T_1=1+0.1=1.1
+$$
+
+**Second-degree approximation:**
+
+$$
+T_2=1+0.1+\frac{0.1^2}{2}=1.105
+$$
+
+**Third-degree approximation:**
+
+$$
+T_3=1.105+\frac{0.1^3}{6}=1.105166667
+$$
+
+**Fourth-degree approximation:**
+
+$$
+T_4=1.105166667+\frac{0.1^4}{24}=1.105170833
+$$
+
+| Approximation | Value | Absolute error |
+|---|---|---|
+| $T_1$ | 1.100000000 | 0.005170918 |
+| $T_2$ | 1.105000000 | 0.000170918 |
+| $T_3$ | 1.105166667 | 0.000004251 |
+| $T_4$ | 1.105170833 | 0.000000085 |
+
+In this example, adding terms improves accuracy.
+
+**Important:** More terms do not guarantee lower error for every function and every input. Convergence must be checked.
+
+---
+
+# 16. Python Implementation of Taylor Series
+
+## 16.1 From scratch
+
+Approximate:
+
+$$
+e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}
+$$
+
+using a finite number of terms.
+
+```python
+x = 0.1
+N = 5
+
+total = 0.0
+factorial = 1
+
+for n in range(N):
+
+    if n > 0:
+        factorial = factorial * n
+
+    term = (x ** n) / factorial
+
+    total = total + term
+
+print("Taylor approximation:", total)
+```
+
+Output:
+
+```text
+Taylor approximation: 1.1051708333333332
+```
+
+### Understand the code
+
+- `N = 5`: calculate five terms.
+- `range(N)`: generates 0, 1, 2, 3, 4.
+- `factorial`: maintains the factorial.
+- `term`: calculates each Taylor term.
+- `total`: accumulates the partial sum.
+
+**Hinglish:**  
+Har iteration mein ek naya term calculate hota hai aur total mein add hota hai. `range(5)` ka matlab 5 terms, zero se start karke.
+
+## 16.2 Validate with Python's math library
+
+```python
+import math
+
+x = 0.1
+
+actual = math.exp(x)
+
+print("Actual value:", actual)
+print("Taylor approximation:", total)
+
+absolute_error = abs(actual - total)
+
+print("Absolute error:", absolute_error)
+```
+
+Expected output:
+
+```text
+Actual value: 1.1051709180756477
+Taylor approximation: 1.1051708333333332
+Absolute error: 8.474231e-08
+```
+
+## 16.3 Complexity
+
+For $N$ terms:
+
+- **Time complexity:** $O(N)$.
+- **Additional space complexity:** $O(1)$.
+
+The implementation stores only the current factorial, term, and total.
+
+### Pitfalls
+
+- Finite truncation error.
+- Floating-point precision.
+- Factorial overflow for sufficiently large inputs and term counts.
+- Numerical instability in some alternative series formulations.
+- Convergence may depend on the input value.
+- Accuracy at one input does not guarantee accuracy across the full input range.
+
+---
+
+# 17. Quant Finance Application: Delta-Gamma Approximation
+
+Taylor expansion is particularly useful in option pricing.
+
+Let:
+
+$$
+V=V(S)
+$$
+
+where:
+
+- $V$: option value.
+- $S$: underlying asset price.
+
+Expand around current underlying price $S$:
+
+$$
+V(S+\Delta S)
+$$
+
+Using a second-order Taylor approximation:
+
+$$
+V(S+\Delta S)\approx
+V(S)+
+\frac{\partial V}{\partial S}\Delta S+
+\frac12\frac{\partial^2V}{\partial S^2}(\Delta S)^2
+$$
+
+Subtract the original option value:
+
+$$
+\boxed{
+\Delta V\approx
+\Delta\,\Delta S+
+\frac12\Gamma(\Delta S)^2
+}
+$$
+
+Where:
+
+$$
+\Delta=\frac{\partial V}{\partial S}
+$$
+
+$$
+\Gamma=\frac{\partial^2V}{\partial S^2}
+$$
+
+## Interpretation
+
+- **Delta:** First-order sensitivity of option price to underlying price.
+- **Gamma:** Rate of change of Delta with respect to underlying price.
+
+Gamma captures the curvature of the option price relationship.
+
+## Example 16
+
+Suppose:
+
+- $\text{Delta} = 0.50$
+- $\text{Gamma} = 0.02$
+- $\text{Underlying price change} = +10$
+
+Delta effect:
+
+$$
+0.50\times10=5
+$$
+
+Gamma effect:
+
+$$
+\frac12\times0.02\times10^2=1
+$$
+
+Total:
+
+$$
+\boxed{\Delta V\approx6}
+$$
+
+The estimated option price change is +6.
+
+## Limitations
+
+- This is a local approximation.
+- It assumes other pricing inputs remain fixed, such as volatility and time to expiry.
+
+For larger price movements:
+
+- Higher-order terms may become material.
+- Volatility may change.
+- Time decay may matter.
+- Actual option price movement may differ from the approximation.
+
+---
+
+# 18. Quant Finance Application: Logarithmic Approximation
+
+Another useful Maclaurin expansion is:
+
+$$
+\ln(1+x)
+=x-\frac{x^2}{2}
++\frac{x^3}{3}
+-\frac{x^4}{4}+\cdots
+$$
+
+For small $x$:
+
+$$
+\ln(1+x)\approx x-\frac{x^2}{2}
+$$
+
+This is useful when studying simple returns and log returns.
+
+If simple return is:
+
+$$
+R=\frac{P_t-P_{t-1}}{P_{t-1}}
+$$
+
+Then log return:
+
+$$
+r=\ln(1+R)
+$$
+
+For small returns:
+
+$$
+r\approx R-\frac{R^2}{2}
+$$
+
+This approximation helps connect simple and continuously compounded returns.
+
+**Practical warning:** The approximation becomes less accurate for large absolute returns. Validate it over the return range relevant to your dataset.
+
+---
+
+# 19. Choosing the Correct Convergence Test
+
+| Series structure | Useful test |
+|---|---|
+| $\frac1{n^p}$ | p-series |
+| $ar^n$ | Geometric series |
+| Factorials | Ratio Test |
+| Exponential terms | Ratio Test |
+| Positive decreasing function | Integral Test |
+| Alternating signs | Alternating Series Test |
+| Similar to known series | Comparison Test |
+| Ratio limit exists | Ratio Test |
+| Power series | Ratio Test + endpoint tests |
+
+A good researcher does not blindly apply one test to every series.
+
+First inspect the structure.
+
+---
+
+# 20. Common Mistakes
+
+1. Assuming $a_n\to0$ guarantees series convergence.
+2. Confusing a sequence with a series.
+3. Forgetting that $p = 1$ diverges.
+4. Treating conditional convergence as absolute convergence.
+5. Forgetting to test power-series endpoints.
+6. Assuming Ratio Test $L=1$ means convergence.
+7. Assuming Integral Test gives the exact sum of a series.
+8. Confusing numerical integration error with truncation error.
+9. Assuming more Taylor terms always reduce error.
+10. Assuming every infinitely differentiable function equals its Taylor Series.
+11. Confusing Taylor polynomial with Taylor Series.
+12. Confusing signed remainder with absolute error.
+13. Using Delta-Gamma approximation without considering its local nature.
+
+---
+
+# 21. Interview Preparation — Key Questions
+
+These are the questions covered in your interview practice.
+
+**Q1. What is the difference between Taylor and Maclaurin Series?**  
+**Key answer:** Maclaurin is a special case of Taylor Series with expansion centre $a=0$.
+
+**Q2. Why do we use higher-order derivatives?**  
+**Key answer:** Higher-order derivatives capture additional local behaviour. The second derivative describes curvature by measuring how the slope changes.
+
+**Q3. What is Taylor remainder?**  
+**Key answer:** The signed difference between the original function and its Taylor polynomial.
+
+$$
+R_n(x)=f(x)-T_n(x)
+$$
+
+**Q4. Does an infinite Taylor Series automatically converge to the original function?**  
+**Key answer:** No. Convergence of the series and equality of its sum to the original function are separate requirements.
+
+**Q5. How does Taylor Series connect to option pricing?**  
+**Key answer:** Delta-Gamma approximation is a second-order Taylor approximation of option value with respect to the underlying asset price.
+
+## Additional interview topics to revise
+
+- Explain the p-series test.
+- Why is the harmonic series divergent?
+- Difference between absolute and conditional convergence.
+- Explain the Ratio Test when $L=1$.
+- Why are endpoints tested separately in power series?
+- Difference between quadrature error and truncation error.
+- How would you control Taylor approximation error in an option pricing model?
+
+---
+
+# 22. Cheat Sheet — Formulas to Memorize
+
+### Series
+
+$$
+S_N=\sum_{n=1}^{N}a_n
+$$
+
+$$
+\lim_{N\to\infty}S_N=S
+$$
+
+### Geometric series
+
+$$
+\sum_{n=0}^{\infty}ar^n=\frac{a}{1-r}
+$$
+
+Condition:
+
+$$
+|r|<1
+$$
+
+### p-series
+
+$$
+\sum_{n=1}^{\infty}\frac1{n^p}
+$$
+
+Converges if $p>1$.
+
+### Ratio Test
+
+$$
+L=\lim_{n\to\infty}
+\left|\frac{a_{n+1}}{a_n}\right|
+$$
+
+- $L<1$: Absolute convergence.
+- $L>1$: Divergence.
+- $L=1$: Inconclusive.
+
+### Taylor Series
+
+$$
+f(x)=
+\sum_{n=0}^{\infty}
+\frac{f^{(n)}(a)}{n!}(x-a)^n
+$$
+
+### Maclaurin Series
+
+$$
+f(x)=
+\sum_{n=0}^{\infty}
+\frac{f^{(n)}(0)}{n!}x^n
+$$
+
+### Taylor remainder
+
+$$
+R_n(x)=f(x)-T_n(x)
+$$
+
+### Delta-Gamma approximation
+
+$$
+\Delta V\approx
+\Delta\,\Delta S+
+\frac12\Gamma(\Delta S)^2
+$$
+
+---
+
+# 23. Three-Line Hinglish Revision
+
+1. Series mein individual terms nahi, unka running total check karte hain; p-series mein $p > 1$ converge karta hai.
+2. Taylor Series derivatives se function ko locally approximate karti hai; Maclaurin mein centre zero hota hai.
+3. Quant finance mein Delta first-order effect, Gamma curvature effect aur Taylor remainder approximation error represent karta hai.
+Calculus_II_Lesson_4_Series_and_Convergence.md
+Displaying Calculus_II_Lesson_4_Series_and_Convergence.md.
