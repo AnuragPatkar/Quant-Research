@@ -1672,25 +1672,23 @@ Model answers should be attempted first; then review the reasoning, likely follo
 
 **Cross product**
 
-$$
-\boxed{
-\mathbf{a} \times \mathbf{b}
-=
-(a_2b_3 - a_3b_2,\;
-a_3b_1 - a_1b_3,\;
-a_1b_2 - a_2b_1)
-}
-$$
+$$\boxed{\mathbf{a} \times \mathbf{b} = (a_2b_3 - a_3b_2,\; a_3b_1 - a_1b_3,\; a_1b_2 - a_2b_1)}$$
 
 **Magnitude / parallelogram area**
 
-$$
-\boxed{
-\|\mathbf{a} \times \mathbf{b}\|
-=
-\|\mathbf{a}\|\,\|\mathbf{b}\|\sin\theta
-}
-$$
+$$\boxed{\lVert \mathbf{a} \times \mathbf{b} \rVert = \lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert \sin\theta}$$
+
+**Anti-commutativity**
+
+$$\boxed{\mathbf{a} \times \mathbf{b} = -(\mathbf{b} \times \mathbf{a})}$$
+
+**Line equation**
+
+$$\boxed{\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{d}}$$
+
+**Scalar triple product**
+
+$$\boxed{\mathbf{v} \cdot (\mathbf{d}_1 \times \mathbf{d}_2)}$$
 
 **Anti-commutativity**
 
