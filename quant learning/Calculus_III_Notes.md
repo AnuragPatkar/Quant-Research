@@ -1737,3 +1737,1283 @@ Answer these three questions without looking at the notes:
 **Mastery rule:** We move to Lesson 3 after the learner can explain the core geometry, classify line relationships, and implement the basic operations without relying on copied code.
 Calculus_III_Lesson_2_Cross_Product_Lines_in_Space.md
 Displaying Calculus_III_Lesson_2_Cross_Product_Lines_in_Space.md.
+
+
+# Quant Finance Mathematics — Calculus III
+## Lesson 3: Functions of Several Variables (`CORE` | `Completed`)
+
+---
+
+## Full Syllabus
+
+| Detail | Description |
+| :--- | :--- |
+| **Estimated study time** | 3–4 hours |
+| **Prerequisites** | Calculus I, basic differentiation, vectors and dot product |
+| **Main topics** | Multivariable functions, domain/range, surfaces, level curves, partial derivatives, gradients, gradient descent |
+| **Quant relevance** | Portfolio optimization, risk modeling, parameter calibration, machine learning and alpha research |
+
+---
+
+## 1. Why do we need functions of several variables?
+
+### English intuition
+In basic calculus, we usually study a function with one independent variable:
+
+$$
+y = f(x)
+$$
+
+For example:
+
+$$
+y = x^2
+$$
+
+But real-world financial problems rarely depend on just one variable.
+
+A portfolio's risk may depend on multiple asset weights. An option's price may depend on spot price, volatility, interest rate and time to expiry. A machine-learning model may depend on hundreds of parameters.
+
+Therefore, we need functions of several variables.
+
+### Hinglish intuition
+Dost, imagine tum ek portfolio bana rahe ho jisme Nifty aur Bank Nifty ke instruments hain.
+
+Portfolio ka risk sirf ek variable par depend nahi karega. Dono instruments ke weights change honge, toh risk bhi change hoga.
+
+Isliye humein aise functions chahiye:
+
+$$
+z = f(x, y)
+$$
+
+Yahan:
+- $x$ = first independent variable
+- $y$ = second independent variable
+- $z$ = dependent variable or output
+
+> **Quant takeaway:** A Quant Researcher must understand how multiple inputs jointly affect an output.
+
+---
+
+## 2. Functions of two variables
+
+A function of two variables is a mathematical rule that takes two inputs and produces one output.
+
+General representation:
+
+$$
+z = f(x, y)
+$$
+
+Consider:
+
+$$
+f(x, y) = x^2 + y^2
+$$
+
+Here:
+- $x, y$: independent variables
+- $f(x, y)$: dependent output
+
+### Worked example
+Suppose:
+
+$$
+f(x, y) = x^2 + y^2
+$$
+
+Calculate the output at $x = 2,\ y = 3$.
+
+Substitute:
+
+$$
+f(2, 3) = 2^2 + 3^2
+$$
+
+$$
+= 4 + 9 = \boxed{13}
+$$
+
+The output is **13**.
+
+### Important distinction
+
+| Function | Inputs | Geometric representation |
+| :--- | :--- | :--- |
+| $y = f(x)$ | One | 2D curve |
+| $z = f(x, y)$ | Two | 3D surface |
+| $w = f(x, y, z)$ | Three | 4D mathematical relationship |
+
+A function with three independent variables cannot be directly visualized as an ordinary 3D surface because its output adds another dimension.
+
+---
+
+## 3. Domain and Range
+
+These two concepts are fundamental to understanding any mathematical function.
+
+### 3.1 Domain
+**Definition:** Domain is the set of all valid input values for which a function is mathematically defined.
+
+Example:
+
+$$
+f(x, y) = x^2 + y^2
+$$
+
+Both $x$ and $y$ can take any real value.
+
+Therefore:
+
+$$
+\boxed{D = \mathbb{R}^2}
+$$
+
+Another example:
+
+$$
+f(x, y) = \sqrt{x - y}
+$$
+
+For real-valued outputs, the expression inside the square root must be non-negative:
+
+$$
+x - y \geq 0
+$$
+
+Therefore:
+
+$$
+\boxed{x \geq y}
+$$
+
+This is the domain restriction.
+
+### 3.2 Range
+**Definition:** Range is the set of all possible output values produced by the function over its domain.
+
+Consider:
+
+$$
+f(x, y) = x^2 + y^2
+$$
+
+Since squares cannot be negative:
+
+$$
+x^2 + y^2 \geq 0
+$$
+
+The minimum output is zero, achieved at $(0, 0)$. There is no upper limit.
+
+Therefore:
+
+$$
+\boxed{R = [0, \infty)}
+$$
+
+### Domain vs Range
+
+| Domain | Range |
+| :--- | :--- |
+| Valid inputs | Possible outputs |
+| What can we put into the function? | What can the function produce? |
+| Input space | Output space |
+
+> **Hinglish:** Domain matlab function mein kaunse inputs allowed hain. Range matlab un inputs se kaunse outputs mil sakte hain.
+
+### Quant finance application
+Suppose an option-pricing model accepts:
+- Spot price $S > 0$
+- Volatility $\sigma \geq 0$
+- Time to expiry $T \geq 0$
+
+These restrictions are part of the model's valid input domain. Feeding invalid inputs can lead to meaningless outputs or numerical errors.
+
+---
+
+## 4. 3D surfaces
+
+A function of two variables can be represented geometrically as a surface in three-dimensional space.
+
+Consider:
+
+$$
+z = x^2 + y^2
+$$
+
+The three axes are:
+- **X-axis:** $x$
+- **Y-axis:** $y$
+- **Z-axis:** $z$
+
+This surface is called an **elliptic paraboloid** (a 3D bowl opening upward from the origin).
+
+```
+        z (Height)
+        |      \         /
+        |       \       /
+        |        \     /    <-- Elliptic Paraboloid: z = x^2 + y^2
+        |         \___/
+        +-------------(0,0,0)-----> y
+       /
+      /
+     x
+```
+
+### How to understand it
+Calculate some values:
+
+| $x$ | $y$ | $z = x^2 + y^2$ |
+| :---: | :---: | :---: |
+| $0$ | $0$ | $0$ |
+| $1$ | $0$ | $1$ |
+| $0$ | $1$ | $1$ |
+| $2$ | $0$ | $4$ |
+| $0$ | $2$ | $4$ |
+| $2$ | $2$ | $8$ |
+
+**Observations:**
+1. The minimum value is at $(0, 0, 0)$.
+2. Moving away from the origin increases the output.
+3. The surface rises in every direction away from the origin.
+
+### Python: 3D surface plot
+**Goal:** Generate a visual representation of the function.
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate x and y coordinates
+x = np.linspace(-5, 5, 100)
+y = np.linspace(-5, 5, 100)
+
+# Create a coordinate grid
+X, Y = np.meshgrid(x, y)
+
+# Calculate function output
+Z = X**2 + Y**2
+
+# Create 3D plot
+fig = plt.figure()
+ax = fig.add_subplot(111, projection="3d")
+ax.plot_surface(X, Y, Z)
+ax.set_xlabel("X")
+ax.set_ylabel("Y")
+ax.set_zlabel("Z")
+plt.show()
+```
+
+### Understanding `np.meshgrid()`
+This is an important NumPy operation:
+
+```python
+X, Y = np.meshgrid(x, y)
+```
+
+It creates coordinate combinations from the `x` and `y` arrays.
+
+For example:
+
+```python
+x = [1, 2, 3]
+y = [4, 5]
+```
+
+The resulting grids are:
+
+```text
+X = [[1, 2, 3],
+     [1, 2, 3]]
+
+Y = [[4, 4, 4],
+     [5, 5, 5]]
+```
+
+Now each matching pair represents a point:
+
+```text
+(1,4), (2,4), (3,4)
+(1,5), (2,5), (3,5)
+```
+
+We calculate the function output for every pair.
+
+> **Hinglish:** `meshgrid()` $x$ aur $y$ ke combinations banata hai. Phir hum har combination ke liye $z$ calculate karte hain.
+
+---
+
+## 5. Level curves and contour plots
+
+This is one of the most important topics in multivariable calculus.
+
+### 5.1 What is a level curve?
+A level curve represents all input combinations that produce the same function output.
+
+Mathematically:
+
+$$
+\boxed{f(x, y) = c}
+$$
+
+Here, $c$ is a constant.
+
+Consider:
+
+$$
+f(x, y) = x^2 + y^2
+$$
+
+Set the output equal to $4$:
+
+$$
+x^2 + y^2 = 4
+$$
+
+This is a **circle with radius $2$**.
+
+#### Important: A level curve is not just one point
+For example:
+
+$$
+x^2 + y^2 = 25
+$$
+
+The point $(3, 4)$ satisfies this equation:
+
+$$
+3^2 + 4^2 = 9 + 16 = 25
+$$
+
+But the level curve contains **infinitely many points**, not just $(3, 4)$. Every point satisfying the equation belongs to that same level curve.
+
+### 5.2 Circle example
+Given:
+
+$$
+f(x, y) = x^2 + y^2
+$$
+
+Find the level curve when $c = 36$.
+
+Set:
+
+$$
+x^2 + y^2 = 36
+$$
+
+Standard circle equation:
+
+$$
+(x - h)^2 + (y - k)^2 = r^2
+$$
+
+Therefore:
+- **Centre:** $(0, 0)$
+- **Radius:** $6$
+
+### 5.3 Ellipse example
+Consider:
+
+$$
+f(x, y) = x^2 + 4y^2
+$$
+
+Find the level curve for $c = 16$.
+
+Set:
+
+$$
+x^2 + 4y^2 = 16
+$$
+
+Divide by $16$:
+
+$$
+\frac{x^2}{16} + \frac{y^2}{4} = 1
+$$
+
+Standard ellipse equation:
+
+$$
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1
+$$
+
+This is an **ellipse**:
+- **Horizontal semi-axis ($a$):** $4$
+- **Vertical semi-axis ($b$):** $2$
+
+```
+           y
+           |   _.-""""-._  (0, 2)
+           | .'          '.
+  (-4, 0)  |/              \|  (4, 0)
+ ----------+----------------+---------- x
+           |\              /|
+           | '._        _.'
+           |    '-....-'   (0, -2)
+```
+
+### 5.4 What is a contour plot?
+A contour plot displays multiple level curves on a 2D plane.
+
+```
+         y
+         |     . - ~ ~ ~ - .
+         |   /   . - ~ - .   \
+         |  |   /  (0,0)  \   |   <-- Concentric Contours:
+         |   \   ' - _ - '   /        c = 1, 4, 9, 16
+         |     ' - _ _ _ - '
+         +----------------------- x
+```
+
+Imagine a mountain:
+- Different heights represent different function outputs.
+- Each contour line connects locations at the same height.
+- **Closely spaced contours** indicate a steep change in height.
+- **Widely spaced contours** indicate a gradual change.
+
+### Python: Contour plot
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-5, 5, 100)
+y = np.linspace(-5, 5, 100)
+X, Y = np.meshgrid(x, y)
+Z = X**2 + Y**2
+
+plt.contour(X, Y, Z, levels=[1, 4, 9, 16])
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.title("Contour Plot")
+plt.grid()
+plt.show()
+```
+
+### Surface vs contour plot
+
+| 3D Surface | 2D Contour |
+| :--- | :--- |
+| Displays the full surface | Displays constant-output curves |
+| Has $x$, $y$ and $z$ axes | Has $x$ and $y$ axes |
+| Shows height visually | Shows equal-value regions |
+| Useful for understanding shape | Useful for understanding geometry and optimization |
+
+### Quant finance application
+Suppose we define a simplified portfolio objective:
+
+$$
+J(w_1, w_2) = (w_1 - 0.6)^2 + (w_2 - 0.4)^2
+$$
+
+Here:
+- $w_1$: weight of asset 1
+- $w_2$: weight of asset 2
+- $J$: distance-based objective
+
+The minimum occurs at:
+
+$$
+(w_1, w_2) = (0.6, 0.4)
+$$
+
+A contour plot would show concentric level curves around this minimum.
+
+> **Important limitation:** This is a simplified mathematical objective, not a complete portfolio-risk model. A more realistic portfolio variance model is:
+> $$\boxed{\sigma_p^2 = \mathbf{w}^\top \Sigma \mathbf{w}}$$
+> where $\mathbf{w}$ is the portfolio weight vector and $\Sigma$ is the covariance matrix.
+
+---
+
+## 6. Partial derivatives
+
+Now we move from understanding the function's shape to understanding how the function changes.
+
+### 6.1 Why do we need partial derivatives?
+Suppose:
+
+$$
+z = f(x, y) = x^2 + 3y
+$$
+
+The output depends on two inputs. What happens to the output if:
+- Only $x$ changes?
+- Only $y$ changes?
+
+Partial derivatives answer these questions.
+
+### Definition
+A **partial derivative** measures the instantaneous rate of change of a multivariable function with respect to one variable, while holding the other variables constant.
+
+Partial derivative with respect to $x$:
+
+$$
+\boxed{
+\frac{\partial f}{\partial x}
+=
+\lim_{h \to 0}
+\frac{f(x + h, y) - f(x, y)}{h}
+}
+$$
+
+Partial derivative with respect to $y$:
+
+$$
+\boxed{
+\frac{\partial f}{\partial y}
+=
+\lim_{h \to 0}
+\frac{f(x, y + h) - f(x, y)}{h}
+}
+$$
+
+The symbol $\partial$ represents a partial derivative.
+
+### 6.2 Partial differentiation rules
+**The main rule is simple:** When differentiating with respect to one variable, treat the other independent variables as constants.
+
+| Expression | Differentiate w.r.t. $x$ ($\frac{\partial}{\partial x}$) | Differentiate w.r.t. $y$ ($\frac{\partial}{\partial y}$) |
+| :---: | :---: | :---: |
+| $x^2$ | $2x$ | $0$ |
+| $y^2$ | $0$ | $2y$ |
+| $3x$ | $3$ | $0$ |
+| $5y$ | $0$ | $5$ |
+| $4xy$ | $4y$ | $4x$ |
+| $7$ | $0$ | $0$ |
+
+#### Worked example 1
+Given:
+
+$$
+f(x, y) = x^2 + 3y
+$$
+
+Differentiate with respect to $x$ (treat $y$ as a constant):
+
+$$
+\frac{\partial f}{\partial x} = 2x
+$$
+
+Differentiate with respect to $y$ (treat $x$ as a constant):
+
+$$
+\frac{\partial f}{\partial y} = 3
+$$
+
+Therefore:
+
+$$
+\boxed{f_x = 2x, \quad f_y = 3}
+$$
+
+#### Worked example 2
+Given:
+
+$$
+f(x, y) = 3x^2 + 5y^2 + 7
+$$
+
+With respect to $x$ and $y$:
+
+$$
+f_x = 6x, \qquad f_y = 10y
+$$
+
+At $(2, 1)$:
+
+$$
+f_x(2, 1) = 12, \qquad f_y(2, 1) = 10
+$$
+
+Therefore:
+
+$$
+\boxed{\nabla f(2, 1) = [12, 10]}
+$$
+
+#### Worked example 3: Cross terms
+Given:
+
+$$
+f(x, y) = x^2 + 4xy + 2y^2
+$$
+
+With respect to $x$:
+
+$$
+f_x = 2x + 4y
+$$
+
+*(Why is $4xy$ differentiated as $4y$? Because $y$ is treated as a constant: $\frac{\partial}{\partial x}(4xy) = 4y$.)*
+
+With respect to $y$:
+
+$$
+f_y = 4x + 4y
+$$
+
+At point $(1, 2)$:
+
+$$
+f_x(1, 2) = 2(1) + 4(2) = 10
+$$
+
+$$
+f_y(1, 2) = 4(1) + 4(2) = 12
+$$
+
+Therefore:
+
+$$
+\boxed{\nabla f(1, 2) = [10, 12]}
+$$
+
+### 6.3 Partial derivative vs finite change
+This distinction is very important.
+
+Consider:
+
+$$
+f(x, y) = x^2 + 3y
+$$
+
+At $(2, 4)$:
+
+$$
+f(2, 4) = 4 + 12 = 16
+$$
+
+Partial derivative with respect to $x$:
+
+$$
+f_x = 2x \implies f_x(2, 4) = 4
+$$
+
+This means the **local instantaneous rate of change** in the $x$-direction is $4$.
+
+But if $x$ changes from $2$ to $3$, keeping $y$ fixed at $4$:
+
+$$
+f(3, 4) = 9 + 12 = 21
+$$
+
+Actual finite change:
+
+$$
+\Delta f = 21 - 16 = 5
+$$
+
+Notice:
+- **Partial derivative** = $4$ (tangent slope at $x = 2$)
+- **Actual finite change** = $5$ (secant jump from $x = 2$ to $x = 3$)
+
+They are not the same thing. For a small change, the derivative gives a local approximation:
+
+$$
+\Delta f \approx f_x \Delta x
+$$
+
+When both variables change:
+
+$$
+\Delta f \approx f_x \Delta x + f_y \Delta y
+$$
+
+This is the first-order approximation and connects to the total differential.
+
+> **Hinglish:** Partial derivative local speed batata hai. Actual finite change batata hai ki input badalne ke baad output kitna change hua. Dono ko confuse nahi karna.
+
+---
+
+## 7. Gradient
+
+The gradient combines all first-order partial derivatives into one vector.
+
+For a function $f(x, y)$, the gradient is:
+
+$$
+\boxed{
+\nabla f =
+\begin{bmatrix}
+\frac{\partial f}{\partial x} \\
+\frac{\partial f}{\partial y}
+\end{bmatrix}
+}
+$$
+
+The symbol $\nabla$ is called **nabla** or **del**.
+
+For three variables $f(x, y, z)$:
+
+$$
+\nabla f =
+\begin{bmatrix}
+f_x \\
+f_y \\
+f_z
+\end{bmatrix}
+$$
+
+### 7.1 Worked example
+Given:
+
+$$
+f(x, y) = x^2 + 4xy + 2y^2
+$$
+
+We calculated $f_x = 2x + 4y$ and $f_y = 4x + 4y$. Therefore:
+
+$$
+\nabla f =
+\begin{bmatrix}
+2x + 4y \\
+4x + 4y
+\end{bmatrix}
+$$
+
+At $(1, 2)$:
+
+$$
+\nabla f(1, 2) =
+\begin{bmatrix}
+10 \\
+12
+\end{bmatrix}
+$$
+
+### 7.2 What does the gradient tell us?
+There are three essential properties:
+
+1. **Property 1: Direction of steepest increase**
+   The gradient points in the direction where the function increases most rapidly.
+
+2. **Property 2: Magnitude of steepest increase**
+   The gradient's magnitude gives the maximum directional derivative when direction is measured using unit Euclidean vectors:
+
+   $$
+   \|\nabla f\| = \sqrt{f_x^2 + f_y^2}
+   $$
+
+   For our example $\nabla f = [10, 12]$:
+
+   $$
+   \|\nabla f\| = \sqrt{10^2 + 12^2} = \sqrt{244} \approx 15.62
+   $$
+
+3. **Property 3: Perpendicular to the level curve**
+   At a regular point where the gradient is nonzero, the gradient is perpendicular ($90^\circ$) to the tangent of the level curve.
+
+   ```
+          y
+          |      .-"""-.
+          |    .'       '.
+          |   |    (0,0)  |------->  ∇f (Gradient points 90° outward)
+          |    '.       .'
+          |      '-...-'  <-- Level Curve: f(x, y) = c
+          +------------------- x
+   ```
+
+   **Why?** Along a level curve, the function output remains constant ($df = 0$). Therefore:
+
+   $$
+   df = \nabla f \cdot d\mathbf{r} = 0
+   $$
+
+   A zero dot product means the two vectors are perpendicular.
+
+### Gradient and negative gradient
+
+| Vector | Meaning |
+| :---: | :--- |
+| $\nabla f$ | Steepest increase (Steepest Ascent) |
+| $-\nabla f$ | Steepest decrease (Steepest Descent) |
+
+> **Hinglish:** Gradient maximum upar jaane ki direction batata hai. Agar minimum chahiye, toh uska opposite direction ($-\nabla f$) use karenge.
+
+---
+
+## 8. Directional derivative — connecting gradient to movement
+
+A directional derivative measures the rate of change of a function in a specified direction.
+
+Suppose we have a unit direction vector:
+
+$$
+\mathbf{u} =
+\begin{bmatrix}
+u_1 \\
+u_2
+\end{bmatrix}
+$$
+
+Then:
+
+$$
+\boxed{D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u}}
+$$
+
+Using the dot product:
+
+$$
+D_{\mathbf{u}} f = f_x u_1 + f_y u_2
+$$
+
+### Worked example
+Suppose:
+
+$$
+\nabla f = [3, 4]
+$$
+
+And the direction vector is $\mathbf{u} = [1, 0]$ (already a unit vector). Then:
+
+$$
+D_{\mathbf{u}} f = [3, 4] \cdot [1, 0] = 3(1) + 4(0) = \boxed{3}
+$$
+
+If we move in the $x$-direction, the function increases at a rate of $3$ per unit distance.
+
+Now consider the unit direction $\mathbf{u} = [0, 1]$:
+
+$$
+D_{\mathbf{u}} f = 3(0) + 4(1) = \boxed{4}
+$$
+
+The rate of increase in the $y$-direction is $4$.
+
+> **Important:** The direction vector must have unit magnitude ($\|\mathbf{u}\| = 1$) for this formula to represent the derivative per unit distance. If the supplied direction $\mathbf{v}$ is not a unit vector, normalize it first:
+> $$\mathbf{u} = \frac{\mathbf{v}}{\|\mathbf{v}\|}$$
+
+---
+
+## 9. Gradient Descent
+
+Gradient Descent is an iterative optimization algorithm used to minimize an objective function.
+
+It is widely used in:
+- Machine learning
+- Statistical estimation
+- Portfolio optimization
+- Parameter calibration
+- Numerical optimization
+
+### 9.1 Intuition
+Imagine standing on a mountain and wanting to reach the lowest point. You don't know the entire mountain shape, but you can measure the local slope at your current location. You repeatedly move in the direction of steepest decrease ($-\nabla J$).
+
+```
+    Loss J(w)
+       |  \                     /
+       |   \ w_0               /
+       |    * -> step         /
+       |       \ w_1         /
+       |        * -> step   /
+       |           \       /
+       |            '-._.-'  <-- Global Minimum (∇J = 0)
+       +--------------------------> Parameter w
+```
+
+### 9.2 Mathematical formula
+For a single parameter:
+
+$$
+\boxed{
+w_{\text{new}} = w_{\text{old}} - \eta J'(w)
+}
+$$
+
+For multiple parameters:
+
+$$
+\boxed{
+\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} - \eta \nabla J(\boldsymbol{\theta})
+}
+$$
+
+| Symbol | Meaning |
+| :---: | :--- |
+| $w$ | Model parameter |
+| $\boldsymbol{\theta}$ | Parameter vector |
+| $J$ | Objective or loss function |
+| $\nabla J$ | Gradient of objective |
+| $\eta$ | Learning rate |
+
+### 9.3 Worked numerical example
+Minimize:
+
+$$
+J(w) = w^2
+$$
+
+- **Starting point:** $w = 3$
+- **Learning rate:** $\eta = 0.1$
+
+**Step 1: Differentiate**
+
+$$
+J'(w) = 2w
+$$
+
+**Step 2: Calculate gradient at $w = 3$**
+
+$$
+J'(3) = 2(3) = 6
+$$
+
+**Step 3: Apply update**
+
+$$
+w_{\text{new}} = 3 - (0.1 \times 6) = \boxed{2.4}
+$$
+
+**Step 4: Compare objective**
+- Before: $J(3) = 3^2 = 9$
+- After: $J(2.4) = (2.4)^2 = 5.76$
+
+The objective decreased from $9$ to $5.76$, moving towards the minimum at $w = 0$.
+
+### 9.4 Learning rate ($\eta$)
+The learning rate controls the size of each update and is one of the most important parameters in Gradient Descent.
+
+- **Case 1: Very small learning rate ($\eta = 0.00001$)**
+  $$w_{\text{new}} = 3 - (0.00001 \times 6) = 2.99994$$
+  *Observation:* **Slow convergence** — the update is extremely small and takes many iterations.
+
+- **Case 2: Moderate learning rate ($\eta = 0.1$)**
+  $$w_{\text{new}} = 2.4$$
+  *Observation:* Steady, smooth progress toward the minimum.
+
+- **Case 3: Larger learning rate ($\eta = 0.6$)**
+  $$w_{\text{new}} = 3 - (0.6 \times 6) = -0.6$$
+  The update crosses the minimum at zero (**overshooting**). However, $J(-0.6) = 0.36 < 9$, so overshooting does not automatically mean divergence.
+
+- **Case 4: Excessively large learning rate ($\eta = 1.1$)**
+  $$w_{\text{new}} = 3 - (1.1 \times 6) = -3.6 \implies J(-3.6) = 12.96 > 9$$
+  *Observation:* **Divergence** — the objective worsens and moves away from the minimum.
+
+#### Comparison table
+
+| Learning rate ($\eta$) | New $w$ | New objective $J(w)$ | Observation |
+| :---: | :---: | :---: | :--- |
+| $0.00001$ | $2.99994$ | $8.9996400036$ | Very slow |
+| $0.1$ | $2.4$ | $5.76$ | Good progress |
+| $0.6$ | $-0.6$ | $0.36$ | Overshoot, but improvement |
+| $1.1$ | $-3.6$ | $12.96$ | Objective worsens (diverges) |
+
+#### A useful mathematical result
+For the particular objective $J(w) = w^2$:
+
+$$
+w_{\text{new}} = w - \eta(2w) = w(1 - 2\eta)
+$$
+
+For convergence from a nonzero starting point, we require:
+
+$$
+|1 - 2\eta| < 1 \implies \boxed{0 < \eta < 1}
+$$
+
+*(Note: This convergence range applies to this specific 1D quadratic with this update rule; it is not a universal learning-rate rule for every optimization problem.)*
+
+---
+
+## 10. Gradient Descent vs Gradient Ascent
+
+These two methods use opposite update directions.
+
+| Gradient Descent | Gradient Ascent |
+| :--- | :--- |
+| Minimizes objective | Maximizes objective |
+| Moves opposite to gradient ($-\nabla J$) | Moves along gradient ($+\nabla J$) |
+| Subtracts gradient | Adds gradient |
+| Used for minimizing loss / risk | Used for maximizing likelihood / reward |
+
+**Formulas:**
+
+- **Gradient Descent:**
+  $$\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} - \eta \nabla J$$
+- **Gradient Ascent:**
+  $$\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} + \eta \nabla J$$
+
+### Numerical comparison
+Suppose $J(w) = w^2$, $w = 3$, and $\eta = 0.1$, so $J'(3) = 6$:
+- **Gradient Descent:** $w_{\text{new}} = 3 - 0.6 = 2.4$ (moves toward minimum at $0$)
+- **Gradient Ascent:** $w_{\text{new}} = 3 + 0.6 = 3.6$ (increases the objective)
+
+---
+
+## 11. Quant Finance applications
+
+### 11.1 Portfolio optimization
+Suppose we have a portfolio with $n$ assets. Let:
+
+$$
+\mathbf{w} =
+\begin{bmatrix}
+w_1 \\
+w_2 \\
+\vdots \\
+w_n
+\end{bmatrix}
+$$
+
+The portfolio variance is:
+
+$$
+\boxed{\sigma_p^2 = \mathbf{w}^\top \Sigma \mathbf{w}}
+$$
+
+Where:
+- $\mathbf{w}$: portfolio weights
+- $\Sigma$: covariance matrix
+- $\sigma_p^2$: portfolio variance
+
+A Quant Researcher may want to minimize portfolio variance subject to constraints, such as:
+
+$$
+\sum_{i=1}^{n} w_i = 1
+$$
+
+This is a **constrained optimization problem** (we will study Lagrange multipliers in Lesson 4).
+
+### 11.2 Option pricing
+An option price can be represented as a function of several variables:
+
+$$
+C = f(S, K, T, r, \sigma)
+$$
+
+Where:
+- $S$: underlying spot price
+- $K$: strike price
+- $T$: time to expiry
+- $r$: risk-free interest rate
+- $\sigma$: volatility
+
+Partial derivatives measure sensitivity ("the Greeks") to individual inputs:
+- **Delta ($\Delta$):** $\frac{\partial C}{\partial S}$ (sensitivity to spot price)
+- **Vega ($\mathcal{V}$):** $\frac{\partial C}{\partial \sigma}$ (sensitivity to volatility)
+
+### 11.3 Machine learning and alpha research
+Suppose a model predicts returns using parameters:
+
+$$
+\hat{y} = f(x_1, x_2, \ldots, x_n; \boldsymbol{\theta})
+$$
+
+We define a loss function $J(\boldsymbol{\theta})$ and use Gradient Descent to update parameters. However, a lower training loss does not guarantee better out-of-sample trading performance. A research-quality workflow must also consider:
+- Look-ahead bias
+- Data leakage
+- Overfitting
+- Transaction costs & slippage
+- Out-of-sample performance
+- Robustness across market regimes
+
+> **Theory vs reality:** Optimization finds a solution to the objective you provide. It does not guarantee that the objective represents a genuine, tradable market opportunity.
+
+---
+
+## 12. Python implementation of Gradient Descent
+
+### 12.1 From scratch — no optimization library
+We minimize $J(x, y) = x^2 + 4y^2$, where $J_x = 2x$ and $J_y = 8y$, starting at $(x, y) = (3, 2)$ with $\eta = 0.1$:
+
+```python
+# Objective function
+def objective(x, y):
+    return x**2 + 4 * y**2
+
+# Gradient function
+def gradient(x, y):
+    dx = 2 * x
+    dy = 8 * y
+    return dx, dy
+
+# Starting parameters
+x = 3.0
+y = 2.0
+
+# Learning rate
+eta = 0.1
+
+# Gradient descent iterations
+for step in range(10):
+    # Calculate gradient
+    dx, dy = gradient(x, y)
+    # Update parameters
+    x = x - eta * dx
+    y = y - eta * dy
+    # Calculate updated objective
+    loss = objective(x, y)
+    print(f"Step {step + 1}: x={x:.4f}, y={y:.4f}, loss={loss:.6f}")
+```
+
+**Workflow summary:**
+1. Define the objective.
+2. Calculate partial derivatives.
+3. Choose starting parameters.
+4. Calculate the gradient.
+5. Update parameters in the opposite direction.
+6. Recalculate the objective and repeat.
+
+### 12.2 NumPy implementation
+
+```python
+import numpy as np
+
+# Starting parameter vector
+theta = np.array([3.0, 2.0])
+
+# Learning rate
+eta = 0.1
+
+# Objective function
+def objective(theta):
+    x, y = theta
+    return x**2 + 4 * y**2
+
+# Gradient function
+def gradient(theta):
+    x, y = theta
+    return np.array([
+        2 * x,
+        8 * y
+    ])
+
+# Gradient descent
+for step in range(10):
+    grad = gradient(theta)
+    theta = theta - eta * grad
+    loss = objective(theta)
+    print(f"Step {step + 1}: theta={theta}, loss={loss:.6f}")
+```
+
+#### Why use NumPy?
+Instead of separately updating $x$ and $y$, NumPy allows us to update the entire parameter vector as a single vectorized operation:
+
+$$
+\boldsymbol{\theta} = \begin{bmatrix} x \\ y \end{bmatrix}, \qquad \nabla J = \begin{bmatrix} 2x \\ 8y \end{bmatrix}
+$$
+
+#### Complexity
+For this two-variable objective:
+- Gradient calculation: $\mathcal{O}(1)$
+- Parameter update: $\mathcal{O}(1)$
+- Total for $k$ iterations: $\mathcal{O}(k)$
+
+For an objective with $n$ parameters where each gradient component takes $\mathcal{O}(1)$ time, the total cost is typically $\mathcal{O}(kn)$.
+
+#### Common Python pitfalls
+1. Incorrect gradient formula.
+2. Updating one variable but forgetting another.
+3. Using an inappropriate learning rate.
+4. Confusing array shapes and broadcasting.
+5. Stopping without checking convergence.
+6. Failing to check whether the objective actually decreases.
+
+---
+
+## 13. Theory vs reality — important research limitations
+
+| Mathematical idea | Practical limitation |
+| :--- | :--- |
+| Gradient points towards steepest increase | Only a local direction |
+| Negative gradient points towards steepest decrease | May lead to a local rather than global minimum |
+| Gradient Descent minimizes an objective | The chosen objective may not represent economic value |
+| Lower training loss | Does not guarantee out-of-sample success |
+| Small gradient ($\nabla J \approx \mathbf{0}$) | Does not always mean a global optimum (could be a saddle point) |
+| Large learning rate | May cause overshooting or divergence |
+| Contour plot | Only visualizes selected level values |
+
+> **Key rule:** For quantitative research, never conclude that a model is profitable just because an optimizer found a low loss. Always test economic significance, transaction costs, robustness, and out-of-sample performance.
+
+---
+
+## 14. Practice questions
+
+> *Do not look up the answers. Attempt them independently.*
+
+### A. Conceptual questions
+1. **Easy:** What is the difference between a function of one variable and a function of two variables?
+2. **Easy:** Explain domain and range with an example.
+3. **Medium:** Why is $f(x, y) = x^2 + y^2$ represented by a 3D surface?
+4. **Medium:** What does a level curve represent?
+5. **Hard:** Why does the gradient point in the direction of maximum directional increase?
+
+### B. Numerical questions
+1. Given $f(x, y) = 3x^2 + 2y^2$, calculate the gradient $\nabla f$ at $(2, 3)$.
+2. Given $f(x, y) = x^2 + 4y^2$, find the level curve for $c = 16$ and identify its semi-axes.
+3. Given $J(w) = w^2$, starting at $w = 5$, perform one Gradient Descent update using $\eta = 0.1$.
+
+### C. Coding questions
+
+#### Coding 1 — Easy
+Write a Python function that:
+- Accepts `x` and `y`.
+- Calculates $f(x, y) = x^2 + 3y^2$.
+- Returns the result.
+
+**Expected I/O:**
+- Input: `x = 2, y = 3`
+- Output: `31`
+
+#### Coding 2 — Medium
+Implement Gradient Descent from scratch for $J(w) = w^2$.
+
+**Requirements:**
+- Starting point: $w = 5$
+- Learning rate: $\eta = 0.1$
+- Iterations: `10`
+- Print $w$ and objective after each iteration.
+
+**Expected behavior:** The absolute value of $w$ should approach zero.
+
+---
+
+## 15. Quant Researcher interview questions
+
+> *Attempt these when ready. Model answers will be provided only after you attempt them.*
+
+| No. | Question | Difficulty | Firm type |
+| :---: | :--- | :---: | :--- |
+| 1 | What is the geometric interpretation of a gradient? | Easy | Bank |
+| 2 | Why is the gradient perpendicular to a level curve? | Medium | Bank |
+| 3 | What happens if the learning rate is excessively large? | Medium | Prop Trading |
+| 4 | Explain the difference between local and global minima. | Medium | Hedge Fund |
+| 5 | How would you optimize portfolio weights subject to a sum-to-one constraint? | Hard | Hedge Fund |
+| 6 | How can poor numerical conditioning affect Gradient Descent? | Hard | Quant Research |
+| 7 | Why does minimizing training loss not guarantee trading profitability? | Hard | Quant Research |
+
+---
+
+## 16. Cheat sheet — formulas to remember
+
+| Concept | Formula |
+| :--- | :--- |
+| **Two-variable function** | $z = f(x, y)$ |
+| **Level curve** | $f(x, y) = c$ |
+| **Partial derivative w.r.t. $x$** | $\frac{\partial f}{\partial x}$ |
+| **Partial derivative w.r.t. $y$** | $\frac{\partial f}{\partial y}$ |
+| **Gradient** | $\nabla f = \begin{bmatrix} f_x \\ f_y \end{bmatrix} = [f_x, f_y]^\top$ |
+| **Gradient magnitude** | $\|\nabla f\| = \sqrt{f_x^2 + f_y^2}$ |
+| **Directional derivative** | $D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u}$ |
+| **Gradient Descent** | $\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} - \eta \nabla J$ |
+| **Gradient Ascent** | $\boldsymbol{\theta}_{\text{new}} = \boldsymbol{\theta}_{\text{old}} + \eta \nabla J$ |
+| **Portfolio variance** | $\sigma_p^2 = \mathbf{w}^\top \Sigma \mathbf{w}$ |
+
+### Five common mistakes
+1. Confusing a level-curve equation ($f(x, y) = c$) with a single point on the curve.
+2. Confusing a partial derivative (instantaneous rate) with a finite change ($\Delta f$).
+3. Forgetting to hold other variables constant during partial differentiation.
+4. Confusing gradient direction ($+\nabla J$) with negative-gradient direction ($-\nabla J$).
+5. Assuming every Gradient Descent problem converges to the global optimum just because the learning rate is small.
+
+### Three-line Hinglish revision
+- Multivariable function mein multiple inputs hote hain aur ek output hota hai.
+- Partial derivative ek input ka local effect batata hai; gradient saare partial derivatives ko combine karta hai.
+- Minimum ke liye negative gradient ($-\nabla J$) use karte hain, aur learning rate ($\eta$) step size control karta hai.
+Calculus_III_Lesson_3_Functions_of_Several_Variables.md
+Displaying Calculus_III_Lesson_3_Functions_of_Several_Variables.md.
