@@ -3017,3 +3017,1693 @@ Implement Gradient Descent from scratch for $J(w) = w^2$.
 - Minimum ke liye negative gradient ($-\nabla J$) use karte hain, aur learning rate ($\eta$) step size control karta hai.
 Calculus_III_Lesson_3_Functions_of_Several_Variables.md
 Displaying Calculus_III_Lesson_3_Functions_of_Several_Variables.md.
+
+
+# Calculus III — Lesson 4: Partial Derivatives & Optimization
+**Expanded Full-Detail Notes for Quant Research**
+
+* **Course:** Calculus III
+* **Lesson:** 4 — Partial Derivatives & Optimization
+* **Priority:** CORE
+* **Estimated study/revision time:** 3–4 hours
+* **Prerequisites:** Functions of several variables, vectors and dot product, basic differentiation, matrix algebra basics
+* **Why this matters:** Quant research routinely studies functions with many inputs: portfolio risk as a function of weights, option value as a function of market variables, execution cost as a function of order size and urgency, and model loss as a function of parameters. Partial derivatives measure local sensitivity; gradients identify directions of change; Hessians describe local curvature; constrained optimization formalizes decisions under budgets, exposure limits and risk constraints.
+
+---
+
+## 1. Learning objectives
+
+By the end of this lesson, you should be able to:
+
+1. Explain the difference between an ordinary derivative and a partial derivative.
+2. Calculate first- and second-order partial derivatives.
+3. Apply the multivariable chain rule.
+4. Interpret a gradient as a vector of sensitivities and as the direction of steepest local increase.
+5. Find stationary points and distinguish them from general critical points.
+6. Build and interpret a Hessian matrix.
+7. Classify a two-variable stationary point using the second-derivative test.
+8. Explain why a zero Hessian determinant makes the standard test inconclusive.
+9. Formulate constrained optimization with Lagrange multipliers.
+10. Interpret a Lagrange multiplier as a shadow price under suitable regularity conditions.
+11. Derive the two-asset minimum-variance portfolio weights.
+12. Express the $N$-asset portfolio variance as $w^T\Sigma w$.
+13. Explain singular and ill-conditioned covariance matrices and their effect on optimization.
+14. Implement calculations from scratch and with NumPy/SciPy.
+15. Identify estimation error, overfitting, look-ahead bias and implementation costs in portfolio optimization.
+
+---
+
+## 2. Intuition first: why partial derivatives?
+
+### 2.1 One input versus many inputs
+
+For a single-input function,
+
+$$
+y = f(x),
+$$
+
+the derivative $dy/dx$ measures how the output changes when the input $x$ changes locally.
+
+But a quant model often has several inputs:
+
+$$
+z = f(x, y).
+$$
+
+For example, a portfolio's risk may depend on two asset weights:
+
+$$
+\sigma_p^2 = f(w_A, w_B).
+$$
+
+If we change $w_A$, what happens to risk while temporarily holding $w_B$ fixed? That is a partial derivative:
+
+$$
+\frac{\partial f}{\partial w_A}
+$$
+
+If we change $w_B$, holding $w_A$ fixed:
+
+$$
+\frac{\partial f}{\partial w_B}
+$$
+
+* **English:** A partial derivative measures the local sensitivity of a multivariable function to one input, with the other inputs held fixed.
+* **Hinglish:** Socho portfolio mein Asset A aur Asset B ke weights hain. Agar hum sirf A ka weight thoda badhate hain aur B ko temporarily constant rakhte hain, portfolio risk kitna change hota hai? Ye partial derivative batata hai.
+
+The phrase *"holding the other variables fixed"* is essential. It defines the particular sensitivity being measured.
+
+### 2.2 A simple business analogy
+
+Suppose a shop's daily profit is
+
+$$
+P(q, p) = pq - C(q),
+$$
+
+where:
+* $q$ = quantity sold,
+* $p$ = selling price per unit,
+* $C(q)$ = total cost.
+
+Then:
+* $\partial P/\partial q$: local profit sensitivity to quantity, holding price fixed.
+* $\partial P/\partial p$: local profit sensitivity to price, holding quantity fixed.
+
+In a real business, changing price may also change quantity demanded. The partial derivative is a controlled local sensitivity, not automatically the full real-world effect. The chain rule handles linked inputs.
+
+---
+
+## 3. Formal definition of a partial derivative
+
+For a function $f(x, y)$, the partial derivative with respect to $x$ at $(a, b)$ is
+
+$$
+f_x(a, b) = \frac{\partial f}{\partial x}(a, b) = \lim_{h \to 0} \frac{f(a + h, b) - f(a, b)}{h},
+$$
+
+provided the limit exists.
+
+Similarly,
+
+$$
+f_y(a, b) = \frac{\partial f}{\partial y}(a, b) = \lim_{h \to 0} \frac{f(a, b + h) - f(a, b)}{h}.
+$$
+
+Notice:
+* In $f_x$, $y = b$ remains fixed.
+* In $f_y$, $x = a$ remains fixed.
+
+### 3.1 Calculation rules
+
+When differentiating with respect to $x$:
+* Treat $y$ as a constant.
+* Differentiate powers of $x$ normally.
+* Terms containing no $x$ have derivative zero.
+
+**Example:**
+
+$$
+f(x, y) = 3x^2y + 5xy^2 + 7y^3.
+$$
+
+With respect to $x$, treat $y$ as a constant:
+
+$$
+f_x = 6xy + 5y^2.
+$$
+
+With respect to $y$, treat $x$ as a constant:
+
+$$
+f_y = 3x^2 + 10xy + 21y^2.
+$$
+
+**Worked numeric evaluation:**
+
+At $(x, y) = (2, 1)$:
+
+$$
+f_x(2, 1) = 6(2)(1) + 5(1)^2 = 17,
+$$
+
+$$
+f_y(2, 1) = 3(2)^2 + 10(2)(1) + 21(1)^2 = 53.
+$$
+
+**Interpretation:** Near this point, holding $y$ fixed, a small increase in $x$ changes $f$ at approximately $17$ output-units per $x$-unit. Holding $x$ fixed, a small increase in $y$ changes $f$ at approximately $53$ output-units per $y$-unit.
+
+These are local approximations, not necessarily exact changes for large moves.
+
+---
+
+## 4. Second-order and mixed partial derivatives
+
+First derivatives measure local sensitivity. Second derivatives measure how that sensitivity itself changes.
+
+For $f(x, y)$:
+
+$$
+f_{xx} = \frac{\partial}{\partial x}(f_x), \qquad f_{yy} = \frac{\partial}{\partial y}(f_y).
+$$
+
+Mixed partial derivatives are:
+
+$$
+f_{xy} = \frac{\partial}{\partial y}(f_x), \qquad f_{yx} = \frac{\partial}{\partial x}(f_y).
+$$
+
+### 4.1 Full worked example
+
+Let
+
+$$
+f(x, y) = x^2y + 3xy^2.
+$$
+
+First-order partial derivatives:
+
+$$
+f_x = 2xy + 3y^2,
+$$
+
+$$
+f_y = x^2 + 6xy.
+$$
+
+Second-order derivatives:
+
+$$
+f_{xx} = 2y,
+$$
+
+$$
+f_{yy} = 6x,
+$$
+
+$$
+f_{xy} = 2x + 6y,
+$$
+
+$$
+f_{yx} = 2x + 6y.
+$$
+
+Thus,
+
+$$
+f_{xy} = f_{yx}.
+$$
+
+### 4.2 Clairaut's theorem
+
+If the relevant second partial derivatives are continuous in a neighbourhood of a point, then
+
+$$
+f_{xy} = f_{yx}
+$$
+
+at that point.
+
+This is a sufficient condition, not a statement that mixed partials must always be equal for every pathological function.
+
+* **Hinglish:** Pehle $x$ ke respect mein derivative lo, phir $y$; ya pehle $y$, phir $x$. Agar required continuity conditions satisfy hoti hain, dono routes same result denge.
+
+### 4.3 Why mixed derivatives matter in finance
+
+A mixed derivative measures interaction between two inputs.
+
+**Examples:**
+* How does option delta change as volatility changes? A mixed sensitivity related to **vanna**.
+* How does portfolio risk sensitivity to Asset A's weight change when Asset B's weight changes?
+* How does a model's sensitivity to one parameter depend on another parameter?
+
+For a smooth option-value function $V(S, \sigma, t, \ldots)$, cross-partials can describe interactions between market inputs. In practice, Greeks have precise conventions and units; do not identify every mixed partial with a named Greek without checking the definition.
+
+---
+
+## 5. The multivariable chain rule
+
+### 5.1 Why do we need it?
+
+Suppose
+
+$$
+z = f(x, y),
+$$
+
+but both $x$ and $y$ depend on time $t$:
+
+$$
+x = x(t), \qquad y = y(t).
+$$
+
+Then changing time changes $z$ through both paths.
+
+The chain rule is
+
+$$
+\boxed{\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}}
+$$
+
+Each term is one route through which time affects the output.
+
+### 5.2 Dependency diagram
+
+```text
+          t
+         / \
+        /   \
+       x     y
+        \   /
+         \ /
+          z = f(x,y)
+```
+
+The total rate of change adds the contributions through both paths.
+
+### 5.3 Worked example — verify two ways
+
+Let
+
+$$
+z = x^2 + y^2, \qquad x = 2t, \qquad y = 3t.
+$$
+
+**Method 1: substitute first**
+
+$$
+z(t) = (2t)^2 + (3t)^2 = 4t^2 + 9t^2 = 13t^2.
+$$
+
+Therefore,
+
+$$
+\frac{dz}{dt} = 26t.
+$$
+
+At $t = 1$, the derivative is $26$.
+
+**Method 2: chain rule**
+
+$$
+f_x = 2x, \qquad f_y = 2y,
+$$
+
+$$
+\frac{dx}{dt} = 2, \qquad \frac{dy}{dt} = 3.
+$$
+
+Therefore,
+
+$$
+\frac{dz}{dt} = (2x)(2) + (2y)(3) = 4x + 6y.
+$$
+
+Substitute $x = 2t$, $y = 3t$:
+
+$$
+\frac{dz}{dt} = 8t + 18t = 26t.
+$$
+
+Both methods agree.
+
+### 5.4 Quant interpretation
+
+Suppose portfolio risk $R$ depends on weights $w_A, w_B$, and the weights change through time. Then
+
+$$
+\frac{dR}{dt} = \frac{\partial R}{\partial w_A}\frac{dw_A}{dt} + \frac{\partial R}{\partial w_B}\frac{dw_B}{dt}.
+$$
+
+The partial derivatives describe sensitivity to each weight; the weight derivatives describe how quickly the portfolio is being rebalanced.
+
+> **Important:** If the covariance matrix also changes with time, then it is another input path. The total derivative must include that path too.
+
+---
+
+## 6. Gradient: all first-order sensitivities together
+
+For $f(x, y)$, define the gradient:
+
+$$
+\boxed{\nabla f(x, y) = \begin{bmatrix} f_x \\ f_y \end{bmatrix}}
+$$
+
+For $f(x_1, \ldots, x_n)$:
+
+$$
+\nabla f = \begin{bmatrix} \partial f/\partial x_1 \\ \vdots \\ \partial f/\partial x_n \end{bmatrix}.
+$$
+
+The gradient is a **vector**, not a scalar.
+
+### 6.1 Direction of steepest increase
+
+At a point where the function is differentiable:
+* The gradient points in the direction of **steepest local increase**.
+* The negative gradient points in the direction of **steepest local decrease**.
+* The gradient magnitude measures the maximum first-order rate of increase per unit distance under the usual Euclidean norm.
+
+For a small displacement $\Delta x$, the first-order approximation is
+
+$$
+f(x + \Delta x) \approx f(x) + \nabla f(x)^T \Delta x.
+$$
+
+The term $\nabla f(x)^T \Delta x$ is the local linear prediction of the output change.
+
+### 6.2 Level curves and perpendicularity
+
+A level curve is the set of points where
+
+$$
+f(x, y) = c
+$$
+
+for a constant $c$.
+
+Moving along a smooth level curve does not change the function value. If $v$ is a tangent direction to the level curve, then locally
+
+$$
+\nabla f \cdot v = 0.
+$$
+
+Therefore, the gradient is **perpendicular** to the level curve when the gradient is nonzero.
+
+```text
+             gradient
+                ↑
+                |
+       level curve: f(x,y)=c
+          ------•------
+                |
+```
+
+* **Hinglish:** Level curve par move karoge to function ki value same rahegi. Gradient us direction mein hota hai jahan value sabse tez badhti hai. Isliye gradient level curve ke perpendicular hota hai.
+
+### 6.3 Worked example
+
+Let
+
+$$
+f(x, y) = x^2 + 3y^2.
+$$
+
+Then
+
+$$
+\nabla f = \begin{bmatrix} 2x \\ 6y \end{bmatrix}.
+$$
+
+At $(1, 2)$:
+
+$$
+\nabla f(1, 2) = \begin{bmatrix} 2 \\ 12 \end{bmatrix}.
+$$
+
+This says the function is locally much more sensitive to $y$ than to $x$ at this point, per one unit of each coordinate. The units and scaling of the inputs matter when comparing sensitivities.
+
+### 6.4 Gradient descent connection
+
+To minimize a differentiable objective $J(\theta)$, a basic gradient-descent update is
+
+$$
+\boxed{\theta_{k+1} = \theta_k - \eta \nabla J(\theta_k)}
+$$
+
+where:
+* $\theta_k$ = current parameter vector,
+* $\eta > 0$ = learning rate / step size,
+* $\nabla J$ = gradient.
+
+The minus sign moves against the local increase direction.
+
+If $\eta$ is:
+* **Too small:** progress may be very slow.
+* **Too large:** updates may overshoot or diverge.
+* **Sensibly chosen:** the objective may decrease, subject to assumptions and algorithm details.
+
+Gradient descent is not guaranteed to find a global minimum for every non-convex objective.
+
+**Quant/ML application:**
+For a model with parameters $\theta$, the loss $J(\theta)$ measures mismatch between predictions and targets. The gradient tells us how to adjust parameters locally to reduce loss. In trading research, a low training loss does not establish a profitable strategy: out-of-sample validation, realistic costs and leakage controls remain essential.
+
+---
+
+## 7. Stationary points and critical points
+
+### 7.1 Stationary point
+
+For a differentiable function of two variables, a stationary point satisfies
+
+$$
+\boxed{f_x(x^*, y^*) = 0, \qquad f_y(x^*, y^*) = 0}
+$$
+
+or equivalently,
+
+$$
+\nabla f(x^*, y^*) = 0.
+$$
+
+At such a point, there is no first-order change in any direction.
+
+### 7.2 Critical point
+
+A critical point is generally a point in the domain where:
+* the gradient is zero, or
+* one or more required first derivatives do not exist.
+
+Every stationary point is a critical point, but not every critical point is stationary.
+
+### 7.3 Example: find a stationary point
+
+Let
+
+$$
+J(x, y) = (x - 4)^2 + 2(y - 3)^2.
+$$
+
+First derivatives:
+
+$$
+J_x = 2(x - 4), \qquad J_y = 4(y - 3).
+$$
+
+Set them equal to zero:
+
+$$
+2(x - 4) = 0 \Rightarrow x = 4,
+$$
+
+$$
+4(y - 3) = 0 \Rightarrow y = 3.
+$$
+
+The stationary point is $(4, 3)$.
+
+The function is a sum of nonnegative squared terms, so its global minimum is $J(4, 3) = 0$. The Hessian test below also confirms a strict local minimum.
+
+---
+
+## 8. The Hessian matrix: local curvature
+
+### 8.1 Definition
+
+The Hessian collects all second-order partial derivatives:
+
+$$
+\boxed{
+H_f(x, y) = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy} \end{bmatrix}
+}
+$$
+
+For a sufficiently smooth scalar function of $n$ variables, the Hessian is an $n \times n$ matrix.
+
+If the second partial derivatives are continuous, the Hessian is symmetric:
+
+$$
+H = H^T.
+$$
+
+### 8.2 Why curvature matters
+
+The gradient describes the local slope. The Hessian describes how that slope changes.
+
+A second-order Taylor approximation around a point $x$ is
+
+$$
+f(x + \Delta x) \approx f(x) + \nabla f(x)^T \Delta x + \frac{1}{2} \Delta x^T H(x) \Delta x.
+$$
+
+At a stationary point, the gradient term is zero, so local behaviour is governed to second order by
+
+$$
+\frac{1}{2} \Delta x^T H(x) \Delta x.
+$$
+
+This is why the Hessian helps classify a stationary point.
+
+### 8.3 Two-variable second-derivative test
+
+At a stationary point, define
+
+$$
+D = f_{xx}f_{yy} - (f_{xy})^2 = \det(H).
+$$
+
+Then, under the standard smoothness conditions:
+
+| Condition | Classification |
+| :--- | :--- |
+| $D > 0$ and $f_{xx} > 0$ | Strict local minimum |
+| $D > 0$ and $f_{xx} < 0$ | Strict local maximum |
+| $D < 0$ | Saddle point |
+| $D = 0$ | Test is inconclusive |
+
+> **Critical correction:** When $D > 0$, use the sign of $f_{xx}$, **not** $f_{xy}$, to distinguish a minimum from a maximum.
+
+### 8.4 Why does the test work? Geometric intuition
+
+For a symmetric $2 \times 2$ Hessian:
+* **Positive definite** curvature means the surface bends upward in every nonzero direction: local minimum.
+* **Negative definite** curvature means it bends downward in every nonzero direction: local maximum.
+* **Indefinite** curvature means some directions bend upward and others downward: saddle.
+
+The determinant sign helps distinguish these curvature patterns when the Hessian is non-degenerate.
+
+### 8.5 Four worked classifications
+
+#### Example A — local minimum
+
+$$
+f(x, y) = x^2 + 4y^2.
+$$
+
+Gradient:
+
+$$
+f_x = 2x, \qquad f_y = 8y.
+$$
+
+Stationary point: $(0, 0)$.
+
+Hessian:
+
+$$
+H = \begin{bmatrix} 2 & 0 \\ 0 & 8 \end{bmatrix}.
+$$
+
+$$
+D = (2)(8) - 0 = 16 > 0, \qquad f_{xx} = 2 > 0.
+$$
+
+Therefore, $(0, 0)$ is a strict local minimum. In fact, it is also the global minimum.
+
+#### Example B — local maximum
+
+$$
+f(x, y) = -x^2 - 3y^2.
+$$
+
+Stationary point: $(0, 0)$.
+
+$$
+H = \begin{bmatrix} -2 & 0 \\ 0 & -6 \end{bmatrix}, \qquad D = (-2)(-6) = 12 > 0.
+$$
+
+Since $f_{xx} = -2 < 0$, the origin is a strict local maximum.
+
+#### Example C — saddle point
+
+$$
+f(x, y) = x^2 - y^2.
+$$
+
+Stationary point: $(0, 0)$.
+
+$$
+H = \begin{bmatrix} 2 & 0 \\ 0 & -2 \end{bmatrix}, \qquad D = (2)(-2) - 0 = -4 < 0.
+$$
+
+Therefore, the origin is a saddle point.
+
+Check by paths:
+* Along $y = 0$, $f = x^2 \ge 0$.
+* Along $x = 0$, $f = -y^2 \le 0$.
+
+Arbitrarily close to the origin, the function takes values above and below $f(0, 0) = 0$.
+
+#### Example D — inconclusive test
+
+$$
+f(x, y) = x^4 + y^4.
+$$
+
+At $(0, 0)$, the gradient is zero and all second partial derivatives are zero. Thus $D = 0$.
+
+The second-derivative test is inconclusive. But the function is nonnegative everywhere and equals zero only at the origin, so the origin is a strict global minimum.
+
+This example demonstrates that *"inconclusive"* does not mean *"no minimum"*; it means this particular test cannot decide.
+
+### 8.6 A common error: mixing up the determinant
+
+For
+
+$$
+H = \begin{bmatrix} 2 & 4 \\ 4 & 10 \end{bmatrix},
+$$
+
+$$
+D = (2)(10) - (4)(4) = 20 - 16 = 4.
+$$
+
+Since $D > 0$ and $f_{xx} = 2 > 0$, it is a local minimum at a stationary point.
+
+Do not use $f_{xy} = 4$ to decide min versus max.
+
+---
+
+## 9. Positive definiteness and the link to portfolio covariance
+
+A symmetric matrix $A$ is:
+* **Positive definite** if $x^T A x > 0$ for every nonzero vector $x$.
+* **Positive semidefinite** if $x^T A x \ge 0$ for every vector $x$.
+* **Negative definite** if $x^T A x < 0$ for every nonzero vector $x$.
+* **Indefinite** if the quadratic form can be positive for some directions and negative for others.
+
+For a $2 \times 2$ symmetric matrix, positive definiteness is equivalent to
+
+$$
+a_{11} > 0, \qquad \det(A) > 0.
+$$
+
+A covariance matrix $\Sigma$ is **positive semidefinite** in exact arithmetic because
+
+$$
+w^T \Sigma w = \operatorname{Var}(w^T R) \ge 0.
+$$
+
+It may be **positive definite** if there is no exact linear dependence among the return series and the covariance estimate has full rank.
+
+**Connection:** Portfolio variance is a quadratic form. The same matrix curvature ideas used in the Hessian test appear in portfolio optimization.
+
+---
+
+## 10. Unconstrained optimization
+
+An unconstrained optimization problem has no explicit equality or inequality restrictions on the decision variables.
+
+For a differentiable objective $f(x, y)$, candidate interior optima are often found by solving
+
+$$
+\nabla f(x, y) = 0.
+$$
+
+Then classify the candidates using the Hessian or another suitable argument.
+
+### 10.1 Worked example
+
+Minimize
+
+$$
+J(x, y) = (x - 4)^2 + 2(y - 3)^2.
+$$
+
+We found the stationary point $(4, 3)$.
+
+The Hessian is
+
+$$
+H = \begin{bmatrix} 2 & 0 \\ 0 & 4 \end{bmatrix}.
+$$
+
+It is positive definite, so the point is a strict local minimum. Since the objective is a sum of nonnegative squares and grows as either coordinate moves far away, this is also the global minimum.
+
+### 10.2 Local versus global optimum
+
+* A **local minimum** is no greater than nearby function values.
+* A **global minimum** is no greater than every feasible function value in the entire domain.
+* A **local maximum** is no smaller than nearby values.
+* A **global maximum** is no smaller than every feasible value.
+
+A Hessian test at one point is generally a local test. It does not automatically prove global optimality.
+
+Convexity can help: for a convex objective over a convex feasible set, any local minimum is global. Strict convexity typically gives uniqueness.
+
+---
+
+## 11. Constrained optimization and Lagrange multipliers
+
+### 11.1 Why constraints appear in finance
+
+A portfolio manager cannot choose arbitrary weights if the mandate imposes restrictions.
+
+**Examples:**
+* Fully invested: weights sum to $1$.
+* Long-only: every weight is nonnegative.
+* Sector exposure capped.
+* Leverage limited.
+* Tracking error below a threshold.
+* Portfolio beta or duration constrained.
+
+An optimization problem with an equality constraint may be written as
+
+$$
+\max_{x, y} f(x, y) \quad \text{subject to} \quad g(x, y) = c.
+$$
+
+At a regular constrained optimum, the objective gradient is parallel to the constraint gradient:
+
+$$
+\nabla f = \lambda \nabla g.
+$$
+
+This is the geometric idea behind the Lagrange multiplier.
+
+### 11.2 Lagrangian construction
+
+For a maximization problem with equality constraint $g(x, y) = c$, one common convention is
+
+$$
+\boxed{L(x, y, \lambda) = f(x, y) - \lambda(g(x, y) - c)}
+$$
+
+The first-order conditions are
+
+$$
+\frac{\partial L}{\partial x} = 0, \qquad \frac{\partial L}{\partial y} = 0, \qquad \frac{\partial L}{\partial \lambda} = 0.
+$$
+
+The last equation restores the original constraint.
+
+Some textbooks use a plus sign instead of a minus sign. Either convention is valid if used consistently; the numerical sign of $\lambda$ changes accordingly.
+
+### 11.3 Worked example: maximize $xy$ subject to $x + y = 12$
+
+Assume $x, y \ge 0$.
+
+* **Objective:** $\max xy$
+* **Constraint:** $x + y = 12$
+
+**Lagrangian:**
+
+$$
+L = xy - \lambda(x + y - 12).
+$$
+
+**FOCs:**
+
+$$
+L_x = y - \lambda = 0,
+$$
+
+$$
+L_y = x - \lambda = 0,
+$$
+
+$$
+L_\lambda = -(x + y - 12) = 0.
+$$
+
+From the first two equations:
+
+$$
+x = \lambda, \qquad y = \lambda \Rightarrow x = y.
+$$
+
+Using $x + y = 12$:
+
+$$
+2x = 12 \Rightarrow x = 6, \quad y = 6.
+$$
+
+**Objective value:**
+
+$$
+xy = 6 \times 6 = 36.
+$$
+
+To verify it is the maximum, substitute $y = 12 - x$:
+
+$$
+f(x) = x(12 - x) = 12x - x^2.
+$$
+
+$$
+f'(x) = 12 - 2x = 0 \Rightarrow x = 6, \qquad f''(x) = -2 < 0.
+$$
+
+Thus the maximum is $36$ at $(6, 6)$.
+
+### 11.4 Shadow-price interpretation of lambda
+
+Let the right-hand side of the constraint be $b$:
+
+$$
+\max xy \quad \text{subject to } x + y = b.
+$$
+
+The optimal value is
+
+$$
+V(b) = \frac{b^2}{4}.
+$$
+
+Therefore,
+
+$$
+\frac{dV}{db} = \frac{b}{2}.
+$$
+
+At $b = 12$, this derivative is $6$. Under the Lagrangian convention above, the optimal multiplier is $\lambda = 6$.
+
+**Interpretation:** Near $b = 12$, increasing the resource limit by one unit increases the optimal objective value by approximately $6$ units.
+
+This is the **shadow price**: the marginal value of relaxing the constraint's right-hand side.
+
+> **Important qualifications:** The shadow-price interpretation relies on appropriate regularity and differentiability conditions and on the chosen Lagrangian sign convention. It is a local marginal value, not necessarily the exact value of a large constraint change.
+>
+> **Hinglish:** Lambda batata hai ki constraint ko thoda relax karne se best possible objective kitna improve ho sakta hai — locally. Ye "har situation mein exact extra profit" nahi hota.
+
+---
+
+## 12. Two-asset minimum-variance portfolio: full derivation
+
+This is a central application of multivariable optimization.
+
+### 12.1 Setup
+
+Two risky assets A and B have:
+* weights $w_A, w_B$,
+* variances $\sigma_A^2, \sigma_B^2$,
+* covariance $\sigma_{AB}$.
+
+Portfolio return:
+
+$$
+R_p = w_A R_A + w_B R_B.
+$$
+
+Portfolio variance:
+
+$$
+\boxed{
+\sigma_p^2 = w_A^2 \sigma_A^2 + w_B^2 \sigma_B^2 + 2 w_A w_B \sigma_{AB}
+}
+$$
+
+For a fully invested portfolio:
+
+$$
+w_A + w_B = 1.
+$$
+
+We want to minimize portfolio variance subject to this budget constraint.
+
+### 12.2 Lagrangian method
+
+$$
+L = w_A^2 \sigma_A^2 + w_B^2 \sigma_B^2 + 2 w_A w_B \sigma_{AB} - \lambda(w_A + w_B - 1).
+$$
+
+**FOCs:**
+
+$$
+\frac{\partial L}{\partial w_A} = 2w_A\sigma_A^2 + 2w_B\sigma_{AB} - \lambda = 0,
+$$
+
+$$
+\frac{\partial L}{\partial w_B} = 2w_B\sigma_B^2 + 2w_A\sigma_{AB} - \lambda = 0,
+$$
+
+$$
+w_A + w_B = 1.
+$$
+
+Equating the first two expressions for $\lambda$:
+
+$$
+2w_A\sigma_A^2 + 2w_B\sigma_{AB} = 2w_B\sigma_B^2 + 2w_A\sigma_{AB}.
+$$
+
+Rearrange:
+
+$$
+w_A(\sigma_A^2 - \sigma_{AB}) = w_B(\sigma_B^2 - \sigma_{AB}).
+$$
+
+Using $w_B = 1 - w_A$, solve:
+
+$$
+\boxed{
+w_A^* = \frac{\sigma_B^2 - \sigma_{AB}}{\sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}}
+}
+$$
+
+and
+
+$$
+\boxed{
+w_B^* = 1 - w_A^* = \frac{\sigma_A^2 - \sigma_{AB}}{\sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}}
+}.
+$$
+
+These are the unconstrained full-investment minimum-variance weights, assuming the denominator is nonzero and the problem is well-defined.
+
+### 12.3 Alternative derivation by substitution
+
+Since $w_B = 1 - w_A$, write
+
+$$
+\sigma_p^2(w_A) = w_A^2 \sigma_A^2 + (1 - w_A)^2 \sigma_B^2 + 2w_A(1 - w_A)\sigma_{AB}.
+$$
+
+Differentiate with respect to $w_A$:
+
+$$
+\frac{d\sigma_p^2}{dw_A} = 2w_A\sigma_A^2 - 2(1 - w_A)\sigma_B^2 + 2(1 - 2w_A)\sigma_{AB}.
+$$
+
+Set equal to zero and solve to obtain the same formula.
+
+The second derivative is
+
+$$
+\frac{d^2\sigma_p^2}{dw_A^2} = 2(\sigma_A^2 + \sigma_B^2 - 2\sigma_{AB}).
+$$
+
+For a non-degenerate variance of the return spread $R_A - R_B$, this is positive, confirming a strict minimum along the fully invested line.
+
+### 12.4 Numeric example
+
+Suppose:
+
+$$
+\sigma_A^2 = 0.04, \qquad \sigma_B^2 = 0.01, \qquad \sigma_{AB} = 0.005.
+$$
+
+**Denominator:**
+
+$$
+0.04 + 0.01 - 2(0.005) = 0.04.
+$$
+
+**Weights:**
+
+$$
+w_A = \frac{0.01 - 0.005}{0.04} = 0.125,
+$$
+
+$$
+w_B = 1 - 0.125 = 0.875.
+$$
+
+**Portfolio variance:**
+
+$$
+\sigma_p^2 = (0.125)^2(0.04) + (0.875)^2(0.01) + 2(0.125)(0.875)(0.005)
+$$
+
+$$
+\sigma_p^2 = 0.000625 + 0.00765625 + 0.00109375 = 0.009375.
+$$
+
+**Portfolio volatility:**
+
+$$
+\sigma_p = \sqrt{0.009375} \approx 0.09682 = 9.682\%.
+$$
+
+> **Note:** Do not confuse variance with volatility: volatility is the square root of variance.
+
+### 12.5 Covariance versus correlation
+
+$$
+\sigma_{AB} = \operatorname{Cov}(R_A, R_B) = \rho_{AB}\sigma_A\sigma_B.
+$$
+
+Correlation is standardized and lies between $-1$ and $+1$. Covariance retains the units implied by the return scale.
+* **Positive covariance:** returns tend to move together.
+* **Negative covariance:** returns tend to move in opposite directions.
+* **Zero covariance:** no linear co-movement as measured by covariance.
+
+Zero covariance does not generally imply independence. Independence (with finite second moments) does imply zero covariance.
+
+---
+
+## 13. $N$-asset portfolio optimization
+
+### 13.1 Matrix representation
+
+For $n$ assets, define:
+
+$$
+w = \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix}, \qquad \Sigma = \begin{bmatrix} \sigma_{11} & \cdots & \sigma_{1n} \\ \vdots & \ddots & \vdots \\ \sigma_{n1} & \cdots & \sigma_{nn} \end{bmatrix}.
+$$
+
+Here:
+* $w$ is the $n \times 1$ weight vector.
+* $\Sigma$ is the $n \times n$ covariance matrix.
+* Diagonal entries are asset variances.
+* Off-diagonal entries are pairwise covariances.
+
+Portfolio variance is
+
+$$
+\boxed{\sigma_p^2 = w^T \Sigma w}.
+$$
+
+The full-investment constraint is
+
+$$
+\mathbf{1}^T w = 1,
+$$
+
+where $\mathbf{1}$ is a vector of ones.
+
+### 13.2 Derive the closed-form global minimum-variance weights
+
+**Problem:**
+
+$$
+\min_w w^T \Sigma w \quad \text{subject to} \quad \mathbf{1}^T w = 1.
+$$
+
+**Lagrangian:**
+
+$$
+L(w, \lambda) = w^T \Sigma w - \lambda(\mathbf{1}^T w - 1).
+$$
+
+For symmetric $\Sigma$:
+
+$$
+\nabla_w L = 2\Sigma w - \lambda\mathbf{1} = 0.
+$$
+
+Thus,
+
+$$
+2\Sigma w = \lambda\mathbf{1}.
+$$
+
+If $\Sigma$ is invertible:
+
+$$
+w = \frac{\lambda}{2}\Sigma^{-1}\mathbf{1}.
+$$
+
+Apply the constraint:
+
+$$
+\mathbf{1}^T w = \frac{\lambda}{2}\mathbf{1}^T \Sigma^{-1}\mathbf{1} = 1.
+$$
+
+Therefore,
+
+$$
+\frac{\lambda}{2} = \frac{1}{\mathbf{1}^T \Sigma^{-1}\mathbf{1}}.
+$$
+
+So,
+
+$$
+\boxed{
+w^* = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}^T \Sigma^{-1}\mathbf{1}}
+}.
+$$
+
+### 13.3 Assumptions and limitations
+
+This closed form assumes:
+1. The covariance matrix is appropriately estimated and invertible.
+2. The only constraint is full investment.
+3. Short selling is allowed unless the resulting weights happen to be nonnegative.
+4. There are no transaction costs, taxes, liquidity limits or turnover constraints in the objective.
+5. The estimated covariance matrix is treated as known, even though in practice it is estimated with error.
+
+If no-short constraints $w_i \ge 0$, box constraints or sector limits are added, the simple inverse formula generally no longer solves the constrained problem. Use a constrained optimizer such as a quadratic-programming solver or SciPy's optimization routines, with careful validation.
+
+---
+
+## 14. Singular and ill-conditioned covariance matrices
+
+### 14.1 What does singular mean?
+
+A square matrix is singular if it has no inverse. For a square matrix:
+
+$$
+\det(\Sigma) = 0
+$$
+
+implies it is singular.
+
+**Example:**
+
+$$
+\Sigma = \begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}.
+$$
+
+Its determinant is
+
+$$
+(1)(1) - (1)(1) = 0.
+$$
+
+The two columns are linearly dependent. The inverse does not exist.
+
+In portfolio data, exact singularity can arise when one return series is an exact linear combination of others, or when there are more assets than independent observations in the sample covariance estimate.
+
+### 14.2 What fails and what does not?
+
+If $\Sigma$ is singular:
+* The inverse-based closed-form formula **cannot** be used directly.
+* Portfolio variance $w^T \Sigma w$ **can still be calculated** for any supplied weight vector.
+* Other optimization methods or reduced-rank approaches may still be possible.
+
+This distinction is important: singular covariance does not mean portfolio risk is impossible to calculate.
+
+### 14.3 Near-singular / ill-conditioned matrices
+
+A matrix can be invertible but numerically close to singular. Its condition number is large, and small estimation or rounding errors can produce large changes in the inverse and hence in the optimized weights.
+
+This can create:
+* extreme long/short positions,
+* unstable weights across nearby samples,
+* large turnover,
+* poor out-of-sample behaviour.
+
+### 14.4 Practical remedies
+
+1. **Covariance shrinkage:** combine the sample covariance estimate with a structured target:
+   $$
+   \Sigma_{\text{shrink}} = (1 - \alpha)\hat{\Sigma} + \alpha T,
+   $$
+   where $T$ is a target matrix and $0 \le \alpha \le 1$.
+2. **Regularization:** penalize extreme weights or concentration, e.g.,
+   $$
+   \min_w \; w^T \Sigma w + \lambda \|w\|_2^2.
+   $$
+3. **Constraints:** long-only, maximum position size, sector and liquidity limits.
+4. **Turnover penalty:** discourage unnecessary trading:
+   $$
+   \min_w \; w^T \Sigma w + \gamma \|w - w_{\text{old}}\|_1.
+   $$
+5. **Robust optimization:** account for uncertainty in covariance estimates rather than pretending the estimate is exact.
+6. **Dimensionality reduction:** use economically justified factors or PCA carefully; PCA itself must be estimated without leaking future information.
+7. **Walk-forward validation:** estimate using past data, optimize, then evaluate on subsequent unseen periods.
+
+No remedy guarantees superior performance. Compare methods on identical data windows, realistic costs and out-of-sample protocols.
+
+---
+
+## 15. KKT conditions: when constraints are inequalities
+
+Lagrange multipliers handle equality constraints. Inequality constraints require the broader **Karush–Kuhn–Tucker (KKT)** framework.
+
+For example:
+
+$$
+\min_w f(w)
+$$
+
+subject to
+
+$$
+g_i(w) \le 0, \qquad h_j(w) = 0.
+$$
+
+KKT conditions include:
+1. **Stationarity:** the gradient of the Lagrangian is zero.
+2. **Primal feasibility:** the original constraints are satisfied.
+3. **Dual feasibility:** inequality multipliers have the required nonnegative sign under the chosen convention.
+4. **Complementary slackness:** each inequality multiplier times its constraint slack is zero.
+
+For a long-only portfolio, $w_i \ge 0$ can be written as $-w_i \le 0$. The corresponding KKT multiplier is nonnegative under the usual minimization convention.
+
+Complementary slackness says:
+* If a constraint is not binding, its multiplier is zero.
+* If its multiplier is positive, the constraint is binding (under the standard KKT conditions).
+
+KKT conditions are necessary under suitable constraint qualifications. For convex problems, they can also establish global optimality when the relevant assumptions hold.
+
+---
+
+## 16. Python implementation
+
+### 16.1 From scratch: partial derivatives analytically
+
+For symbolic formulas, derive the derivatives by hand first. A small helper can evaluate a known derivative expression.
+
+```python
+def f(x, y):
+    return x**2 * y + 3 * x * y**2
+
+def fx(x, y):
+    # df/dx = 2*x*y + 3*y**2
+    return 2 * x * y + 3 * y**2
+
+def fy(x, y):
+    # df/dy = x**2 + 6*x*y
+    return x**2 + 6 * x * y
+
+x, y = 2, 1
+
+print("f =", f(x, y))
+print("fx =", fx(x, y))
+print("fy =", fy(x, y))
+```
+
+**Expected output:**
+```text
+f = 10
+fx = 17
+fy = 16
+```
+
+Check the function value:
+
+$$
+f(2, 1) = 2^2(1) + 3(2)(1)^2 = 4 + 6 = 10.
+$$
+
+And:
+
+$$
+f_y(2, 1) = 2^2 + 6(2)(1) = 4 + 12 = 16.
+$$
+
+### 16.2 Numerical finite-difference approximation
+
+When an analytic derivative is unavailable, a central finite difference can approximate a partial derivative:
+
+$$
+f_x(x, y) \approx \frac{f(x + h, y) - f(x - h, y)}{2h}.
+$$
+
+```python
+def finite_difference_fx(func, x, y, h=1e-5):
+    return (func(x + h, y) - func(x - h, y)) / (2 * h)
+
+def finite_difference_fy(func, x, y, h=1e-5):
+    return (func(x, y + h) - func(x, y - h)) / (2 * h)
+
+print(finite_difference_fx(f, 2, 1))
+print(finite_difference_fy(f, 2, 1))
+```
+
+Expected values should be close to `17` and `16`.
+
+> **Pitfall:** A very large $h$ creates truncation error; a very small $h$ can amplify floating-point cancellation. Finite differences are approximations, not exact symbolic derivatives.
+
+### 16.3 Hessian calculation with NumPy
+
+```python
+import numpy as np
+
+# Hessian for f(x, y) = x^2 + 4*x*y + 5*y^2
+H = np.array([
+    [2.0, 4.0],
+    [4.0, 10.0]
+])
+
+det_H = np.linalg.det(H)
+f_xx = H[0, 0]
+
+print("Hessian:\n", H)
+print("Determinant:", det_H)
+
+if det_H > 0 and f_xx > 0:
+    print("Strict local minimum (at a stationary point)")
+elif det_H > 0 and f_xx < 0:
+    print("Strict local maximum (at a stationary point)")
+elif det_H < 0:
+    print("Saddle point")
+else:
+    print("Second-derivative test is inconclusive")
+```
+
+Expected determinant: `4`. This classifies the stationary point as a strict local minimum, assuming the point being tested is stationary and the function is sufficiently smooth.
+
+### 16.4 Portfolio variance with NumPy
+
+```python
+import numpy as np
+
+cov_matrix = np.array([
+    [0.09,  0.02,  0.01],
+    [0.02,  0.04,  0.015],
+    [0.01,  0.015, 0.0225]
+])
+
+weights = np.array([0.2, 0.3, 0.5])
+
+# Portfolio variance: w.T @ Sigma @ w
+portfolio_variance = weights.T @ cov_matrix @ weights
+
+# Volatility is the square root of variance
+portfolio_volatility = np.sqrt(portfolio_variance)
+
+print("Weight sum:", weights.sum())
+print("Portfolio variance:", portfolio_variance)
+print("Portfolio volatility:", portfolio_volatility)
+```
+
+**Expected output approximately:**
+```text
+Weight sum: 1.0
+Portfolio variance: 0.021725
+Portfolio volatility: 0.147394
+```
+
+The line `weights.T @ cov_matrix @ weights` implements the quadratic form $w^T \Sigma w$. The `@` operator performs matrix multiplication.
+
+### 16.5 Closed-form global minimum-variance weights
+
+```python
+import numpy as np
+
+cov_matrix = np.array([
+    [0.09,  0.02,  0.01],
+    [0.02,  0.04,  0.015],
+    [0.01,  0.015, 0.0225]
+])
+
+n_assets = cov_matrix.shape[0]
+ones = np.ones(n_assets)
+
+# Solve Sigma x = 1 rather than explicitly computing inv(Sigma)
+x = np.linalg.solve(cov_matrix, ones)
+
+# Normalize so that weights sum to one
+weights_gmv = x / (ones @ x)
+
+print("GMV weights:", weights_gmv)
+print("Weight sum:", weights_gmv.sum())
+print("GMV variance:", weights_gmv @ cov_matrix @ weights_gmv)
+```
+
+Why use `np.linalg.solve` rather than explicitly computing `np.linalg.inv`? Numerical linear algebra generally favours solving a linear system directly; it is usually more stable and efficient than forming the inverse explicitly.
+
+This code implements the unconstrained full-investment formula. It does not enforce long-only weights or realistic trading constraints.
+
+### 16.6 Constrained optimization with SciPy
+
+Example: long-only weights with each asset capped at $60\%$.
+
+```python
+import numpy as np
+from scipy.optimize import minimize
+
+cov_matrix = np.array([
+    [0.09,  0.02,  0.01],
+    [0.02,  0.04,  0.015],
+    [0.01,  0.015, 0.0225]
+])
+
+n_assets = cov_matrix.shape[0]
+
+def portfolio_variance(weights, covariance):
+    return weights @ covariance @ weights
+
+# Fully invested: weights sum to 1
+constraints = [
+    {"type": "eq", "fun": lambda w: np.sum(w) - 1.0}
+]
+
+# Long-only and maximum 60% per asset
+bounds = [(0.0, 0.60)] * n_assets
+
+initial_weights = np.ones(n_assets) / n_assets
+
+result = minimize(
+    portfolio_variance,
+    initial_weights,
+    args=(cov_matrix,),
+    method="SLSQP",
+    bounds=bounds,
+    constraints=constraints
+)
+
+if result.success:
+    optimal_weights = result.x
+    print("Optimal weights:", optimal_weights)
+    print("Weight sum:", optimal_weights.sum())
+    print("Portfolio variance:",
+          portfolio_variance(optimal_weights, cov_matrix))
+else:
+    print("Optimization failed:", result.message)
+```
+
+A successful solver result is not proof that the model is economically sound. Inspect:
+* constraint satisfaction,
+* convergence status,
+* sensitivity to initial conditions and tolerances,
+* stability across estimation windows,
+* out-of-sample performance,
+* turnover and implementation costs.
+
+### 16.7 Complexity notes
+
+For an $n \times n$ dense covariance matrix:
+* Storing the matrix requires $O(n^2)$ memory.
+* Dense matrix-vector operations are typically $O(n^2)$.
+* A dense linear solve is typically $O(n^3)$.
+* Optimization cost depends on the solver, constraints, conditioning and problem structure.
+
+For large universes, factor models, sparse methods and structured covariance estimators may be more practical than treating every covariance entry as independently estimated.
+
+---
+
+## 17. Quant finance applications
+
+### 17.1 Portfolio construction
+* **Gradient:** sensitivity of portfolio risk or utility to weights.
+* **Hessian:** curvature of the objective and local optimization geometry.
+* **Lagrange multipliers:** budget or exposure constraint shadow prices.
+* **Covariance matrix:** captures co-movement among assets.
+* **KKT:** handles long-only and other inequality constraints.
+
+### 17.2 Option pricing and hedging
+For an option value $V(S, \sigma, t, \ldots)$:
+* $\partial V / \partial S$ is **delta** under the standard convention.
+* $\partial^2 V / \partial S^2$ is **gamma**.
+* $\partial V / \partial \sigma$ is **vega** under the standard convention.
+
+The precise units depend on whether volatility is represented as a decimal or percentage and on the time convention. Higher and mixed derivatives measure nonlinear and interaction sensitivities.
+
+### 17.3 Execution and transaction costs
+An execution objective may depend on:
+* order size,
+* execution horizon,
+* participation rate,
+* urgency,
+* expected market impact,
+* volatility and liquidity conditions.
+
+Partial derivatives describe local sensitivities; constrained optimization helps trade off execution cost, risk and completion requirements.
+
+### 17.4 Model calibration and machine learning
+A calibration objective may be
+
+$$
+J(\theta) = \sum_i \left(P_i^{\text{model}}(\theta) - P_i^{\text{market}}\right)^2.
+$$
+
+The gradient and Hessian describe how calibration error changes with model parameters. A low calibration error does not ensure stable parameters or good predictive performance.
+
+### 17.5 Theory versus market reality
+
+| Mathematical Optimization Assumptions | Real Market Conditions |
+| :--- | :--- |
+| Known inputs | Estimation error |
+| Stable distributions | Regime changes |
+| Continuous weights | Discrete lots and contract sizes |
+| Frictionless trading | Bid-ask spreads, brokerage, taxes, slippage |
+| Exact constraints | Market impact and liquidity limits |
+| Correctly specified objective | Operational and model risk |
+
+Therefore, optimization output is a candidate allocation, not an automatic trading instruction.
+
+---
+
+## 18. Research pitfalls checklist
+
+Before trusting an optimized result, check:
+
+1. **Look-ahead bias:** Were any future prices, revised data or future estimates used?
+2. **Survivorship bias:** Does the universe include delisted or failed assets where relevant?
+3. **Data leakage:** Did information from the validation/test period influence preprocessing or model selection?
+4. **Overfitting:** Were many covariance windows, constraints or hyperparameters tried and only the best reported?
+5. **Multiple testing:** Were the number of experiments and selection process documented?
+6. **Transaction costs:** Are brokerage, spread, taxes, slippage and market impact included realistically?
+7. **Turnover:** Does the strategy rebalance too frequently?
+8. **Parameter stability:** Do weights change dramatically across nearby samples?
+9. **Regime robustness:** Does the method behave sensibly in different volatility/correlation regimes?
+10. **Out-of-sample testing:** Were decisions frozen before evaluating unseen data?
+11. **Numerical stability:** Is the covariance matrix ill-conditioned?
+12. **Constraint verification:** Do weights actually satisfy every mandate constraint?
+13. **Units and annualization:** Are return, variance, volatility and costs expressed on consistent horizons?
+14. **Economic significance:** Is the improvement large enough to matter after costs, not merely statistically visible?
+
+> A failed or unstable optimization is a research result. Do not keep changing assumptions until the backtest looks attractive.
+
+---
+
+## 19. Practice questions — attempt before asking for solutions
+
+### A. Conceptual questions
+
+**Easy**
+1. What does $\partial f / \partial x$ measure, and which variable is held fixed?
+2. What is the difference between a gradient and a Hessian?
+
+**Medium**
+3. Why is the gradient perpendicular to a smooth level curve when it is nonzero?
+4. Why does $D = 0$ make the two-variable second-derivative test inconclusive?
+5. Does zero covariance imply independence? Explain.
+
+**Hard**
+6. Why can a covariance matrix be positive semidefinite but not invertible?
+7. Why can a mathematically valid minimum-variance portfolio perform poorly out of sample?
+8. Explain why a small change in covariance estimates can cause large changes in optimized weights.
+
+### B. Numerical questions
+1. For $f(x, y) = 4x^2y + 2xy^2$, calculate $f_x, f_y, f_{xx}, f_{xy}$.
+2. For $f(x, y) = 3x^2 + 2y^2$, find the stationary point and classify it.
+3. Classify the stationary point at the origin for $f(x, y) = x^2 - 5y^2$.
+4. Maximize $xy$ subject to $x + y = 20$, with $x, y \ge 0$. Find the optimal values and objective.
+5. Two assets have $\sigma_A^2 = 0.09$, $\sigma_B^2 = 0.04$, and $\sigma_{AB} = 0.02$. Calculate the full-investment unconstrained minimum-variance weights and portfolio volatility.
+
+### C. Coding questions
+1. Write a function that calculates central finite-difference approximations for $f_x$ and $f_y$. Test it on $f(x, y) = x^2 + 3y^2$ at $(2, 1)$. Expected output should be close to $f_x = 4$, $f_y = 6$.
+2. Given a covariance matrix and a weight vector, write a function returning portfolio variance and volatility. Test that the weights sum to one. Expected output: a nonnegative variance (up to numerical tolerance) and its square root.
+
+---
+
+## 20. Quant Researcher interview questions
+
+> Do not read model answers until you have attempted each question.
+
+1. **[Medium | Quant Research / Prop Trading]** Explain the economic meaning of a gradient in a portfolio-risk objective.
+2. **[Medium | Bank / Derivatives Quant]** Derive the two-variable second-derivative test. What does the sign of the Hessian determinant tell you?
+3. **[Hard | Quant Research]** Derive the global minimum-variance portfolio weights for $n$ assets using a Lagrangian.
+4. **[Hard | Portfolio Quant]** What does a singular covariance matrix mean? Can you still calculate portfolio variance?
+5. **[Hard | Quant Research / Hedge Fund]** Your unconstrained optimizer produces large long and short positions. Explain the mathematical and statistical reasons this can happen.
+6. **[Hard | Portfolio Manager discussion]** A second model has slightly higher estimated volatility but lower turnover and lower annual implementation costs. How would you decide whether it is preferable?
+7. **[Medium | Derivatives Quant]** Explain the difference between delta, gamma and vega as partial derivatives.
+8. **[Hard | Quant Research]** Why is a positive-definite covariance estimate useful for optimization, and why does it not guarantee good out-of-sample results?
+
+For each answer, aim for:
+* correct mathematical definition,
+* assumptions,
+* economic interpretation,
+* one limitation,
+* one practical validation step.
+
+---
+
+## 21. Cheat sheet
+
+### Core formulas
+
+* **Partial derivatives:**
+  $$
+  f_x = \frac{\partial f}{\partial x}, \qquad f_y = \frac{\partial f}{\partial y}
+  $$
+* **Chain rule:**
+  $$
+  \frac{dz}{dt} = f_x\frac{dx}{dt} + f_y\frac{dy}{dt}
+  $$
+* **Gradient:**
+  $$
+  \nabla f = \begin{bmatrix} f_x \\ f_y \end{bmatrix}
+  $$
+* **Stationary point:**
+  $$
+  \nabla f = 0
+  $$
+* **Hessian:**
+  $$
+  H = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy} \end{bmatrix}
+  $$
+* **Second-derivative test:**
+  $$
+  D = f_{xx}f_{yy} - (f_{xy})^2
+  $$
+  * $D > 0, f_{xx} > 0$: local min.
+  * $D > 0, f_{xx} < 0$: local max.
+  * $D < 0$: saddle.
+  * $D = 0$: inconclusive.
+* **Lagrangian for one equality constraint:**
+  $$
+  L = f(x, y) - \lambda(g(x, y) - c)
+  $$
+* **Two-asset portfolio variance:**
+  $$
+  \sigma_p^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2w_Aw_B\sigma_{AB}
+  $$
+* **$N$-asset portfolio variance:**
+  $$
+  \sigma_p^2 = w^T\Sigma w
+  $$
+* **$N$-asset unconstrained global minimum-variance weights:**
+  $$
+  w^* = \frac{\Sigma^{-1}\mathbf{1}}{\mathbf{1}^T\Sigma^{-1}\mathbf{1}}
+  $$
+
+### Common mistakes to avoid
+* Forgetting to hold the other variables constant in a partial derivative.
+* Confusing a partial derivative with a total derivative.
+* Calling the gradient a scalar.
+* Assuming every critical point is stationary.
+* Using $f_{xy}$ rather than $f_{xx}$ in the min/max part of the Hessian test.
+* Calling $D = 0$ a saddle point; it is inconclusive.
+* Treating a local optimum as automatically global.
+* Treating zero covariance as proof of independence.
+* Confusing variance with volatility.
+* Assuming $\det(\Sigma) = 0$ prevents calculation of $w^T\Sigma w$; it prevents direct inversion.
+* Assuming the closed-form GMV formula enforces long-only weights.
+* Treating an in-sample optimizer output as a proven tradable strategy.
+
+### Three-line Hinglish revision
+1. Partial derivative batata hai ek input ko change karne par output kitna locally change hota hai, baaki inputs fixed rakhkar.
+2. Gradient slope/direction batata hai; Hessian curvature batata hai. Hessian determinant se min, max, saddle classify karte hain — lekin $D = 0$ ho to test inconclusive.
+3. Lagrange/KKT constraints ke saath optimization karte hain. Portfolio risk $w^T\Sigma w$ hai; covariance estimate ki stability, transaction costs aur OOS validation ke bina optimizer par blindly trust nahi karna.
+
+---
+
+## 22. Lesson checkpoint
+
+Answer these without looking at the notes:
+
+1. For a stationary point with $D < 0$, what is the classification, and why?
+2. If two assets have zero covariance, can we conclude they are independent? Explain the distinction.
+3. In a constrained optimization problem, what does the Lagrange multiplier tell us about a small relaxation of the constraint?
+4. Why does a singular covariance matrix prevent the direct inverse-based GMV formula but not the calculation of portfolio variance for given weights?
+5. What is one reason a minimum-variance portfolio can be unstable out of sample, and one practical mitigation?
+
+> **Learning rule:** Do not move to the next lesson merely because the formulas look familiar. Explain the ideas in your own words, solve the numerical questions, and implement the coding tasks. The aim is independent reasoning, not memorizing an optimizer formula.
+
+---
+
+## 23. Completion record
+
+* **Lesson status:** Completed in the learning conversation on 2026-12-16.
+* **Next CORE lesson:** Calculus III — Lesson 5: Multiple Integrals and Jacobians.
+* **After Lesson 5:** Complete the planned Calculus I–III Mastery Audit before beginning Linear Algebra.
+
+**Revision schedule from the lesson date:** `+1 day`, `+3 days`, `+7 days`, `+21 days` and `+60 days`. Track actual completion and update the Quant Save Point.
+
+**Known revision targets from this lesson:**
+* Hessian classification, especially $D = 0$ and the role of $f_{xx}$.
+* Covariance versus independence.
+* Lagrange multiplier / shadow-price interpretation.
+* Singular versus ill-conditioned covariance matrices.
+* Why the inverse-based optimizer is not the same as constrained long-only optimization.
+* Portfolio stability, turnover and out-of-sample validation.
+Calculus_III_Lesson_4_Partial ... rivatives_and_Optimization.md
+Displaying Calculus_III_Lesson_4_Partial_Derivatives_and_Optimization.md.
