@@ -43,16 +43,16 @@ Before transforming probability distributions, it is essential to distinguish be
 2. **Cumulative Distribution Function (CDF) — $F_X(x)$:**
    - Measures the accumulated probability up to $x$:
 
-   $$
-   F_X(x) = P(X \le x) = \int_{-\infty}^x f_X(t)\,dt
-   $$
+$$
+F_X(x) = P(X \le x) = \int_{-\infty}^x f_X(t)\,dt
+$$
 
 3. **The Calculus Link:**
    - Differentiating the CDF gives the PDF:
 
-   $$
-   \frac{d}{dx} F_X(x) = f_X(x)
-   $$
+$$
+\frac{d}{dx} F_X(x) = f_X(x)
+$$
 
 ---
 
@@ -88,15 +88,15 @@ $$
 
 1. **Inner integral (with respect to $y$, holding $x$ constant):**
 
-   $$
-   \int_0^1 (x+y)\,dy = \left[xy + \frac{y^2}{2}\right]_0^1 = x + \frac{1}{2}
-   $$
+$$
+\int_0^1 (x+y)\,dy = \left[xy + \frac{y^2}{2}\right]_0^1 = x + \frac{1}{2}
+$$
 
 2. **Outer integral (with respect to $x$):**
 
-   $$
-   \int_0^2 \left(x + \frac{1}{2}\right)dx = \left[\frac{x^2}{2} + \frac{x}{2}\right]_0^2 = (2 + 1) - 0 = 3
-   $$
+$$
+\int_0^2 \left(x + \frac{1}{2}\right)dx = \left[\frac{x^2}{2} + \frac{x}{2}\right]_0^2 = (2 + 1) - 0 = 3
+$$
 
 **Important Distinction:** $f(x,y)$ is the function value (height), while $dx\,dy$ is the tiny area. The product $f(x,y)\,dx\,dy$ is the small contribution being accumulated.
 
@@ -119,19 +119,19 @@ $$
 
 ### Example: Triangular Region
 
-Suppose $R = \{(x,y) : 0 \le x \le 1,\ 0 \le y \le x\}$.
+Suppose $R = \{ (x,y) : 0 \le x \le 1,\ 0 \le y \le x \}$.
 
 - Integrating in order $dy\,dx$:
 
-  $$
-  \int_0^1 \int_0^x f(x,y)\,dy\,dx
-  $$
+$$
+\int_0^1 \int_0^x f(x,y)\,dy\,dx
+$$
 
 - Describing the same triangle in order $dx\,dy$ ($0 \le y \le 1$ and $y \le x \le 1$):
 
-  $$
-  \int_0^1 \int_y^1 f(x,y)\,dx\,dy
-  $$
+$$
+\int_0^1 \int_y^1 f(x,y)\,dx\,dy
+$$
 
 > **Hinglish Note:** Order reverse karte waqt sirf $dx$ aur $dy$ swap nahi karne hote—region ko dobara sketch karke limits rewrite karni padti hain. Galat limits ka matlab galat area integrate karna.
 
@@ -150,9 +150,9 @@ A valid joint density must satisfy two axioms:
 1. **Non-negativity:** $f_{X,Y}(x,y) \ge 0$ on its support.
 2. **Normalization (Total probability = 1):**
 
-   $$
-   \iint_{\text{support}} f_{X,Y}(x,y)\,dA = 1
-   $$
+$$
+\iint_{\text{support}} f_{X,Y}(x,y)\,dA = 1
+$$
 
 ### Worked Example: Uniform Joint Density
 
@@ -160,15 +160,15 @@ Suppose the joint density is constant ($c$) on the square $0 \le x \le 2,\ 0 \le
 
 1. **Find $c$ using normalization:**
 
-   $$
-   \int_0^2 \int_0^2 c\,dy\,dx = 4c = 1 \implies c = \frac{1}{4}
-   $$
+$$
+\int_0^2 \int_0^2 c\,dy\,dx = 4c = 1 \implies c = \frac{1}{4}
+$$
 
 2. **Find $P(0 \le X \le 1,\ 0 \le Y \le 1)$:**
 
-   $$
-   P(0 \le X \le 1,\ 0 \le Y \le 1) = \int_0^1 \int_0^1 \frac{1}{4}\,dy\,dx = \frac{1}{4}
-   $$
+$$
+P(0 \le X \le 1,\ 0 \le Y \le 1) = \int_0^1 \int_0^1 \frac{1}{4}\,dy\,dx = \frac{1}{4}
+$$
 
 *Key Rule: The density value $f_{X,Y}(x,y)$ is not itself a probability; probability is density integrated over a region.*
 
@@ -302,21 +302,21 @@ Suppose $Y = g(X)$ is differentiable and strictly monotonic (one-to-one) with in
 
 1. Start with the CDF of $Y$ (assuming $g$ is increasing):
 
-   $$
-   F_Y(y) = P(Y \le y) = P(g(X) \le y) = P(X \le x(y)) = F_X(x(y))
-   $$
+$$
+F_Y(y) = P(Y \le y) = P(g(X) \le y) = P(X \le x(y)) = F_X(x(y))
+$$
 
 2. Differentiate both sides with respect to $y$ using the Chain Rule:
 
-   $$
-   f_Y(y) = \frac{d}{dy} F_Y(y) = \frac{d}{dy}\big[F_X(x(y))\big] = f_X(x(y)) \cdot \frac{dx}{dy}
-   $$
+$$
+f_Y(y) = \frac{d}{dy} F_Y(y) = \frac{d}{dy}\big[F_X(x(y))\big] = f_X(x(y)) \cdot \frac{dx}{dy}
+$$
 
 3. Including decreasing functions (which introduce a minus sign when reversing the inequality) gives the general 1D transformation formula:
 
-   $$
-   f_Y(y) = f_X(x(y))\left\vert\frac{dx}{dy}\right\vert
-   $$
+$$
+f_Y(y) = f_X(x(y))\left\vert\frac{dx}{dy}\right\vert
+$$
 
 > **Hinglish Intuition:** Agar same probability mass double width mein spread hota hai, toh density half ho jayegi taaki total probability $1$ conserve rahe.
 
@@ -327,9 +327,9 @@ Suppose $Y = g(X)$ is differentiable and strictly monotonic (one-to-one) with in
 - New support: $0 \le y \le 2$.
 - Transformed density:
 
-  $$
-  f_Y(y) = 1 \cdot \left\vert\frac{1}{2}\right\vert = \frac{1}{2}, \qquad 0 \le y \le 2
-  $$
+$$
+f_Y(y) = 1 \cdot \left\vert\frac{1}{2}\right\vert = \frac{1}{2}, \qquad 0 \le y \le 2
+$$
 
 - Normalization check: $\int_0^2 \frac{1}{2}\,dy = 1$.
 
@@ -357,31 +357,31 @@ Suppose $f_{X,Y}(x,y) = \frac{1}{6}$ on $0 \le x \le 2,\ 0 \le y \le 3$.
 - Inverse: $x = 2u,\ y = 3v$.
 - Inverse Jacobian:
 
-  $$
-  J = \begin{vmatrix} 2 & 0 \\ 0 & 3 \end{vmatrix} = 6
-  $$
+$$
+J = \begin{vmatrix} 2 & 0 \\ 0 & 3 \end{vmatrix} = 6
+$$
 
 - New support: $0 \le u \le 1,\ 0 \le v \le 1$.
 - New density: $f_{U,V}(u,v) = \frac{1}{6} \times 6 = 1$.
 - Normalization:
 
-  $$
-  \int_0^1 \int_0^1 1\,dv\,du = \int_0^1 \Big[v\Big]_0^1 du = \int_0^1 1\,du = 1
-  $$
+$$
+\int_0^1 \int_0^1 1\,dv\,du = \int_0^1 \Big[v\Big]_0^1 du = \int_0^1 1\,du = 1
+$$
 
 ### 11.4 Worked Example: $U = X+Y,\ V = X-Y$
 
 - Solve for $x$ and $y$:
 
-  $$
-  x = \frac{u+v}{2}, \qquad y = \frac{u-v}{2}
-  $$
+$$
+x = \frac{u+v}{2}, \qquad y = \frac{u-v}{2}
+$$
 
 - Inverse Jacobian:
 
-  $$
-  J = \begin{vmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & -\frac{1}{2} \end{vmatrix} = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2} \implies \vert J \vert = \frac{1}{2}
-  $$
+$$
+J = \begin{vmatrix} \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & -\frac{1}{2} \end{vmatrix} = -\frac{1}{4} - \frac{1}{4} = -\frac{1}{2} \implies \vert J \vert = \frac{1}{2}
+$$
 
 - New density: $f_{U,V}(u,v) = \frac{1}{2} f_{X,Y}\left(\frac{u+v}{2}, \frac{u-v}{2}\right)$ over the transformed support (note: a square in $(x,y)$ rotates into a diamond in $(u,v)$, so limits are no longer independent constants).
 
@@ -394,17 +394,17 @@ Given $f_{X,Y}(x,y) = 1$ on the unit square $0 \le x,y \le 1$:
 - **Inverse:** $x = \frac{u}{2},\ y = \frac{v}{4}$.
 - **Inverse Jacobian:**
 
-  $$
-  J = \begin{vmatrix} \frac{1}{2} & 0 \\ 0 & \frac{1}{4} \end{vmatrix} = \frac{1}{8}
-  $$
+$$
+J = \begin{vmatrix} \frac{1}{2} & 0 \\ 0 & \frac{1}{4} \end{vmatrix} = \frac{1}{8}
+$$
 
 - **New support:** $0 \le u \le 2,\ 0 \le v \le 4$.
 - **New density:** $f_{U,V}(u,v) = 1 \cdot \frac{1}{8} = \frac{1}{8}$.
 - **Normalization:**
 
-  $$
-  \int_0^2 \int_0^4 \frac{1}{8}\,dv\,du = \frac{1}{8}(4)(2) = 1
-  $$
+$$
+\int_0^2 \int_0^4 \frac{1}{8}\,dv\,du = \frac{1}{8}(4)(2) = 1
+$$
 
 **Geometric Interpretation:** The unit square (area $1$) stretches into a rectangle of area $8$. To conserve total probability, the constant density drops from $1$ to $\frac{1}{8}$.
 
@@ -432,9 +432,9 @@ In quantitative finance, log-returns $X = \ln(S_T / S_0)$ are modeled as Normal:
 - **Inverse derivative (1D Jacobian):** $\left\vert\frac{dx}{ds}\right\vert = \frac{1}{s}$ (for $s > 0$).
 - **Transformed PDF (Lognormal Distribution):**
 
-  $$
-  f_S(s) = f_X\left(\ln\frac{s}{S_0}\right) \cdot \frac{1}{s} = \frac{1}{s\sigma\sqrt{2\pi}} \exp\left(-\frac{(\ln(s/S_0) - \mu)^2}{2\sigma^2}\right), \qquad s > 0
-  $$
+$$
+f_S(s) = f_X\left(\ln\frac{s}{S_0}\right) \cdot \frac{1}{s} = \frac{1}{s\sigma\sqrt{2\pi}} \exp\left(-\frac{(\ln(s/S_0) - \mu)^2}{2\sigma^2}\right), \qquad s > 0
+$$
 
 ### 13.3 The Box-Muller Transform (Monte Carlo Simulation)
 
@@ -482,8 +482,10 @@ def double_integration_midpoint(f, a, b, c, d, nx, ny):
 
     return total
 
+
 def f(x, y):
     return x + y
+
 
 result = double_integration_midpoint(f, 0, 1, 0, 1, 100, 100)
 print("Midpoint Double Integral:", result)  # Output: 1.0
@@ -496,9 +498,11 @@ print("Midpoint Double Integral:", result)  # Output: 1.0
 ```python
 from scipy.integrate import dblquad
 
+
 # Note: SciPy's dblquad expects arguments in the order f(y, x)
 def f(y, x):
     return x + y
+
 
 result, estimated_error = dblquad(
     f,
@@ -531,7 +535,7 @@ print("Absolute Jacobian:", abs(J))  # Output: 0.125
 
 1. **Wrong Region:** Incorrect integration limits integrate over a completely different event space.
 2. **Wrong Order Reversal:** For non-rectangular regions, always redraw the region before swapping $dx$ and $dy$.
-3. **Density vs. Probability:** A PDF value can exceed $1$ (e.g., $\operatorname{Uniform}(0, 0.5)$ has density $2$); only the integral over a region is bounded between $0$ and $1$.
+3. **Density vs. Probability:** A PDF value can exceed $1$ (e.g., $\operatorname{Uniform}(0, 0.5)$ has density $2$)—only the integral over a region is bounded between $0$ and $1$.
 4. **Missing Jacobian:** Changing variables without multiplying by $\vert J \vert$ violates probability conservation.
 5. **Missing Absolute Value:** Always use $\vert J \vert$, never raw $J$, when scaling densities or areas.
 6. **Forward vs. Inverse Direction:** When expressing $f_{U,V}(u,v)$ in terms of $f_{X,Y}$, you must use the Jacobian of the **inverse** map $\frac{\partial(x,y)}{\partial(u,v)}$.
@@ -610,5 +614,5 @@ print("Absolute Jacobian:", abs(J))  # Output: 0.125
 - **Jacobian Exercise Score:** 5/5
 - **Key Demonstrated Strengths:** Inverse transformations, Jacobian determinant calculation, transformed support derivation, density normalization, and interpretation of combined vs. relative asset returns.
 - **Next Milestone:** Calculus I–III Mastery Audit before starting Linear Algebra.
-Calculus_III_Lesson_5_GitHub_Fixed.md
-Displaying Calculus_III_Lesson_5_GitHub_Fixed.md.
+Calculus_III_Lesson_5_Multiple_Integrals_and_Jacobians.md
+Displaying Calculus_III_Lesson_5_Multiple_Integrals_and_Jacobians.md.
