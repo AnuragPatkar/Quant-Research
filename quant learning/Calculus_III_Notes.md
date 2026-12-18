@@ -5115,6 +5115,7 @@ print("Absolute Jacobian:", abs(J))  # Output: 0.125
 | **1D Density Transform** | $f_Y(y) = f_X(x(y))\left|\frac{dx}{dy}\right|$ |
 | **2D Density Transform** | $f_{U,V}(u,v) = f_{X,Y}(x(u,v), y(u,v))\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ |
 
+
 ### Three-Line Hinglish Revision
 - Double integral mein function value ko tiny area ($dx\,dy$) se multiply karke poore region par add karte hain; triple integral mein tiny volume ($dx\,dy\,dz$) use hota hai.
 - Change of variables mein Jacobian local area scaling batata hai. Probability density nikalne ke liye **inverse transformation** ka **absolute Jacobian** $|J|$ lagta hai.
