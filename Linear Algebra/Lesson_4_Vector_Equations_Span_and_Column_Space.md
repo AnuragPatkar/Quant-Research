@@ -39,17 +39,17 @@ A vector is an ordered collection of numbers.
 
 For example:
 
-$$
-\mathbf{v} = \left[\begin{array}{c} 2 \\ 5 \end{array}\right]
-$$
+```math
+\mathbf{v} = \begin{bmatrix} 2 \\ 5 \end{bmatrix}
+```
 
 This is a two-dimensional vector ($\mathbf{v} \in \mathbb{R}^2$) because it contains two components.
 
 Similarly:
 
-$$
-\mathbf{u} = \left[\begin{array}{c} 1 \\ 4 \\ -2 \end{array}\right]
-$$
+```math
+\mathbf{u} = \begin{bmatrix} 1 \\ 4 \\ -2 \end{bmatrix}
+```
 
 This is a three-dimensional vector ($\mathbf{u} \in \mathbb{R}^3$).
 
@@ -68,9 +68,9 @@ A scalar is an ordinary real number ($c \in \mathbb{R}$). When we multiply a vec
 
 For example:
 
-$$
-3 \left[\begin{array}{c} 1 \\ 2 \end{array}\right] = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
-$$
+```math
+3 \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+```
 
 - The vector's direction remains the same, but its magnitude changes (for a positive scalar).
 - If the scalar is negative, the direction reverses.
@@ -79,9 +79,9 @@ $$
 
 Two vectors of the same dimension can be added component by component:
 
-$$
-\left[\begin{array}{c} 1 \\ 2 \end{array}\right] + \left[\begin{array}{c} 3 \\ 4 \end{array}\right] = \left[\begin{array}{c} 4 \\ 6 \end{array}\right]
-$$
+```math
+\begin{bmatrix} 1 \\ 2 \end{bmatrix} + \begin{bmatrix} 3 \\ 4 \end{bmatrix} = \begin{bmatrix} 4 \\ 6 \end{bmatrix}
+```
 
 ### 2.4 Linear Combination
 
@@ -89,9 +89,9 @@ A **linear combination** means multiplying vectors by scalar coefficients and ad
 
 For vectors $\mathbf{v}_1, \mathbf{v}_2, \ldots, \mathbf{v}_k$:
 
-$$
+```math
 \boxed{c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k}
-$$
+```
 
 Where:
 - $\mathbf{v}_i$ = vectors.
@@ -104,33 +104,33 @@ Unless additional restrictions are imposed, coefficients can be any real numbers
 
 Given:
 
-$$
-\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 3 \\ 1 \end{array}\right]
-$$
+```math
+\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 3 \\ 1 \end{bmatrix}
+```
 
 Find:
 
-$$
+```math
 2\mathbf{v}_1 + 3\mathbf{v}_2
-$$
+```
 
 **Step 1:** Multiply the first vector.
 
-$$
-2\mathbf{v}_1 = \left[\begin{array}{c} 2 \\ 4 \end{array}\right]
-$$
+```math
+2\mathbf{v}_1 = \begin{bmatrix} 2 \\ 4 \end{bmatrix}
+```
 
 **Step 2:** Multiply the second vector.
 
-$$
-3\mathbf{v}_2 = \left[\begin{array}{c} 9 \\ 3 \end{array}\right]
-$$
+```math
+3\mathbf{v}_2 = \begin{bmatrix} 9 \\ 3 \end{bmatrix}
+```
 
 **Step 3:** Add the vectors.
 
-$$
-\left[\begin{array}{c} 2 \\ 4 \end{array}\right] + \left[\begin{array}{c} 9 \\ 3 \end{array}\right] = \boxed{\left[\begin{array}{c} 11 \\ 7 \end{array}\right]}
-$$
+```math
+\begin{bmatrix} 2 \\ 4 \end{bmatrix} + \begin{bmatrix} 9 \\ 3 \end{bmatrix} = \boxed{\begin{bmatrix} 11 \\ 7 \end{bmatrix}}
+```
 
 > **Hinglish Intuition:** Har vector ko uske coefficient se multiply karo, phir corresponding components add kar do. Coefficients batate hain ki har vector ka kitna contribution lena hai.
 
@@ -142,132 +142,132 @@ These are three equivalent ways to represent the exact same mathematical problem
 
 Consider:
 
-$$
-\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \quad \mathbf{v}_2 = \left[\begin{array}{c} 3 \\ 1 \end{array}\right], \quad \mathbf{b} = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
-$$
+```math
+\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \quad \mathbf{v}_2 = \begin{bmatrix} 3 \\ 1 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+```
 
 We want to find coefficients $x_1, x_2$ such that:
 
-$$
+```math
 x_1\mathbf{v}_1 + x_2\mathbf{v}_2 = \mathbf{b}
-$$
+```
 
 ### 3.1 Vector Equation
 
 Substituting the vectors:
 
-$$
-x_1 \left[\begin{array}{c} 1 \\ 2 \end{array}\right] + x_2 \left[\begin{array}{c} 3 \\ 1 \end{array}\right] = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
-$$
+```math
+x_1 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + x_2 \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+```
 
 ### 3.2 Convert into Scalar Equations
 
 Compare the first components:
 
-$$
+```math
 x_1 + 3x_2 = 7
-$$
+```
 
 Compare the second components:
 
-$$
+```math
 2x_1 + x_2 = 8
-$$
+```
 
 Therefore, we have the linear system:
 
-$$
+```math
 \begin{aligned}
 x_1 + 3x_2 &= 7 \\
 2x_1 + x_2 &= 8
 \end{aligned}
-$$
+```
 
 **Solving:**
 
 From the first equation:
 
-$$
+```math
 x_1 = 7 - 3x_2
-$$
+```
 
 Substitute into the second equation:
 
-$$
+```math
 2(7 - 3x_2) + x_2 = 8
-$$
+```
 
-$$
+```math
 14 - 6x_2 + x_2 = 8
-$$
+```
 
-$$
+```math
 -5x_2 = -6 \implies x_2 = 1.2
-$$
+```
 
 Therefore:
 
-$$
+```math
 x_1 = 7 - 3(1.2) = 3.4
-$$
+```
 
 **Final answer:**
 
-$$
+```math
 \boxed{x_1 = 3.4, \quad x_2 = 1.2}
-$$
+```
 
 ### 3.3 Convert into a Matrix Equation
 
 Place the vectors as columns of a matrix $A$:
 
-$$
+```math
 A = \begin{bmatrix} 1 & 3 \\ 2 & 1 \end{bmatrix}
-$$
+```
 
 Coefficient vector:
 
-$$
-\mathbf{x} = \left[\begin{array}{c} x_1 \\ x_2 \end{array}\right]
-$$
+```math
+\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
+```
 
 Target vector:
 
-$$
-\mathbf{b} = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
-$$
+```math
+\mathbf{b} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+```
 
 The equation becomes:
 
-$$
+```math
 \boxed{A\mathbf{x} = \mathbf{b}}
-$$
+```
 
 Or explicitly:
 
-$$
-\begin{bmatrix} 1 & 3 \\ 2 & 1 \end{bmatrix} \left[\begin{array}{c} x_1 \\ x_2 \end{array}\right] = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
-$$
+```math
+\begin{bmatrix} 1 & 3 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+```
 
 ### 3.4 Most Important Interpretation of Matrix Multiplication
 
 Suppose:
 
-$$
+```math
 A = \begin{bmatrix} \mid & \mid & & \mid \\ \mathbf{a}_1 & \mathbf{a}_2 & \cdots & \mathbf{a}_n \\ \mid & \mid & & \mid \end{bmatrix}
-$$
+```
 
 and:
 
-$$
-\mathbf{x} = \left[\begin{array}{c} x_1 \\ x_2 \\ \vdots \\ x_n \end{array}\right]
-$$
+```math
+\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
+```
 
 Then:
 
-$$
+```math
 \boxed{A\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + \cdots + x_n\mathbf{a}_n}
-$$
+```
 
 This is one of the most important ideas in Linear Algebra: **Matrix multiplication is a linear combination of the columns of the matrix.**
 
@@ -283,9 +283,9 @@ The **span** of a collection of vectors is the set of all possible linear combin
 
 Mathematically:
 
-$$
+```math
 \boxed{\text{Span}(\mathbf{v}_1, \ldots, \mathbf{v}_k) = \left( c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k : c_i \in \mathbb{R} \right)}
-$$
+```
 
 **Remember:**
 - A **vector** is one particular object.
@@ -298,15 +298,15 @@ $$
 
 Suppose:
 
-$$
-\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right]
-$$
+```math
+\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+```
 
 Its scalar multiples are:
 
-$$
-c\mathbf{v}_1 = \left[\begin{array}{c} c \\ 2c \end{array}\right]
-$$
+```math
+c\mathbf{v}_1 = \begin{bmatrix} c \\ 2c \end{bmatrix}
+```
 
 For different values of $c$:
 
@@ -324,21 +324,21 @@ All these points lie on one straight line ($y = 2x$) passing through the origin.
 
 Consider:
 
-$$
-\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 0 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 0 \\ 1 \end{array}\right]
-$$
+```math
+\mathbf{v}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+```
 
 Any vector in $\mathbb{R}^2$ can be written as:
 
-$$
-\left[\begin{array}{c} a \\ b \end{array}\right] = a\left[\begin{array}{c} 1 \\ 0 \end{array}\right] + b\left[\begin{array}{c} 0 \\ 1 \end{array}\right]
-$$
+```math
+\begin{bmatrix} a \\ b \end{bmatrix} = a\begin{bmatrix} 1 \\ 0 \end{bmatrix} + b\begin{bmatrix} 0 \\ 1 \end{bmatrix}
+```
 
 Therefore:
 
-$$
+```math
 \boxed{\text{Span}(\mathbf{v}_1, \mathbf{v}_2) = \mathbb{R}^2}
-$$
+```
 
 They span the **entire two-dimensional plane**.
 
@@ -346,35 +346,35 @@ They span the **entire two-dimensional plane**.
 
 Consider:
 
-$$
-\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
-$$
+```math
+\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+```
 
 Notice:
 
-$$
+```math
 \mathbf{v}_2 = 3\mathbf{v}_1
-$$
+```
 
 Both vectors point along the same line (for example, $\mathbf{v}_1 = [1, 1]^T$ and $\mathbf{v}_2 = [2, 2]^T$ both lie along $y = x$). Their combinations are:
 
-$$
+```math
 c_1\mathbf{v}_1 + c_2\mathbf{v}_2 = c_1\mathbf{v}_1 + 3c_2\mathbf{v}_1 = (c_1 + 3c_2)\mathbf{v}_1
-$$
+```
 
 This creates only multiples of one vector. Therefore, the span is **a line**, not the entire plane.
 
 #### Case 4: Only the Zero Vector
 
-$$
-\mathbf{0} = \left[\begin{array}{c} 0 \\ 0 \end{array}\right]
-$$
+```math
+\mathbf{0} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}
+```
 
 Its scalar multiples are always zero ($c\mathbf{0} = \mathbf{0}$). Therefore:
 
-$$
+```math
 \text{Span}(\mathbf{0}) = (\mathbf{0})
-$$
+```
 
 Only the **origin** is generated.
 
@@ -397,21 +397,21 @@ Only the **origin** is generated.
 
 Suppose $A$ is an $m \times n$ matrix:
 
-$$
+```math
 A = \begin{bmatrix} \mid & \mid & & \mid \\ \mathbf{a}_1 & \mathbf{a}_2 & \cdots & \mathbf{a}_n \\ \mid & \mid & & \mid \end{bmatrix}
-$$
+```
 
 The **column space** of $A$, written as $\text{Col}(A)$, is the span of all its columns:
 
-$$
+```math
 \boxed{\text{Col}(A) = \text{Span}(\mathbf{a}_1, \mathbf{a}_2, \ldots, \mathbf{a}_n)}
-$$
+```
 
 Another equivalent definition:
 
-$$
+```math
 \boxed{\text{Col}(A) = (A\mathbf{x} : \mathbf{x} \in \mathbb{R}^n)}
-$$
+```
 
 Since $A$ has $m$ rows, its column space is a subspace of $\mathbb{R}^m$.
 
@@ -419,21 +419,21 @@ Since $A$ has $m$ rows, its column space is a subspace of $\mathbb{R}^m$.
 
 Given:
 
-$$
+```math
 A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}
-$$
+```
 
 The columns are:
 
-$$
-\mathbf{a}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \qquad \mathbf{a}_2 = \left[\begin{array}{c} 2 \\ 4 \end{array}\right]
-$$
+```math
+\mathbf{a}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad \mathbf{a}_2 = \begin{bmatrix} 2 \\ 4 \end{bmatrix}
+```
 
 Notice that $\mathbf{a}_2 = 2\mathbf{a}_1$, so the columns are dependent. The column space is:
 
-$$
-\text{Col}(A) = \left( c \left[\begin{array}{c} 1 \\ 2 \end{array}\right] : c \in \mathbb{R} \right)
-$$
+```math
+\text{Col}(A) = \left( c \begin{bmatrix} 1 \\ 2 \end{bmatrix} : c \in \mathbb{R} \right)
+```
 
 Geometrically, it represents the line $y = 2x$ through the origin—not the entire $\mathbb{R}^2$ plane.
 
@@ -443,35 +443,35 @@ Geometrically, it represents the line $y = 2x$ through the origin—not the enti
 
 This is equivalent to asking whether $A\mathbf{x} = \mathbf{b}$ has a solution:
 
-$$
+```math
 \boxed{A\mathbf{x} = \mathbf{b} \text{ has a solution} \iff \mathbf{b} \in \text{Col}(A)}
-$$
+```
 
 #### Example A: Target Vector Belongs to the Column Space
 
 Given:
 
-$$
-A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{b} = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
-$$
+```math
+A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+```
 
 Notice:
 
-$$
-\mathbf{b} = 3 \left[\begin{array}{c} 1 \\ 2 \end{array}\right] \implies \mathbf{b} \in \text{Col}(A)
-$$
+```math
+\mathbf{b} = 3 \begin{bmatrix} 1 \\ 2 \end{bmatrix} \implies \mathbf{b} \in \text{Col}(A)
+```
 
 One solution is:
 
-$$
-\mathbf{x} = \left[\begin{array}{c} 3 \\ 0 \end{array}\right]
-$$
+```math
+\mathbf{x} = \begin{bmatrix} 3 \\ 0 \end{bmatrix}
+```
 
 Verification:
 
-$$
-A\mathbf{x} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix} \left[\begin{array}{c} 3 \\ 0 \end{array}\right] = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
-$$
+```math
+A\mathbf{x} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix} \begin{bmatrix} 3 \\ 0 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+```
 
 The system has a solution. Because the columns are dependent, this solution is **not unique** (e.g., $\mathbf{x} = [1, 1]^T$ or $\mathbf{x} = [0, 1.5]^T$ also work).
 
@@ -479,21 +479,21 @@ The system has a solution. Because the columns are dependent, this solution is *
 
 Now consider:
 
-$$
-\mathbf{b} = \left[\begin{array}{c} 3 \\ 5 \end{array}\right]
-$$
+```math
+\mathbf{b} = \begin{bmatrix} 3 \\ 5 \end{bmatrix}
+```
 
-Every vector in $\text{Col}(A)$ must have the form $\left[\begin{array}{c} c \\ 2c \end{array}\right]$, but $5 \neq 2(3)$. Therefore:
+Every vector in $\text{Col}(A)$ must have the form $\begin{bmatrix} c \\ 2c \end{bmatrix}$, but $5 \neq 2(3)$. Therefore:
 
-$$
+```math
 \mathbf{b} \notin \text{Col}(A)
-$$
+```
 
 Hence:
 
-$$
+```math
 \boxed{A\mathbf{x} = \mathbf{b} \text{ has no solution}}
-$$
+```
 
 ---
 
@@ -505,9 +505,9 @@ This section connects Lesson 4 directly with Lesson 3.
 
 A fundamental theorem:
 
-$$
+```math
 \boxed{\dim(\text{Col}(A)) = \text{rank}(A)}
-$$
+```
 
 Rank tells us how many independent directions the columns generate.
 
@@ -521,9 +521,9 @@ For a matrix with two rows ($m = 2$):
 
 For an $m \times n$ matrix:
 
-$$
+```math
 0 \leq \text{rank}(A) \leq \min(m, n)
-$$
+```
 
 > **Important Distinction:** Rank tells us the *dimension* of the column space, not its exact direction. To identify the actual column space, we also need its pivot columns (a basis).
 
@@ -531,9 +531,9 @@ $$
 
 Recall from Lesson 3:
 
-$$
+```math
 \boxed{A\mathbf{x} = \mathbf{b} \text{ is consistent} \iff \text{rank}(A) = \text{rank}([A \mid \mathbf{b}])}
-$$
+```
 
 Where:
 - $A$ = coefficient matrix.
@@ -545,21 +545,21 @@ If ranks are equal, at least one solution exists. If ranks differ, no solution e
 
 Given:
 
-$$
-A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \left[\begin{array}{c} 5 \\ 14 \end{array}\right]
-$$
+```math
+A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 5 \\ 14 \end{bmatrix}
+```
 
 The augmented matrix is:
 
-$$
+```math
 [A \mid \mathbf{b}] = \left[\begin{array}{cc|c} 1 & 2 & 5 \\ 3 & 6 & 14 \end{array}\right]
-$$
+```
 
 Apply $R_2 \rightarrow R_2 - 3R_1$:
 
-$$
+```math
 \left[\begin{array}{cc|c} 1 & 2 & 5 \\ 0 & 0 & -1 \end{array}\right]
-$$
+```
 
 Therefore, $\text{rank}(A) = 1$ and $\text{rank}([A \mid \mathbf{b}]) = 2$. Since $1 \neq 2$, the system is **inconsistent** (no solution).
 
@@ -567,9 +567,9 @@ Therefore, $\text{rank}(A) = 1$ and $\text{rank}([A \mid \mathbf{b}]) = 2$. Sinc
 
 From Lesson 3:
 
-$$
+```math
 \boxed{\text{rank}(A) + \text{nullity}(A) = n}
-$$
+```
 
 Where $n$ is the number of columns, so $\text{nullity}(A) = n - \text{rank}(A)$.
 
@@ -587,9 +587,9 @@ If the system is consistent:
 
 A linear regression model can be written as:
 
-$$
+```math
 \boxed{\mathbf{y} = X\boldsymbol{\beta} + \boldsymbol{\epsilon}}
-$$
+```
 
 Where:
 
@@ -602,21 +602,21 @@ Where:
 
 The fitted vector is:
 
-$$
+```math
 \hat{\mathbf{y}} = X\hat{\boldsymbol{\beta}}
-$$
+```
 
 Since it is a linear combination of the columns of $X$:
 
-$$
+```math
 \boxed{\hat{\mathbf{y}} \in \text{Col}(X)}
-$$
+```
 
 The observed vector $\mathbf{y}$ usually does not lie exactly in $\text{Col}(X)$. Ordinary Least Squares (OLS) finds the fitted vector in the column space that minimizes squared residuals:
 
-$$
+```math
 \boxed{\min_{\boldsymbol{\beta}} \|\mathbf{y} - X\boldsymbol{\beta}\|_2^2}
-$$
+```
 
 This is the geometric foundation of orthogonal projections and least squares.
 
@@ -626,21 +626,21 @@ This is the geometric foundation of orthogonal projections and least squares.
 
 Suppose a regression matrix has two identical columns:
 
-$$
-\mathbf{x}_1 = \left[\begin{array}{c} 1 \\ 2 \\ 3 \end{array}\right], \qquad \mathbf{x}_2 = \left[\begin{array}{c} 1 \\ 2 \\ 3 \end{array}\right]
-$$
+```math
+\mathbf{x}_1 = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \qquad \mathbf{x}_2 = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+```
 
 The regression model contains:
 
-$$
+```math
 \mathbf{y} = \beta_1\mathbf{x}_1 + \beta_2\mathbf{x}_2 + \boldsymbol{\epsilon}
-$$
+```
 
 Since $\mathbf{x}_1 = \mathbf{x}_2$, we get:
 
-$$
+```math
 \mathbf{y} = (\beta_1 + \beta_2)\mathbf{x}_1 + \boldsymbol{\epsilon}
-$$
+```
 
 The model can identify the combined coefficient $\beta_1 + \beta_2$, but it cannot uniquely identify each coefficient separately. For example:
 
@@ -662,9 +662,9 @@ This is called **perfect multicollinearity**.
 
 Factor models explain asset returns using factor returns:
 
-$$
+```math
 R_i = \beta_{i,1}F_1 + \beta_{i,2}F_2 + \epsilon_i
-$$
+```
 
 Where:
 - $R_i$ = return of asset $i$.
@@ -677,9 +677,9 @@ If factor columns contain redundant information, the factor matrix has reduced r
 
 Portfolio constraints can be expressed as:
 
-$$
+```math
 A\mathbf{w} = \mathbf{b}
-$$
+```
 
 Where:
 - $\mathbf{w}$ = portfolio weights.
@@ -884,25 +884,25 @@ Observation is not proof, statistical significance is not economic significance,
 
 **Q1.** Given:
 
-$$
-\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 0 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 0 \\ 1 \end{array}\right]
-$$
+```math
+\mathbf{v}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+```
 
 Calculate $3\mathbf{v}_1 + 4\mathbf{v}_2$.
 
 **Q2.** Given:
 
-$$
-A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{x} = \left[\begin{array}{c} 2 \\ 1 \end{array}\right]
-$$
+```math
+A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{x} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}
+```
 
 Calculate $A\mathbf{x}$ and state the dimension of $\text{Col}(A)$.
 
 **Q3.** Given:
 
-$$
-A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \left[\begin{array}{c} 5 \\ 14 \end{array}\right]
-$$
+```math
+A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 5 \\ 14 \end{bmatrix}
+```
 
 Determine whether $\mathbf{b} \in \text{Col}(A)$. Show the rank comparison.
 
@@ -929,25 +929,46 @@ Determine whether $\mathbf{b} \in \text{Col}(A)$. Show the rank comparison.
 ### Formulas to Memorize
 
 1. **Linear combination:**
-   $$c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k$$
+
+```math
+c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k
+```
 
 2. **Vector equation and matrix equation:**
-   $$x_1\mathbf{a}_1 + \cdots + x_n\mathbf{a}_n = \mathbf{b} \iff A\mathbf{x} = \mathbf{b}$$
+
+```math
+x_1\mathbf{a}_1 + \cdots + x_n\mathbf{a}_n = \mathbf{b} \iff A\mathbf{x} = \mathbf{b}
+```
 
 3. **Column space:**
-   $$\text{Col}(A) = \text{Span}(\mathbf{a}_1, \ldots, \mathbf{a}_n)$$
+
+```math
+\text{Col}(A) = \text{Span}(\mathbf{a}_1, \ldots, \mathbf{a}_n)
+```
 
 4. **Column-space membership:**
-   $$A\mathbf{x} = \mathbf{b} \text{ is consistent} \iff \mathbf{b} \in \text{Col}(A)$$
+
+```math
+A\mathbf{x} = \mathbf{b} \text{ is consistent} \iff \mathbf{b} \in \text{Col}(A)
+```
 
 5. **Consistency using rank:**
-   $$\text{rank}(A) = \text{rank}([A \mid \mathbf{b}])$$
+
+```math
+\text{rank}(A) = \text{rank}([A \mid \mathbf{b}])
+```
 
 6. **Column-space dimension:**
-   $$\dim(\text{Col}(A)) = \text{rank}(A)$$
+
+```math
+\dim(\text{Col}(A)) = \text{rank}(A)
+```
 
 7. **Rank–nullity theorem:**
-   $$\text{rank}(A) + \text{nullity}(A) = n$$
+
+```math
+\text{rank}(A) + \text{nullity}(A) = n
+```
 
 ### Three-Line Hinglish Revision
 
