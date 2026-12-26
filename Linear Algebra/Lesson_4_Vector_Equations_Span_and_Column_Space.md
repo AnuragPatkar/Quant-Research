@@ -40,7 +40,7 @@ A vector is an ordered collection of numbers.
 For example:
 
 $$
-\mathbf{v} = \begin{bmatrix} 2 \\ 5 \end{bmatrix}
+\mathbf{v} = \left[\begin{array}{c} 2 \\ 5 \end{array}\right]
 $$
 
 This is a two-dimensional vector ($\mathbf{v} \in \mathbb{R}^2$) because it contains two components.
@@ -48,7 +48,7 @@ This is a two-dimensional vector ($\mathbf{v} \in \mathbb{R}^2$) because it cont
 Similarly:
 
 $$
-\mathbf{u} = \begin{bmatrix} 1 \\ 4 \\ -2 \end{bmatrix}
+\mathbf{u} = \left[\begin{array}{c} 1 \\ 4 \\ -2 \end{array}\right]
 $$
 
 This is a three-dimensional vector ($\mathbf{u} \in \mathbb{R}^3$).
@@ -69,7 +69,7 @@ A scalar is an ordinary real number ($c \in \mathbb{R}$). When we multiply a vec
 For example:
 
 $$
-3 \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+3 \left[\begin{array}{c} 1 \\ 2 \end{array}\right] = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
 $$
 
 - The vector's direction remains the same, but its magnitude changes (for a positive scalar).
@@ -80,7 +80,7 @@ $$
 Two vectors of the same dimension can be added component by component:
 
 $$
-\begin{bmatrix} 1 \\ 2 \end{bmatrix} + \begin{bmatrix} 3 \\ 4 \end{bmatrix} = \begin{bmatrix} 4 \\ 6 \end{bmatrix}
+\left[\begin{array}{c} 1 \\ 2 \end{array}\right] + \left[\begin{array}{c} 3 \\ 4 \end{array}\right] = \left[\begin{array}{c} 4 \\ 6 \end{array}\right]
 $$
 
 ### 2.4 Linear Combination
@@ -105,7 +105,7 @@ Unless additional restrictions are imposed, coefficients can be any real numbers
 Given:
 
 $$
-\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 3 \\ 1 \end{bmatrix}
+\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 3 \\ 1 \end{array}\right]
 $$
 
 Find:
@@ -117,19 +117,19 @@ $$
 **Step 1:** Multiply the first vector.
 
 $$
-2\mathbf{v}_1 = \begin{bmatrix} 2 \\ 4 \end{bmatrix}
+2\mathbf{v}_1 = \left[\begin{array}{c} 2 \\ 4 \end{array}\right]
 $$
 
 **Step 2:** Multiply the second vector.
 
 $$
-3\mathbf{v}_2 = \begin{bmatrix} 9 \\ 3 \end{bmatrix}
+3\mathbf{v}_2 = \left[\begin{array}{c} 9 \\ 3 \end{array}\right]
 $$
 
 **Step 3:** Add the vectors.
 
 $$
-\begin{bmatrix} 2 \\ 4 \end{bmatrix} + \begin{bmatrix} 9 \\ 3 \end{bmatrix} = \boxed{\begin{bmatrix} 11 \\ 7 \end{bmatrix}}
+\left[\begin{array}{c} 2 \\ 4 \end{array}\right] + \left[\begin{array}{c} 9 \\ 3 \end{array}\right] = \boxed{\left[\begin{array}{c} 11 \\ 7 \end{array}\right]}
 $$
 
 > **Hinglish Intuition:** Har vector ko uske coefficient se multiply karo, phir corresponding components add kar do. Coefficients batate hain ki har vector ka kitna contribution lena hai.
@@ -143,7 +143,7 @@ These are three equivalent ways to represent the exact same mathematical problem
 Consider:
 
 $$
-\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \quad \mathbf{v}_2 = \begin{bmatrix} 3 \\ 1 \end{bmatrix}, \quad \mathbf{b} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \quad \mathbf{v}_2 = \left[\begin{array}{c} 3 \\ 1 \end{array}\right], \quad \mathbf{b} = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
 $$
 
 We want to find coefficients $x_1, x_2$ such that:
@@ -157,7 +157,7 @@ $$
 Substituting the vectors:
 
 $$
-x_1 \begin{bmatrix} 1 \\ 2 \end{bmatrix} + x_2 \begin{bmatrix} 3 \\ 1 \end{bmatrix} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+x_1 \left[\begin{array}{c} 1 \\ 2 \end{array}\right] + x_2 \left[\begin{array}{c} 3 \\ 1 \end{array}\right] = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
 $$
 
 ### 3.2 Convert into Scalar Equations
@@ -228,13 +228,13 @@ $$
 Coefficient vector:
 
 $$
-\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
+\mathbf{x} = \left[\begin{array}{c} x_1 \\ x_2 \end{array}\right]
 $$
 
 Target vector:
 
 $$
-\mathbf{b} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+\mathbf{b} = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
 $$
 
 The equation becomes:
@@ -246,7 +246,7 @@ $$
 Or explicitly:
 
 $$
-\begin{bmatrix} 1 & 3 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+\begin{bmatrix} 1 & 3 \\ 2 & 1 \end{bmatrix} \left[\begin{array}{c} x_1 \\ x_2 \end{array}\right] = \left[\begin{array}{c} 7 \\ 8 \end{array}\right]
 $$
 
 ### 3.4 Most Important Interpretation of Matrix Multiplication
@@ -260,7 +260,7 @@ $$
 and:
 
 $$
-\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix}
+\mathbf{x} = \left[\begin{array}{c} x_1 \\ x_2 \\ \vdots \\ x_n \end{array}\right]
 $$
 
 Then:
@@ -299,13 +299,13 @@ $$
 Suppose:
 
 $$
-\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right]
 $$
 
 Its scalar multiples are:
 
 $$
-c\mathbf{v}_1 = \begin{bmatrix} c \\ 2c \end{bmatrix}
+c\mathbf{v}_1 = \left[\begin{array}{c} c \\ 2c \end{array}\right]
 $$
 
 For different values of $c$:
@@ -325,13 +325,13 @@ All these points lie on one straight line ($y = 2x$) passing through the origin.
 Consider:
 
 $$
-\mathbf{v}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 0 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 0 \\ 1 \end{array}\right]
 $$
 
 Any vector in $\mathbb{R}^2$ can be written as:
 
 $$
-\begin{bmatrix} a \\ b \end{bmatrix} = a\begin{bmatrix} 1 \\ 0 \end{bmatrix} + b\begin{bmatrix} 0 \\ 1 \end{bmatrix}
+\left[\begin{array}{c} a \\ b \end{array}\right] = a\left[\begin{array}{c} 1 \\ 0 \end{array}\right] + b\left[\begin{array}{c} 0 \\ 1 \end{array}\right]
 $$
 
 Therefore:
@@ -347,7 +347,7 @@ They span the **entire two-dimensional plane**.
 Consider:
 
 $$
-\mathbf{v}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
 $$
 
 Notice:
@@ -367,7 +367,7 @@ This creates only multiples of one vector. Therefore, the span is **a line**, no
 #### Case 4: Only the Zero Vector
 
 $$
-\mathbf{0} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}
+\mathbf{0} = \left[\begin{array}{c} 0 \\ 0 \end{array}\right]
 $$
 
 Its scalar multiples are always zero ($c\mathbf{0} = \mathbf{0}$). Therefore:
@@ -426,13 +426,13 @@ $$
 The columns are:
 
 $$
-\mathbf{a}_1 = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad \mathbf{a}_2 = \begin{bmatrix} 2 \\ 4 \end{bmatrix}
+\mathbf{a}_1 = \left[\begin{array}{c} 1 \\ 2 \end{array}\right], \qquad \mathbf{a}_2 = \left[\begin{array}{c} 2 \\ 4 \end{array}\right]
 $$
 
 Notice that $\mathbf{a}_2 = 2\mathbf{a}_1$, so the columns are dependent. The column space is:
 
 $$
-\text{Col}(A) = \left( c \begin{bmatrix} 1 \\ 2 \end{bmatrix} : c \in \mathbb{R} \right)
+\text{Col}(A) = \left( c \left[\begin{array}{c} 1 \\ 2 \end{array}\right] : c \in \mathbb{R} \right)
 $$
 
 Geometrically, it represents the line $y = 2x$ through the origin—not the entire $\mathbb{R}^2$ plane.
@@ -452,25 +452,25 @@ $$
 Given:
 
 $$
-A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{b} = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
 $$
 
 Notice:
 
 $$
-\mathbf{b} = 3 \begin{bmatrix} 1 \\ 2 \end{bmatrix} \implies \mathbf{b} \in \text{Col}(A)
+\mathbf{b} = 3 \left[\begin{array}{c} 1 \\ 2 \end{array}\right] \implies \mathbf{b} \in \text{Col}(A)
 $$
 
 One solution is:
 
 $$
-\mathbf{x} = \begin{bmatrix} 3 \\ 0 \end{bmatrix}
+\mathbf{x} = \left[\begin{array}{c} 3 \\ 0 \end{array}\right]
 $$
 
 Verification:
 
 $$
-A\mathbf{x} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix} \begin{bmatrix} 3 \\ 0 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}
+A\mathbf{x} = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix} \left[\begin{array}{c} 3 \\ 0 \end{array}\right] = \left[\begin{array}{c} 3 \\ 6 \end{array}\right]
 $$
 
 The system has a solution. Because the columns are dependent, this solution is **not unique** (e.g., $\mathbf{x} = [1, 1]^T$ or $\mathbf{x} = [0, 1.5]^T$ also work).
@@ -480,10 +480,10 @@ The system has a solution. Because the columns are dependent, this solution is *
 Now consider:
 
 $$
-\mathbf{b} = \begin{bmatrix} 3 \\ 5 \end{bmatrix}
+\mathbf{b} = \left[\begin{array}{c} 3 \\ 5 \end{array}\right]
 $$
 
-Every vector in $\text{Col}(A)$ must have the form $\begin{bmatrix} c \\ 2c \end{bmatrix}$, but $5 \neq 2(3)$. Therefore:
+Every vector in $\text{Col}(A)$ must have the form $\left[\begin{array}{c} c \\ 2c \end{array}\right]$, but $5 \neq 2(3)$. Therefore:
 
 $$
 \mathbf{b} \notin \text{Col}(A)
@@ -546,7 +546,7 @@ If ranks are equal, at least one solution exists. If ranks differ, no solution e
 Given:
 
 $$
-A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 5 \\ 14 \end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \left[\begin{array}{c} 5 \\ 14 \end{array}\right]
 $$
 
 The augmented matrix is:
@@ -627,7 +627,7 @@ This is the geometric foundation of orthogonal projections and least squares.
 Suppose a regression matrix has two identical columns:
 
 $$
-\mathbf{x}_1 = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}, \qquad \mathbf{x}_2 = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
+\mathbf{x}_1 = \left[\begin{array}{c} 1 \\ 2 \\ 3 \end{array}\right], \qquad \mathbf{x}_2 = \left[\begin{array}{c} 1 \\ 2 \\ 3 \end{array}\right]
 $$
 
 The regression model contains:
@@ -885,7 +885,7 @@ Observation is not proof, statistical significance is not economic significance,
 **Q1.** Given:
 
 $$
-\mathbf{v}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \qquad \mathbf{v}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+\mathbf{v}_1 = \left[\begin{array}{c} 1 \\ 0 \end{array}\right], \qquad \mathbf{v}_2 = \left[\begin{array}{c} 0 \\ 1 \end{array}\right]
 $$
 
 Calculate $3\mathbf{v}_1 + 4\mathbf{v}_2$.
@@ -893,7 +893,7 @@ Calculate $3\mathbf{v}_1 + 4\mathbf{v}_2$.
 **Q2.** Given:
 
 $$
-A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{x} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\ 2 & 4 \end{bmatrix}, \qquad \mathbf{x} = \left[\begin{array}{c} 2 \\ 1 \end{array}\right]
 $$
 
 Calculate $A\mathbf{x}$ and state the dimension of $\text{Col}(A)$.
@@ -901,7 +901,7 @@ Calculate $A\mathbf{x}$ and state the dimension of $\text{Col}(A)$.
 **Q3.** Given:
 
 $$
-A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \begin{bmatrix} 5 \\ 14 \end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\ 3 & 6 \end{bmatrix}, \qquad \mathbf{b} = \left[\begin{array}{c} 5 \\ 14 \end{array}\right]
 $$
 
 Determine whether $\mathbf{b} \in \text{Col}(A)$. Show the rank comparison.
