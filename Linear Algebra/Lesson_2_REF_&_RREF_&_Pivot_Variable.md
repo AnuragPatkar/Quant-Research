@@ -167,12 +167,12 @@ The coefficient columns are numbered $1$ to $4$:
 For a coefficient matrix $A$ with $n$ variable columns:
 
 $$
-\boxed{\text{Number of free variables} = n - \operatorname{rank}(A)}
+\boxed{\text{Number of free variables} = n - \text{rank}(A)}
 $$
 
-Here, $\operatorname{rank}(A)$ equals the **number of pivot columns**.
+Here, $\text{rank}(A)$ equals the **number of pivot columns**.
 
-**Example:** If there are $n = 5$ variables and $\operatorname{rank}(A) = 3$ pivots:
+**Example:** If there are $n = 5$ variables and $\text{rank}(A) = 3$ pivots:
 
 $$
 \text{Free variables} = 5 - 3 = 2
@@ -205,7 +205,7 @@ $$
 After row reduction to RREF:
 
 $$
-\operatorname{RREF}(A) = \begin{bmatrix}
+\text{RREF}(A) = \begin{bmatrix}
 1 & 0 & -1 \\
 0 & 1 & 1 \\
 0 & 0 & 0
@@ -236,7 +236,7 @@ Because $t$ can take infinitely many real values, this system has **infinitely m
 
 > **Hinglish:** Free variable ko hum parameter ($t$) ki tarah choose karte hain. Uske baad basic variables ki values equations se automatically determine hoti hain.
 
-### Bonus: Non-Homogeneous General Solution Structure (Added Concept)
+### Bonus: Non-Homogeneous General Solution Structure
 
 For a consistent non-homogeneous system $A\mathbf{x} = \mathbf{b}$ with free variables, the general solution always splits into two parts:
 
@@ -274,30 +274,30 @@ $$
 The second row states $0 = 3$, so there is **no solution**.
 
 ### Case 2: Unique Solution
-A consistent system has a **unique solution** when **every variable column is a pivot column** (i.e., there are **no free variables**, and $\operatorname{rank}(A) = n$).
+A consistent system has a **unique solution** when **every variable column is a pivot column** (i.e., there are **no free variables**, and $\text{rank}(A) = n$).
 
 For a square $n \times n$ coefficient matrix, this means there are $n$ pivots and $\det(A) \neq 0$.
 
 ### Case 3: Infinitely Many Solutions
-A consistent system with **at least one free variable** ($\operatorname{rank}(A) < n$) has **infinitely many solutions**.
+A consistent system with **at least one free variable** ($\text{rank}(A) < n$) has **infinitely many solutions**.
 
-### Rouché–Capelli Rank Theorem (Added Formal Criterion)
+### Rouché–Capelli Rank Theorem
 
 Comparing the rank of the coefficient matrix $A$ with the rank of the augmented matrix $[A \mid \mathbf{b}]$ (where $n$ is the number of variables) gives an immediate test:
 
-1. $\operatorname{rank}(A) < \operatorname{rank}([A \mid \mathbf{b}]) \implies$ **No solution** (Inconsistent)
-2. $\operatorname{rank}(A) = \operatorname{rank}([A \mid \mathbf{b}]) = n \implies$ **Unique solution** (Consistent, $0$ free variables)
-3. $\operatorname{rank}(A) = \operatorname{rank}([A \mid \mathbf{b}]) < n \implies$ **Infinitely many solutions** (Consistent, $n - \operatorname{rank}(A)$ free variables)
+1. $\text{rank}(A) < \text{rank}([A \mid \mathbf{b}]) \implies$ **No solution** (Inconsistent)
+2. $\text{rank}(A) = \text{rank}([A \mid \mathbf{b}]) = n \implies$ **Unique solution** (Consistent, $0$ free variables)
+3. $\text{rank}(A) = \text{rank}([A \mid \mathbf{b}]) < n \implies$ **Infinitely many solutions** (Consistent, $n - \text{rank}(A)$ free variables)
 
 ### Decision Summary Table
 
 | Condition | Conclusion |
 | :--- | :--- |
-| A row $\begin{bmatrix} 0 & 0 & \cdots & 0 & \mid & c \end{bmatrix}$ with $c \neq 0$ (or $\operatorname{rank}(A) < \operatorname{rank}([A \mid \mathbf{b}])$) | **No solution (Inconsistent)** |
-| Consistent and **no free variables** ($\operatorname{rank}(A) = n$) | **Unique solution** |
-| Consistent and **at least one free variable** ($\operatorname{rank}(A) < n$) | **Infinitely many solutions** |
+| A row $\begin{bmatrix} 0 & 0 & \cdots & 0 & \mid & c \end{bmatrix}$ with $c \neq 0$ (or $\text{rank}(A) < \text{rank}([A \mid \mathbf{b}])$) | **No solution (Inconsistent)** |
+| Consistent and **no free variables** ($\text{rank}(A) = n$) | **Unique solution** |
+| Consistent and **at least one free variable** ($\text{rank}(A) < n$) | **Infinitely many solutions** |
 
-> **Note on Homogeneous Systems:** For $A\mathbf{x} = \mathbf{0}$, the system is **always consistent** because the trivial solution $\mathbf{x} = \mathbf{0}$ always works. If $\operatorname{rank}(A) < n$, it has infinitely many non-trivial solutions.
+> **Note on Homogeneous Systems:** For $A\mathbf{x} = \mathbf{0}$, the system is **always consistent** because the trivial solution $\mathbf{x} = \mathbf{0}$ always works. If $\text{rank}(A) < n$, it has infinitely many non-trivial solutions.
 
 ---
 
@@ -478,7 +478,7 @@ print("Pivot columns (zero-based):", pivots)
 
 ### D. Numerical Solvers in NumPy (`solve` vs. `lstsq` vs. `matrix_rank`)
 
-- **`np.linalg.solve(A, b)`:** Use **only** when $A$ is **square ($n \times n$)** and **full rank / non-singular** ($\operatorname{rank}(A) = n$), guaranteeing a unique solution. Fails with `LinAlgError` on singular or rectangular matrices.
+- **`np.linalg.solve(A, b)`:** Use **only** when $A$ is **square ($n \times n$)** and **full rank / non-singular** ($\text{rank}(A) = n$), guaranteeing a unique solution. Fails with `LinAlgError` on singular or rectangular matrices.
 - **`np.linalg.lstsq(A, b, rcond=None)`:** Use for **rectangular** or **rank-deficient (singular)** systems to compute the minimum-norm least-squares solution without crashing.
 - **`np.linalg.matrix_rank(A)`:** Uses SVD internally to compute numerical rank reliably.
 
@@ -524,7 +524,7 @@ $$
 
 ### A. Regression and Redundant Features (Multicollinearity)
 Suppose a regression design matrix $X$ in $\mathbf{y} = X\boldsymbol{\beta} + \boldsymbol{\epsilon}$ contains two identical or collinear columns (e.g., asset price in USD and asset price in cents):
-- Those columns are **linearly dependent**, so $X$ loses full column rank ($\operatorname{rank}(X) < p$).
+- Those columns are **linearly dependent**, so $X$ loses full column rank ($\text{rank}(X) < p$).
 - The Gram matrix $X^T X$ becomes **singular** (non-invertible), causing the OLS normal equation $\hat{\boldsymbol{\beta}} = (X^T X)^{-1} X^T \mathbf{y}$ to fail.
 - Individual regression coefficients $\hat{\boldsymbol{\beta}}$ are not uniquely identifiable (infinitely many combinations produce the same prediction $\hat{\mathbf{y}}$).
 - **RREF** identifies pivot columns (independent features to keep) and non-pivot columns (redundant features to drop).
@@ -546,7 +546,7 @@ Row-reducing the augmented constraint system $[A \mid \mathbf{b}]$ diagnoses:
 - **Inconsistent constraints** (contradictory rows $[0 \cdots 0 \mid c]$ with $c \neq 0$, meaning no feasible portfolio exists).
 
 ### D. Singular Covariance Matrices
-If two assets are perfectly correlated ($\rho = \pm 1$) or there are fewer historical return observations than assets ($T < N$), the sample covariance matrix $\Sigma$ is **singular** ($\det(\Sigma) = 0$, $\operatorname{rank}(\Sigma) < N$):
+If two assets are perfectly correlated ($\rho = \pm 1$) or there are fewer historical return observations than assets ($T < N$), the sample covariance matrix $\Sigma$ is **singular** ($\det(\Sigma) = 0$, $\text{rank}(\Sigma) < N$):
 - Closed-form expressions requiring $\Sigma^{-1}$—such as the unconstrained Global Minimum Variance Portfolio (GMVP):
 
 $$
@@ -579,10 +579,10 @@ cannot be computed using standard matrix inversion.
 | **Pivot Column** | Column containing a pivot (leading entry) |
 | **Basic Variable** | Variable corresponding to a pivot column |
 | **Free Variable** | Variable corresponding to a non-pivot column |
-| **Free-Variable Count** | $n - \operatorname{rank}(A)$ (where $n$ = number of variable columns) |
+| **Free-Variable Count** | $n - \text{rank}(A)$ (where $n$ = number of variable columns) |
 | **Inconsistent System** | Augmented row $\begin{bmatrix} 0 & 0 & \cdots & 0 & \mid & c \end{bmatrix}$ with $c \neq 0$ |
-| **Unique Solution** | Consistent and **no** free variables ($\operatorname{rank}(A) = n$) |
-| **Infinite Solutions** | Consistent and **at least one** free variable ($\operatorname{rank}(A) < n$) |
+| **Unique Solution** | Consistent and **no** free variables ($\text{rank}(A) = n$) |
+| **Infinite Solutions** | Consistent and **at least one** free variable ($\text{rank}(A) < n$) |
 | **RREF Uniqueness** | Every matrix has one unique RREF (REF is not unique) |
 
 ### Three-Line Hinglish Revision
@@ -602,7 +602,7 @@ cannot be computed using standard matrix inversion.
 5. What does the augmented row $\begin{bmatrix} 0 & 0 & 0 & \mid & 3 \end{bmatrix}$ tell you?
 
 ### Answer Key
-1. **$2$ free variables** ($\text{Free variables} = n - \operatorname{rank}(A) = 6 - 4 = 2$).
+1. **$2$ free variables** ($\text{Free variables} = n - \text{rank}(A) = 6 - 4 = 2$).
 2. **(a)** Every pivot must equal **$1$**, and **(b)** every pivot must be the **only non-zero entry in its column** (all entries above pivots must also be $0$).
 3. **No.** Because the system is consistent and has free variables ($2 > 0$), each free variable can be assigned infinitely many real values, producing **infinitely many solutions**.
 4. **$x_2$ and $x_4$** are free variables ($x_1$ and $x_3$ are basic variables).
@@ -612,5 +612,5 @@ cannot be computed using standard matrix inversion.
 
 - **Lesson Status:** Completed — final checkpoint passed; SymPy RREF and free-variable coding exercises verified.
 - **Next Lesson:** Linear Algebra — Lesson 3: Rank, Null Space & Consistency of Systems.
-Linear_Algebra_Lesson_2_REF_RREF_and_Pivots.md
-Displaying Linear_Algebra_Lesson_2_REF_RREF_and_Pivots.md.
+Linear_Algebra_Lesson_2_REF_RREF_and_Pivots-v3.md
+Displaying Linear_Algebra_Lesson_2_REF_RREF_and_Pivots-v3.md.
