@@ -284,7 +284,7 @@ The **span** of a collection of vectors is the set of all possible linear combin
 Mathematically:
 
 $$
-\boxed{\text{Span}\{\mathbf{v}_1, \ldots, \mathbf{v}_k\} = \left\{ c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k : c_i \in \mathbb{R} \right\}}
+\boxed{\text{Span}(\mathbf{v}_1, \ldots, \mathbf{v}_k) = \left( c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k : c_i \in \mathbb{R} \right)}
 $$
 
 **Remember:**
@@ -293,7 +293,6 @@ $$
 - The **coefficients** determine which specific vector is generated.
 
 ### 4.2 Geometric Interpretation
-
 
 #### Case 1: One Non-Zero Vector
 
@@ -319,9 +318,7 @@ For different values of $c$:
 | $1$ | $[1, 2]^T$ |
 | $2$ | $[2, 4]^T$ |
 
-All these points lie on one straight line ($y = 2x$) passing through the origin. Therefore, $\text{Span}\{\mathbf{v}_1\}$ is a **line through the origin**.
-
-
+All these points lie on one straight line ($y = 2x$) passing through the origin. Therefore, $\text{Span}(\mathbf{v}_1)$ is a **line through the origin**.
 
 #### Case 2: Two Independent Vectors
 
@@ -340,12 +337,10 @@ $$
 Therefore:
 
 $$
-\boxed{\text{Span}\{\mathbf{v}_1, \mathbf{v}_2\} = \mathbb{R}^2}
+\boxed{\text{Span}(\mathbf{v}_1, \mathbf{v}_2) = \mathbb{R}^2}
 $$
 
 They span the **entire two-dimensional plane**.
-
-
 
 #### Case 3: Two Dependent Non-Zero Vectors
 
@@ -369,7 +364,6 @@ $$
 
 This creates only multiples of one vector. Therefore, the span is **a line**, not the entire plane.
 
-
 #### Case 4: Only the Zero Vector
 
 $$
@@ -379,7 +373,7 @@ $$
 Its scalar multiples are always zero ($c\mathbf{0} = \mathbf{0}$). Therefore:
 
 $$
-\text{Span}\{\mathbf{0}\} = \{\mathbf{0}\}
+\text{Span}(\mathbf{0}) = (\mathbf{0})
 $$
 
 Only the **origin** is generated.
@@ -410,13 +404,13 @@ $$
 The **column space** of $A$, written as $\text{Col}(A)$, is the span of all its columns:
 
 $$
-\boxed{\text{Col}(A) = \text{Span}\{\mathbf{a}_1, \mathbf{a}_2, \ldots, \mathbf{a}_n\}}
+\boxed{\text{Col}(A) = \text{Span}(\mathbf{a}_1, \mathbf{a}_2, \ldots, \mathbf{a}_n)}
 $$
 
 Another equivalent definition:
 
 $$
-\boxed{\text{Col}(A) = \{A\mathbf{x} : \mathbf{x} \in \mathbb{R}^n\}}
+\boxed{\text{Col}(A) = (A\mathbf{x} : \mathbf{x} \in \mathbb{R}^n)}
 $$
 
 Since $A$ has $m$ rows, its column space is a subspace of $\mathbb{R}^m$.
@@ -438,7 +432,7 @@ $$
 Notice that $\mathbf{a}_2 = 2\mathbf{a}_1$, so the columns are dependent. The column space is:
 
 $$
-\text{Col}(A) = \left\{ c \begin{bmatrix} 1 \\ 2 \end{bmatrix} : c \in \mathbb{R} \right\}
+\text{Col}(A) = \left( c \begin{bmatrix} 1 \\ 2 \end{bmatrix} : c \in \mathbb{R} \right)
 $$
 
 Geometrically, it represents the line $y = 2x$ through the origin—not the entire $\mathbb{R}^2$ plane.
@@ -941,7 +935,7 @@ Determine whether $\mathbf{b} \in \text{Col}(A)$. Show the rank comparison.
    $$x_1\mathbf{a}_1 + \cdots + x_n\mathbf{a}_n = \mathbf{b} \iff A\mathbf{x} = \mathbf{b}$$
 
 3. **Column space:**
-   $$\text{Col}(A) = \text{Span}\{\mathbf{a}_1, \ldots, \mathbf{a}_n\}$$
+   $$\text{Col}(A) = \text{Span}(\mathbf{a}_1, \ldots, \mathbf{a}_n)$$
 
 4. **Column-space membership:**
    $$A\mathbf{x} = \mathbf{b} \text{ is consistent} \iff \mathbf{b} \in \text{Col}(A)$$
