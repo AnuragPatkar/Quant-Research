@@ -284,7 +284,7 @@ $$
 Therefore:
 
 $$
-\boxed{\{e_1, e_2\} \text{ is a basis of } \mathbb{R}^2}
+\boxed{\lbrace e_1, e_2 \rbrace \text{ is a basis of } \mathbb{R}^2}
 $$
 
 ### 4.2 Why Spanning Alone Is Insufficient
@@ -320,13 +320,13 @@ But it cannot generate every vector in $\mathbb{R}^2$. It only generates vectors
 Yes. For $\mathbb{R}^2$, consider:
 
 $$
-B_1 = \left\{ \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \end{bmatrix} \right\}
+B_1 = \Bigl\lbrace \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \begin{bmatrix} 0 \\ 1 \end{bmatrix} \Bigr\rbrace
 $$
 
 And:
 
 $$
-B_2 = \left\{ \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ -1 \end{bmatrix} \right\}
+B_2 = \Bigl\lbrace \begin{bmatrix} 1 \\ 1 \end{bmatrix}, \begin{bmatrix} 1 \\ -1 \end{bmatrix} \Bigr\rbrace
 $$
 
 Both sets are independent and span $\mathbb{R}^2$. They contain different vectors, but each contains two vectors.
@@ -474,10 +474,10 @@ Therefore, a basis for the original column space is:
 
 $$
 \boxed{
-\left\{
+\Biggl\lbrace
 \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix},
 \begin{bmatrix} 2 \\ 4 \\ 1 \end{bmatrix}
-\right\}
+\Biggr\rbrace
 }
 $$
 
@@ -501,7 +501,7 @@ Therefore:
 The null space is:
 
 $$
-N(A) = \{x : Ax = 0\}
+N(A) = \lbrace x : Ax = 0 \rbrace
 $$
 
 To find its basis:
@@ -556,7 +556,7 @@ Therefore:
 
 $$
 \boxed{
-\text{Basis of } N(A) = \left\{ \begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix} \right\}
+\text{Basis of } N(A) = \Biggl\lbrace \begin{bmatrix} -1 \\ -1 \\ 1 \end{bmatrix} \Biggr\rbrace
 }
 $$
 
@@ -880,8 +880,8 @@ A basis is a minimal set of independent building blocks that can represent every
 | Independent columns | $\text{rank}(A) = n$ |
 | Basis | Independent + spanning |
 | Dimension | Number of vectors in a basis |
-| Column space | $\text{Col}(A) = \{Ax : x \in \mathbb{R}^n\}$ |
-| Null space | $N(A) = \{x : Ax = 0\}$ |
+| Column space | $\text{Col}(A) = \lbrace Ax : x \in \mathbb{R}^n \rbrace$ |
+| Null space | $N(A) = \lbrace x : Ax = 0 \rbrace$ |
 | Rank-nullity | $\text{rank}(A) + \text{nullity}(A) = n$ |
 | Nullity | $n - \text{rank}(A)$ |
 
