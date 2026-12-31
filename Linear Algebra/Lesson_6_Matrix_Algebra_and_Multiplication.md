@@ -37,13 +37,7 @@ A **matrix** is a rectangular arrangement of numbers. Matrix algebra gives us ru
 Think of a matrix as a structured data container. For example, suppose we have daily returns of three assets over four days:
 
 $$
-R =
-\begin{bmatrix}
-0.01 & 0.02 & -0.01 \\
-0.02 & -0.01 & 0.03 \\
--0.01 & 0.01 & 0.02 \\
-0.03 & 0.02 & 0.01
-\end{bmatrix}
+R = \begin{bmatrix} 0.01 & 0.02 & -0.01 \\\\ 0.02 & -0.01 & 0.03 \\\\ -0.01 & 0.01 & 0.02 \\\\ 0.03 & 0.02 & 0.01 \end{bmatrix}
 $$
 
 Here:
@@ -78,11 +72,7 @@ where:
 **Example:**
 
 $$
-A =
-\begin{bmatrix}
-1 & 2 & 3 \\
-4 & 5 & 6
-\end{bmatrix}
+A = \begin{bmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \end{bmatrix}
 $$
 
 This is a $2 \times 3$ matrix (two rows and three columns).
@@ -102,11 +92,7 @@ This is a $2 \times 3$ matrix (two rows and three columns).
 **Identity matrix example:**
 
 $$
-I_2 =
-\begin{bmatrix}
-1 & 0 \\
-0 & 1
-\end{bmatrix}
+I_2 = \begin{bmatrix} 1 & 0 \\\\ 0 & 1 \end{bmatrix}
 $$
 
 It acts like the number $1$ in ordinary multiplication:
@@ -123,32 +109,13 @@ $$
 Two matrices can be added **only if they have the same dimensions**.
 
 $$
-A =
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix},
-\quad
-B =
-\begin{bmatrix}
-5 & 6 \\
-7 & 8
-\end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\\\ 3 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 5 & 6 \\\\ 7 & 8 \end{bmatrix}
 $$
 
 Then:
 
 $$
-A + B =
-\begin{bmatrix}
-1+5 & 2+6 \\
-3+7 & 4+8
-\end{bmatrix}
-=
-\begin{bmatrix}
-6 & 8 \\
-10 & 12
-\end{bmatrix}
+A + B = \begin{bmatrix} 1+5 & 2+6 \\\\ 3+7 & 4+8 \end{bmatrix} = \begin{bmatrix} 6 & 8 \\\\ 10 & 12 \end{bmatrix}
 $$
 
 * **Why same dimensions?** Every entry in $A$ needs a corresponding entry in $B$.
@@ -158,17 +125,7 @@ $$
 A scalar is an ordinary number:
 
 $$
-3A =
-3
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix}
-=
-\begin{bmatrix}
-3 & 6 \\
-9 & 12
-\end{bmatrix}
+3A = 3 \begin{bmatrix} 1 & 2 \\\\ 3 & 4 \end{bmatrix} = \begin{bmatrix} 3 & 6 \\\\ 9 & 12 \end{bmatrix}
 $$
 
 Every element is multiplied by $3$.
@@ -222,17 +179,7 @@ Where:
 ### Worked Numerical Example
 
 $$
-A =
-\begin{bmatrix}
-2 & 3 \\
-1 & 4
-\end{bmatrix},
-\quad
-B =
-\begin{bmatrix}
-5 & 1 \\
-2 & 3
-\end{bmatrix}
+A = \begin{bmatrix} 2 & 3 \\\\ 1 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 5 & 1 \\\\ 2 & 3 \end{bmatrix}
 $$
 
 Calculate $C = AB$:
@@ -245,29 +192,14 @@ Calculate $C = AB$:
 Therefore:
 
 $$
-\boxed{
-AB =
-\begin{bmatrix}
-16 & 11 \\
-13 & 13
-\end{bmatrix}
-}
+\boxed{ AB = \begin{bmatrix} 16 & 11 \\\\ 13 & 13 \end{bmatrix} }
 $$
 
 ### Why Is Matrix Multiplication Not Element-Wise Multiplication?
 Matrix multiplication uses row-column dot products, whereas **element-wise (Hadamard) multiplication** multiplies entries at matching positions:
 
 $$
-A \odot B =
-\begin{bmatrix}
-2(5) & 3(1) \\
-1(2) & 4(3)
-\end{bmatrix}
-=
-\begin{bmatrix}
-10 & 3 \\
-2 & 12
-\end{bmatrix}
+A \odot B = \begin{bmatrix} 2(5) & 3(1) \\\\ 1(2) & 4(3) \end{bmatrix} = \begin{bmatrix} 10 & 3 \\\\ 2 & 12 \end{bmatrix}
 $$
 
 In NumPy:
@@ -308,33 +240,13 @@ $$
 Consider:
 
 $$
-A =
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix},
-\quad
-B =
-\begin{bmatrix}
-5 & 6 \\
-7 & 8
-\end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\\\ 3 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 5 & 6 \\\\ 7 & 8 \end{bmatrix}
 $$
 
 Then:
 
 $$
-AB =
-\begin{bmatrix}
-19 & 22 \\
-43 & 50
-\end{bmatrix}
-\quad \text{but} \quad
-BA =
-\begin{bmatrix}
-23 & 34 \\
-31 & 46
-\end{bmatrix}
+AB = \begin{bmatrix} 19 & 22 \\\\ 43 & 50 \end{bmatrix} \quad \text{but} \quad BA = \begin{bmatrix} 23 & 34 \\\\ 31 & 46 \end{bmatrix}
 $$
 
 They are different.
@@ -352,18 +264,7 @@ They are different.
 **Example:**
 
 $$
-A =
-\begin{bmatrix}
-1 & 2 & 3 \\
-4 & 5 & 6
-\end{bmatrix}
-\implies
-A^T =
-\begin{bmatrix}
-1 & 4 \\
-2 & 5 \\
-3 & 6
-\end{bmatrix}
+A = \begin{bmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \end{bmatrix} \implies A^T = \begin{bmatrix} 1 & 4 \\\\ 2 & 5 \\\\ 3 & 6 \end{bmatrix}
 $$
 
 A $2 \times 3$ matrix becomes a $3 \times 2$ matrix.
@@ -402,42 +303,19 @@ This property is essential in covariance calculations and portfolio variance.
 Suppose:
 
 $$
-A =
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix}
-\implies
-A^T =
-\begin{bmatrix}
-1 & 3 \\
-2 & 4
-\end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\\\ 3 & 4 \end{bmatrix} \implies A^T = \begin{bmatrix} 1 & 3 \\\\ 2 & 4 \end{bmatrix}
 $$
 
 Therefore:
 
 $$
-AA^T =
-\begin{bmatrix}
-1(1) + 2(2) & 1(3) + 2(4) \\
-3(1) + 4(2) & 3(3) + 4(4)
-\end{bmatrix}
-=
-\begin{bmatrix}
-5 & 11 \\
-11 & 25
-\end{bmatrix}
+AA^T = \begin{bmatrix} 1(1) + 2(2) & 1(3) + 2(4) \\\\ 3(1) + 4(2) & 3(3) + 4(4) \end{bmatrix} = \begin{bmatrix} 5 & 11 \\\\ 11 & 25 \end{bmatrix}
 $$
 
 This is a **Gram matrix**. It records dot products between the rows of $A$. For rows $r_1, r_2$:
 
 $$
-G =
-\begin{bmatrix}
-r_1 \cdot r_1 & r_1 \cdot r_2 \\
-r_2 \cdot r_1 & r_2 \cdot r_2
-\end{bmatrix}
+G = \begin{bmatrix} r_1 \cdot r_1 & r_1 \cdot r_2 \\\\ r_2 \cdot r_1 & r_2 \cdot r_2 \end{bmatrix}
 $$
 
 ### Properties of a Gram Matrix
@@ -462,11 +340,7 @@ $$
 **Example:**
 
 $$
-\Sigma =
-\begin{bmatrix}
-0.09 & 0.02 \\
-0.02 & 0.04
-\end{bmatrix}
+\Sigma = \begin{bmatrix} 0.09 & 0.02 \\\\ 0.02 & 0.04 \end{bmatrix}
 $$
 
 Its transpose is identical, so it is symmetric.
@@ -487,11 +361,7 @@ $$
 Therefore, a covariance matrix is symmetric. For two assets:
 
 $$
-\Sigma =
-\begin{bmatrix}
-\text{Var}(R_1) & \text{Cov}(R_1, R_2) \\
-\text{Cov}(R_2, R_1) & \text{Var}(R_2)
-\end{bmatrix}
+\Sigma = \begin{bmatrix} \text{Var}(R_1) & \text{Cov}(R_1, R_2) \\\\ \text{Cov}(R_2, R_1) & \text{Var}(R_2) \end{bmatrix}
 $$
 
 The two off-diagonal elements are equal.
@@ -524,38 +394,13 @@ The output is a column vector containing portfolio returns for all $T$ days.
 Suppose:
 
 $$
-R =
-\begin{bmatrix}
-0.02 & 0.01 \\
--0.01 & 0.03 \\
-0.01 & 0.02
-\end{bmatrix},
-\quad
-w =
-\begin{bmatrix}
-0.4 \\
-0.6
-\end{bmatrix}
+R = \begin{bmatrix} 0.02 & 0.01 \\\\ -0.01 & 0.03 \\\\ 0.01 & 0.02 \end{bmatrix}, \quad w = \begin{bmatrix} 0.4 \\\\ 0.6 \end{bmatrix}
 $$
 
 Then:
 
 $$
-Rw =
-\begin{bmatrix}
-0.02(0.4) + 0.01(0.6) \\
--0.01(0.4) + 0.03(0.6) \\
-0.01(0.4) + 0.02(0.6)
-\end{bmatrix}
-\implies
-\boxed{
-r_p =
-\begin{bmatrix}
-0.014 \\
-0.014 \\
-0.016
-\end{bmatrix}
-}
+Rw = \begin{bmatrix} 0.02(0.4) + 0.01(0.6) \\\\ -0.01(0.4) + 0.03(0.6) \\\\ 0.01(0.4) + 0.02(0.6) \end{bmatrix} \implies \boxed{ r_p = \begin{bmatrix} 0.014 \\\\ 0.014 \\\\ 0.016 \end{bmatrix} }
 $$
 
 So the portfolio daily returns are **1.4%**, **1.4%**, and **1.6%**.
@@ -579,46 +424,19 @@ Where:
 Given:
 
 $$
-w =
-\begin{bmatrix}
-0.4 \\
-0.6
-\end{bmatrix},
-\quad
-\Sigma =
-\begin{bmatrix}
-0.09 & 0.02 \\
-0.02 & 0.04
-\end{bmatrix}
+w = \begin{bmatrix} 0.4 \\\\ 0.6 \end{bmatrix}, \quad \Sigma = \begin{bmatrix} 0.09 & 0.02 \\\\ 0.02 & 0.04 \end{bmatrix}
 $$
 
 **Step 1:** Calculate $\Sigma w$:
 
 $$
-\Sigma w =
-\begin{bmatrix}
-0.09(0.4) + 0.02(0.6) \\
-0.02(0.4) + 0.04(0.6)
-\end{bmatrix}
-=
-\begin{bmatrix}
-0.048 \\
-0.032
-\end{bmatrix}
+\Sigma w = \begin{bmatrix} 0.09(0.4) + 0.02(0.6) \\\\ 0.02(0.4) + 0.04(0.6) \end{bmatrix} = \begin{bmatrix} 0.048 \\\\ 0.032 \end{bmatrix}
 $$
 
 **Step 2:** Calculate $w^T (\Sigma w)$:
 
 $$
-w^T \Sigma w =
-\begin{bmatrix}
-0.4 & 0.6
-\end{bmatrix}
-\begin{bmatrix}
-0.048 \\
-0.032
-\end{bmatrix}
-= 0.4(0.048) + 0.6(0.032)
+w^T \Sigma w = \begin{bmatrix} 0.4 & 0.6 \end{bmatrix} \begin{bmatrix} 0.048 \\\\ 0.032 \end{bmatrix} = 0.4(0.048) + 0.6(0.032)
 $$
 
 $$
@@ -866,34 +684,14 @@ Volatility: 0.19595917942265423
 6. Calculate $AB$ and $BA$ for:
 
 $$
-A =
-\begin{bmatrix}
-1 & 2 \\
-3 & 4
-\end{bmatrix},
-\quad
-B =
-\begin{bmatrix}
-2 & 0 \\
-1 & 3
-\end{bmatrix}
+A = \begin{bmatrix} 1 & 2 \\\\ 3 & 4 \end{bmatrix}, \quad B = \begin{bmatrix} 2 & 0 \\\\ 1 & 3 \end{bmatrix}
 $$
 
 7. Given $A$ of dimension $4 \times 3$ and $B$ of dimension $3 \times 5$, find the dimension of $AB$. Is $BA$ possible?
 8. Given:
 
 $$
-w =
-\begin{bmatrix}
-0.3 \\
-0.7
-\end{bmatrix},
-\quad
-\Sigma =
-\begin{bmatrix}
-0.16 & 0.04 \\
-0.04 & 0.09
-\end{bmatrix}
+w = \begin{bmatrix} 0.3 \\\\ 0.7 \end{bmatrix}, \quad \Sigma = \begin{bmatrix} 0.16 & 0.04 \\\\ 0.04 & 0.09 \end{bmatrix}
 $$
 
 Calculate portfolio variance and volatility.
